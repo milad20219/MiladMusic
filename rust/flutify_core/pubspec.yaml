@@ -1,0 +1,10 @@
+name: build_tool_runner
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  build_tool:
+    path: C:/Users/milad/.config/freebuff-desktop/local-projects/608f1167-9d1d-4888-8133-8c75ce14feae/MiladMusic/rust_builder/cargokit/build_tool

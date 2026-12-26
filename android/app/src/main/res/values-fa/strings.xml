@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">میلاد موزیک</string>
+    <string name="widget_name_now_playing">نوار پخش میلاد موزیک</string>
+    <string name="widget_desc_now_playing">نوار باریک با آهنگ فعلی و دکمه‌های پخش</string>
+    <string name="widget_name_album_card">کارت آلبوم میلاد موزیک</string>
+    <string name="widget_desc_album_card">کاور بزرگ با رنگ‌های برگرفته از جلد</string>
+    <string name="widget_name_cover">کاور میلاد موزیک</string>
+    <string name="widget_desc_cover">کاور تمام‌صفحه با دکمه پخش</string>
+    <string name="widget_name_up_next">بعدی در میلاد موزیک</string>
+    <string name="widget_desc_up_next">آهنگ فعلی و صف پخش؛ برای پخش روی هر ردیف بزن</string>
+    <string name="widget_cd_play_pause">پخش یا مکث</string>
+    <string name="widget_cd_previous">آهنگ قبلی</string>
+    <string name="widget_cd_next">آهنگ بعدی</string>
+    <string name="widget_cd_open_app">باز کردن میلاد موزیک</string>
+    <string name="widget_empty_hint">چیزی در حال پخش نیست</string>
+    <string name="widget_playing_from">از %1$s</string>
+    <string name="widget_up_next">بعدی</string>
+    <string name="widget_queue_empty">صف خالی است</string>
+    <string name="widget_preview_context">رانندگی شبانه</string>
+</resources>
