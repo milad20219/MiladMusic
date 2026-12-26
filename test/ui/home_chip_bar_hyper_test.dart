@@ -1,8 +1,8 @@
-import 'package:flutify_app/l10n/app_localizations.dart';
-import 'package:flutify_app/models/home_feed.dart';
-import 'package:flutify_app/theme/flutify_tokens.dart';
-import 'package:flutify_app/ui/screens/home/widgets/home_chip_bar.dart';
-import 'package:flutify_app/ui/widgets/filter_pill.dart';
+import 'package:milad_app/l10n/app_localizations.dart';
+import 'package:milad_app/models/home_feed.dart';
+import 'package:milad_app/theme/milad_tokens.dart';
+import 'package:milad_app/ui/screens/home/widgets/home_chip_bar.dart';
+import 'package:milad_app/ui/widgets/filter_pill.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hyper_glass/hyper_ui.dart' show HyTextTabs;
@@ -33,7 +33,7 @@ void main() {
               seedColor: const Color(0xff277af7),
             ),
             extensions: const [
-              FlutifyTokens(
+              MiladTokens(
                 accent: Color(0xff277af7),
                 onAccent: Colors.white,
                 glassSigma: 20,
@@ -183,7 +183,7 @@ void main() {
               seedColor: const Color(0xff277af7),
             ),
             extensions: const [
-              FlutifyTokens(
+              MiladTokens(
                 accent: Color(0xff277af7),
                 onAccent: Colors.white,
                 glassSigma: 20,

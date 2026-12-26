@@ -3,12 +3,12 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 
 /// Writes both `debugPrint` output and global uncaught exceptions to the log
-/// file `<system temp dir>/flutify.log` (`%TEMP%` on Windows, the app cache
+/// file `<system temp dir>/milad.log` (`%TEMP%` on Windows, the app cache
 /// directory on Android). There is no console when launched by double-click /
 /// from the taskbar or on a phone, so this is the only way to debug.
 ///
-/// On every launch the previous log is rotated to `flutify.prev.log` and a new
-/// `flutify.log` is created; writing stops once a single run passes 8 MB, so
+/// On every launch the previous log is rotated to `milad.prev.log` and a new
+/// `milad.log` is created; writing stops once a single run passes 8 MB, so
 /// long sessions do not bloat the file.
 void installFileLog() {
   _rotatePreviousLog();
@@ -98,12 +98,12 @@ void _installGlobalErrorHooks() {
 
 /// Log file of the current run.
 File get logFile =>
-    File('${Directory.systemTemp.path}${Platform.pathSeparator}flutify.log');
+    File('${Directory.systemTemp.path}${Platform.pathSeparator}milad.log');
 
 /// Log file of the previous run (so the scene can still be traced after a
 /// crash and restart).
 File get previousLogFile => File(
-  '${Directory.systemTemp.path}${Platform.pathSeparator}flutify.prev.log',
+  '${Directory.systemTemp.path}${Platform.pathSeparator}milad.prev.log',
 );
 
 /// Reads at most [maxChars] characters from the end of the log (flushing the
@@ -121,7 +121,7 @@ Future<String> readLogTail({int maxChars = 200 * 1024}) async {
   }
 }
 
-/// Reads the full log (including `flutify.prev.log` left from the previous
+/// Reads the full log (including `milad.prev.log` left from the previous
 /// run plus the current run's log), for exporting to a file.
 Future<String> readFullLog({bool includePrevious = true}) async {
   try {
@@ -133,7 +133,7 @@ Future<String> readFullLog({bool includePrevious = true}) async {
       if (await previousLogFile.exists()) {
         final prev = await previousLogFile.readAsString();
         if (prev.trim().isNotEmpty) {
-          buffer.writeln('===== Previous Session (flutify.prev.log) =====');
+          buffer.writeln('===== Previous Session (milad.prev.log) =====');
           buffer.writeln(prev.trimRight());
           buffer.writeln();
         }
@@ -145,7 +145,7 @@ Future<String> readFullLog({bool includePrevious = true}) async {
       final current = await logFile.readAsString();
       if (current.trim().isNotEmpty) {
         if (buffer.isNotEmpty) {
-          buffer.writeln('===== Current Session (flutify.log) =====');
+          buffer.writeln('===== Current Session (milad.log) =====');
         }
         buffer.writeln(current.trimRight());
       }

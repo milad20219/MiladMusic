@@ -4,7 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/utils/frame_stats.dart';
 import '../../../l10n/l10n.dart';
 import '../../../models/share_target.dart';
-import '../../../theme/flutify_tokens.dart';
+import '../../../theme/milad_tokens.dart';
 import '../../shell/shell_breakpoints.dart';
 import '../app_modal.dart';
 import '../cover_image.dart';

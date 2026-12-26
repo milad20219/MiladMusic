@@ -8,7 +8,7 @@ import '../../services/storage_service.dart';
 import '../screens/library/playlist_sync_screen.dart';
 import 'app_button.dart';
 import 'app_modal.dart';
-import 'flutify_dialog.dart';
+import 'milad_dialog.dart';
 
 /// After an upgrade, prompts that some playlists are not synced to Spotify:
 /// once the account's playlist list is loaded, if any playlists exist only on
@@ -54,7 +54,7 @@ class _PlaylistSyncPromptBindingState extends State<PlaylistSyncPromptBinding> {
       store.setPlaylistSyncPromptedVersion(AppInfo.releaseTag);
       showAppDialog<void>(
         context: context,
-        builder: (dialogContext) => FlutifyDialog(
+        builder: (dialogContext) => MiladDialog(
           icon: const Icon(Icons.cloud_upload_rounded),
           title: dialogContext.l10n.playlistSyncPromptTitle(count),
           content: SizedBox(

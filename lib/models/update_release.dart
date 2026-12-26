@@ -107,7 +107,7 @@ class UpdateAsset {
         url == null ||
         url.scheme != 'https' ||
         url.host != 'github.com' ||
-        !url.path.startsWith('/is-hp-is-mad/Flutify/releases/download/') ||
+        !url.path.startsWith('/is-hp-is-mad/Milad/releases/download/') ||
         !RegExp(r'^[a-zA-Z0-9._-]+$').hasMatch(name)) {
       return null;
     }
@@ -137,7 +137,7 @@ class UpdateRelease {
     return UpdateRelease(
       tag: tag,
       notes: json['body'] as String? ?? '',
-      page: Uri.https('github.com', '/is-hp-is-mad/Flutify/releases/tag/$tag'),
+      page: Uri.https('github.com', '/is-hp-is-mad/Milad/releases/tag/$tag'),
       version: version,
       assets: [
         for (final item in json['assets'] as List? ?? [])
@@ -149,7 +149,7 @@ class UpdateRelease {
   UpdateAsset? assetFor(UpdateTarget target) {
     for (final suffix in target.suffixes) {
       for (final asset in assets) {
-        if (asset.name == 'Flutify-$tag-$suffix') return asset;
+        if (asset.name == 'Milad-$tag-$suffix') return asset;
       }
     }
     return null;

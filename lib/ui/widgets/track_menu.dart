@@ -9,7 +9,7 @@ import '../../models/track.dart';
 import '../../providers/library_provider.dart';
 import '../../providers/playback_provider.dart';
 import '../../providers/sleep_timer_provider.dart';
-import '../../theme/flutify_tokens.dart';
+import '../../theme/milad_tokens.dart';
 import '../navigation/app_routes.dart';
 import '../shell/shell_breakpoints.dart';
 import 'cover_image.dart';

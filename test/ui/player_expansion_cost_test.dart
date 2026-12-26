@@ -3,10 +3,10 @@
 // `flutter test --enable-impeller`.
 import 'dart:ui' as ui;
 
-import 'package:flutify_app/theme/flutify_tokens.dart';
-import 'package:flutify_app/ui/screens/player/android_player_scene.dart';
-import 'package:flutify_app/ui/screens/player/player_expansion.dart';
-import 'package:flutify_app/ui/widgets/liquid_glass.dart';
+import 'package:milad_app/theme/milad_tokens.dart';
+import 'package:milad_app/ui/screens/player/android_player_scene.dart';
+import 'package:milad_app/ui/screens/player/player_expansion.dart';
+import 'package:milad_app/ui/widgets/liquid_glass.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hyper_glass/hyper_glass.dart';
@@ -47,7 +47,7 @@ void main() {
           theme: ThemeData(
             brightness: Brightness.dark,
             extensions: const [
-              FlutifyTokens(
+              MiladTokens(
                 accent: Color(0xff277af7),
                 onAccent: Colors.white,
                 glassSigma: 20,

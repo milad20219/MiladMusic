@@ -60,7 +60,7 @@ test('Android uses fixed signing secrets only when use_release_signing is true a
   assert.match(android, /if: needs\.prepare\.outputs\.use_release_signing != 'true'/);
   assert.match(android, /bash tool\/create_self_test_android_key\.sh/);
   assert.match(android, /python3 tool\/verify_android_apks\.py build\/app\/outputs\/flutter-apk/);
-  assert.match(android, /rm -f "\$RUNNER_TEMP\/flutify-beta\.jks" "\$RUNNER_TEMP\/flutify-self-test\.p12"/);
+  assert.match(android, /rm -f "\$RUNNER_TEMP\/milad-beta\.jks" "\$RUNNER_TEMP\/milad-self-test\.p12"/);
   const gradle = read('android/app/build.gradle.kts');
   assert.match(gradle, /check\(releaseSigningReady\)/);
   assert.match(gradle, /signingConfig = signingConfigs\.getByName\("release"\)/);
@@ -84,7 +84,7 @@ test('Windows builds both native architectures and verifies their bundles', () =
   assert.match(windows, /559ffa3f75e7402d65a8def9c28389a9b2e6fe42/);
   assert.match(windows, /windows_arm64/);
   assert.match(windows, /flutter build windows --release/);
-  assert.doesNotMatch(windows, /FLUTIFY_NATIVE_WIDEVINE/);
+  assert.doesNotMatch(windows, /MILAD_NATIVE_WIDEVINE/);
   assert.match(windows, /python tool\/verify_windows_arch\.py/);
   assert.match(windows, /tool\/verify_windows_runtime\.ps1/);
 });

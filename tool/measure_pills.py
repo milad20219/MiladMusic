@@ -3,7 +3,7 @@
 from PIL import Image
 
 img = Image.open(
-    r'C:\Users\ZhaoYunFeng\.cursor\projects\d-Flutify\assets\c__Users_ZhaoYunFeng_AppData_Roaming_Cursor_User_workspaceStorage_8ea33524c897ed778546244a1d7dd853_images_image-b1a74665-88f7-4564-9aa5-f7f8dc475332.png'
+    r'C:\Users\ZhaoYunFeng\.cursor\projects\d-Milad\assets\c__Users_ZhaoYunFeng_AppData_Roaming_Cursor_User_workspaceStorage_8ea33524c897ed778546244a1d7dd853_images_image-b1a74665-88f7-4564-9aa5-f7f8dc475332.png'
 ).convert('RGB')
 w, h = img.size
 px = img.load()

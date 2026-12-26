@@ -1,16 +1,16 @@
-import 'package:flutify_app/core/utils/artwork_palette.dart';
-import 'package:flutify_app/main.dart';
-import 'package:flutify_app/models/lyrics.dart';
-import 'package:flutify_app/models/playback_context.dart';
-import 'package:flutify_app/providers/playback_provider.dart';
-import 'package:flutify_app/services/eme/eme_player.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/theme/flutify_tokens.dart';
-import 'package:flutify_app/ui/screens/main_shell.dart';
-import 'package:flutify_app/ui/screens/player/immersive_lyrics_screen.dart';
-import 'package:flutify_app/ui/screens/player/lyrics/lyrics_translation_controls.dart';
-import 'package:flutify_app/ui/screens/settings/settings_category.dart';
-import 'package:flutify_app/ui/screens/settings/settings_screen.dart';
+import 'package:milad_app/core/utils/artwork_palette.dart';
+import 'package:milad_app/main.dart';
+import 'package:milad_app/models/lyrics.dart';
+import 'package:milad_app/models/playback_context.dart';
+import 'package:milad_app/providers/playback_provider.dart';
+import 'package:milad_app/services/eme/eme_player.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/theme/milad_tokens.dart';
+import 'package:milad_app/ui/screens/main_shell.dart';
+import 'package:milad_app/ui/screens/player/immersive_lyrics_screen.dart';
+import 'package:milad_app/ui/screens/player/lyrics/lyrics_translation_controls.dart';
+import 'package:milad_app/ui/screens/settings/settings_category.dart';
+import 'package:milad_app/ui/screens/settings/settings_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -42,7 +42,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     storage = await StorageService.init();
     await tester.pumpWidget(
-      FlutifyApp(
+      MiladApp(
         storageService: storage,
         audioEngine: FakeAudioPlayerService(),
         emePlayer: EmePlayer(),

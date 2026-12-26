@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutify_app/services/protocol/audio_normalization.dart';
+import 'package:milad_app/services/protocol/audio_normalization.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Builds the 16-byte loudness data in a Spotify header (4 little-endian
@@ -56,7 +56,7 @@ void main() {
   });
 
   test('sidecar sits next to the audio file and round-trips', () async {
-    final dir = await Directory.systemTemp.createTemp('flutify_norm_test');
+    final dir = await Directory.systemTemp.createTemp('milad_norm_test');
     addTearDown(() => dir.delete(recursive: true));
     final audio = File('${dir.path}${Platform.pathSeparator}abc123.ogg');
 

@@ -1,25 +1,25 @@
 import 'dart:async';
 
-import 'package:flutify_app/core/utils/artwork_palette.dart';
-import 'package:flutify_app/l10n/app_localizations.dart';
-import 'package:flutify_app/main.dart';
-import 'package:flutify_app/models/album.dart';
-import 'package:flutify_app/models/app_preferences.dart';
-import 'package:flutify_app/models/artist.dart';
-import 'package:flutify_app/models/playback_context.dart';
-import 'package:flutify_app/models/playlist.dart';
-import 'package:flutify_app/models/track.dart';
-import 'package:flutify_app/providers/playback_provider.dart';
-import 'package:flutify_app/providers/preferences_provider.dart';
-import 'package:flutify_app/services/eme/eme_player.dart';
-import 'package:flutify_app/services/spotify_api_service.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/ui/navigation/app_routes.dart';
-import 'package:flutify_app/ui/screens/detail/widgets/collection_widgets.dart';
-import 'package:flutify_app/ui/screens/main_shell.dart';
-import 'package:flutify_app/ui/widgets/cover_image.dart';
-import 'package:flutify_app/ui/widgets/track_table/track_table_header.dart';
-import 'package:flutify_app/ui/widgets/track_tile.dart';
+import 'package:milad_app/core/utils/artwork_palette.dart';
+import 'package:milad_app/l10n/app_localizations.dart';
+import 'package:milad_app/main.dart';
+import 'package:milad_app/models/album.dart';
+import 'package:milad_app/models/app_preferences.dart';
+import 'package:milad_app/models/artist.dart';
+import 'package:milad_app/models/playback_context.dart';
+import 'package:milad_app/models/playlist.dart';
+import 'package:milad_app/models/track.dart';
+import 'package:milad_app/providers/playback_provider.dart';
+import 'package:milad_app/providers/preferences_provider.dart';
+import 'package:milad_app/services/eme/eme_player.dart';
+import 'package:milad_app/services/spotify_api_service.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/ui/navigation/app_routes.dart';
+import 'package:milad_app/ui/screens/detail/widgets/collection_widgets.dart';
+import 'package:milad_app/ui/screens/main_shell.dart';
+import 'package:milad_app/ui/widgets/cover_image.dart';
+import 'package:milad_app/ui/widgets/track_table/track_table_header.dart';
+import 'package:milad_app/ui/widgets/track_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
@@ -76,7 +76,7 @@ void main() {
     SharedPreferences.setMockInitialValues(initialValues);
     final storage = await StorageService.init();
     await tester.pumpWidget(
-      FlutifyApp(
+      MiladApp(
         storageService: storage,
         audioEngine: FakeAudioPlayerService(),
         emePlayer: EmePlayer(),

@@ -9,12 +9,12 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutify_app/services/auth/auth_constants.dart';
+import 'package:milad_app/services/auth/auth_constants.dart';
 import 'package:http/http.dart' as http;
 
 Future<void> main() async {
   final prefsFile = File(
-    '${Platform.environment['APPDATA']}\\com.flutify.music\\flutify_app\\shared_preferences.json',
+    '${Platform.environment['APPDATA']}\\com.milad.music\\milad_app\\shared_preferences.json',
   );
   final prefs =
       jsonDecode(prefsFile.readAsStringSync()) as Map<String, dynamic>;

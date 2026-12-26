@@ -1,7 +1,7 @@
-import 'package:flutify_app/l10n/app_localizations.dart';
-import 'package:flutify_app/models/share_target.dart';
-import 'package:flutify_app/ui/widgets/share/embed_web_view.dart';
-import 'package:flutify_app/ui/widgets/share/share_sheet.dart';
+import 'package:milad_app/l10n/app_localizations.dart';
+import 'package:milad_app/models/share_target.dart';
+import 'package:milad_app/ui/widgets/share/embed_web_view.dart';
+import 'package:milad_app/ui/widgets/share/share_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';

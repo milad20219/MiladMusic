@@ -1,4 +1,4 @@
-import 'package:flutify_app/ui/widgets/flutify_dialog.dart';
+import 'package:milad_app/ui/widgets/milad_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -11,7 +11,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
-          body: FlutifyDialog(
+          body: MiladDialog(
             icon: const Icon(Icons.download_done_rounded),
             title: '更新已就绪',
             content: SingleChildScrollView(
@@ -44,14 +44,14 @@ void main() {
     await tester.pumpWidget(
       const MaterialApp(
         home: Scaffold(
-          body: FlutifyDialog(title: '标题', content: Text('正文')),
+          body: MiladDialog(title: '标题', content: Text('正文')),
         ),
       ),
     );
     expect(tester.takeException(), isNull);
     final surface = find
         .descendant(
-          of: find.byType(FlutifyDialog),
+          of: find.byType(MiladDialog),
           matching: find.byType(Container),
         )
         .first;
@@ -66,7 +66,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        home: FlutifyDialog(
+        home: MiladDialog(
           title: '反代',
           content: SingleChildScrollView(
             child: Column(

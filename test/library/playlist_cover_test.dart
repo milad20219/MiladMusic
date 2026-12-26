@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import 'package:flutify_app/models/image.dart';
-import 'package:flutify_app/services/library/playlist_cover.dart';
-import 'package:flutify_app/services/library/rootlist_parser.dart';
+import 'package:milad_app/models/image.dart';
+import 'package:milad_app/services/library/playlist_cover.dart';
+import 'package:milad_app/services/library/rootlist_parser.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Playlist cover derivation: pictureSize → uploaded cover picture (Base64

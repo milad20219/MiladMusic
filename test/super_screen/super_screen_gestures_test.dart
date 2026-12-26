@@ -1,6 +1,6 @@
-import 'package:flutify_app/l10n/app_locale.dart';
-import 'package:flutify_app/services/super_screen/super_screen_channel.dart';
-import 'package:flutify_app/ui/widgets/super_screen/super_screen_gestures.dart';
+import 'package:milad_app/l10n/app_locale.dart';
+import 'package:milad_app/services/super_screen/super_screen_channel.dart';
+import 'package:milad_app/ui/widgets/super_screen/super_screen_gestures.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

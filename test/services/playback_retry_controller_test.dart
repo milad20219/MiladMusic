@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import 'package:fake_async/fake_async.dart';
-import 'package:flutify_app/models/playback_retry.dart';
-import 'package:flutify_app/models/track_playback_exception.dart';
-import 'package:flutify_app/services/audio/audio_engine.dart';
-import 'package:flutify_app/services/network/network_failure.dart';
-import 'package:flutify_app/services/playback/playback_retry_controller.dart';
+import 'package:milad_app/models/playback_retry.dart';
+import 'package:milad_app/models/track_playback_exception.dart';
+import 'package:milad_app/services/audio/audio_engine.dart';
+import 'package:milad_app/services/network/network_failure.dart';
+import 'package:milad_app/services/playback/playback_retry_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// A track whose license request Spotify rate-limits (429) is reloaded on its

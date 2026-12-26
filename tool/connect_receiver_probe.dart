@@ -5,7 +5,7 @@
 //
 // Flow: mint a web token → web client-token → connect to the dealer for a
 // connection_id → register the device → stay online and print the commands
-// received (look for `Flutify` in the device list of Spotify on a phone
+// received (look for `Milad` in the device list of Spotify on a phone
 // meanwhile) → unregister.
 // Does not handle playback and does not request a license.
 import 'dart:async';
@@ -37,7 +37,7 @@ Future<(String token, String clientId)> _mintWebToken() async {
   final prefs =
       jsonDecode(
             File(
-              '${Platform.environment['APPDATA']}\\com.flutify.music\\flutify_app\\shared_preferences.json',
+              '${Platform.environment['APPDATA']}\\com.milad.music\\milad_app\\shared_preferences.json',
             ).readAsStringSync(),
           )
           as Map<String, dynamic>;
@@ -99,8 +99,8 @@ Future<String> _webClientToken(String clientId, String deviceId) async {
 Future<void> main(List<String> args) async {
   final onlineSeconds = args.isEmpty ? 90 : int.parse(args.first);
   final deviceId =
-      md5.convert(utf8.encode('flutify-connect-probe')).toString() +
-      sha1.convert(utf8.encode('flutify')).toString().substring(0, 8);
+      md5.convert(utf8.encode('milad-connect-probe')).toString() +
+      sha1.convert(utf8.encode('milad')).toString().substring(0, 8);
 
   final (token, clientId) = await _mintWebToken();
   final ct = await _webClientToken(clientId, deviceId);
@@ -187,7 +187,7 @@ Future<void> main(List<String> args) async {
         'device_type': 'computer',
         'metadata': {},
         'model': 'web_player',
-        'name': 'Flutify',
+        'name': 'Milad',
         'platform_identifier': 'web_player windows 10;chrome 154.0.0.0;desktop',
         'is_group': false,
       },
@@ -203,7 +203,7 @@ Future<void> main(List<String> args) async {
 
   if (reg.statusCode == 200) {
     stdout.writeln(
-      '>>> 在线 $onlineSeconds 秒：现在打开手机 Spotify → 设备列表，看有没有「Flutify」，可以试着选它或点播放',
+      '>>> 在线 $onlineSeconds 秒：现在打开手机 Spotify → 设备列表，看有没有「Milad」，可以试着选它或点播放',
     );
     await Future<void>.delayed(Duration(seconds: onlineSeconds));
     // Unregistering must carry the final state (the web player's DELETE carries

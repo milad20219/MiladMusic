@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutify_app/models/track_playback_exception.dart';
-import 'package:flutify_app/providers/playback_provider.dart';
-import 'package:flutify_app/services/media_controls/media_controls_sync.dart';
-import 'package:flutify_app/services/media_controls/system_media_controls.dart';
-import 'package:flutify_app/services/storage_service.dart';
+import 'package:milad_app/models/track_playback_exception.dart';
+import 'package:milad_app/providers/playback_provider.dart';
+import 'package:milad_app/services/media_controls/media_controls_sync.dart';
+import 'package:milad_app/services/media_controls/system_media_controls.dart';
+import 'package:milad_app/services/storage_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:just_audio/just_audio.dart';

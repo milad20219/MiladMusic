@@ -11,7 +11,7 @@ import '../../providers/preferences_provider.dart';
 import '../../providers/spotify_provider.dart';
 import '../../services/super_screen/super_screen_channel.dart';
 import '../../services/super_screen/super_screen_controls.dart';
-import '../../theme/flutify_tokens.dart';
+import '../../theme/milad_tokens.dart';
 import 'connect/connect_actions.dart';
 
 /// Connects the super screen to the settings, the app's language and accent,

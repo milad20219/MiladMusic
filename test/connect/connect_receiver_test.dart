@@ -1,16 +1,16 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutify_app/models/playback_context.dart';
-import 'package:flutify_app/models/playback_state.dart';
-import 'package:flutify_app/models/track.dart';
-import 'package:flutify_app/providers/playback_provider.dart';
-import 'package:flutify_app/services/connect/dealer_client.dart';
-import 'package:flutify_app/services/connect/receiver/connect_receiver.dart';
-import 'package:flutify_app/services/connect/receiver/playback_receiver_host.dart';
-import 'package:flutify_app/services/connect/receiver/track_playback_state.dart';
-import 'package:flutify_app/services/protocol/track_audio_loader.dart';
-import 'package:flutify_app/services/storage_service.dart';
+import 'package:milad_app/models/playback_context.dart';
+import 'package:milad_app/models/playback_state.dart';
+import 'package:milad_app/models/track.dart';
+import 'package:milad_app/providers/playback_provider.dart';
+import 'package:milad_app/services/connect/dealer_client.dart';
+import 'package:milad_app/services/connect/receiver/connect_receiver.dart';
+import 'package:milad_app/services/connect/receiver/playback_receiver_host.dart';
+import 'package:milad_app/services/connect/receiver/track_playback_state.dart';
+import 'package:milad_app/services/protocol/track_audio_loader.dart';
+import 'package:milad_app/services/storage_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';

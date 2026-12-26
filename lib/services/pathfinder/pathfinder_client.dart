@@ -198,7 +198,7 @@ class PathfinderException implements Exception {
 
   /// User-facing description that can be shown directly.
   String get message => hashStale
-      ? 'Spotify 桌面客户端已升级，本版本的查询签名已失效，请更新 Flutify 后重试'
+      ? 'Spotify 桌面客户端已升级，本版本的查询签名已失效，请更新 Milad 后重试'
       : 'Pathfinder $operation 失败（HTTP $statusCode）$detail';
 
   @override

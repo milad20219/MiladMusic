@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../l10n/l10n.dart';
-import '../../../../theme/flutify_tokens.dart';
+import '../../../../theme/milad_tokens.dart';
 import '../../../widgets/liquid_glass.dart';
 
 /// Live liquid-glass preview: a glass capsule over a few colored blobs, so
@@ -54,8 +54,8 @@ class GlassPreview extends StatelessWidget {
             ),
             Center(
               child: LiquidGlass(
-                blur: blur == null ? null : FlutifyTokens.sigmaFor(blur!),
-                tint: opacity == null ? null : FlutifyTokens.tintFor(opacity!),
+                blur: blur == null ? null : MiladTokens.sigmaFor(blur!),
+                tint: opacity == null ? null : MiladTokens.tintFor(opacity!),
                 padding: const EdgeInsets.symmetric(
                   horizontal: 22,
                   vertical: 14,

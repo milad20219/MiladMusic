@@ -110,7 +110,7 @@ std::unique_ptr<flutter::MethodChannel<flutter::EncodableValue>>
 CreateSystemProxyChannel(flutter::BinaryMessenger* messenger) {
   auto channel =
       std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
-          messenger, "flutify/system_proxy",
+          messenger, "milad/system_proxy",
           &flutter::StandardMethodCodec::GetInstance());
   channel->SetMethodCallHandler([](const auto& call, auto result) {
     const std::string& method = call.method_name();

@@ -5,7 +5,7 @@ import android.content.Intent
 import androidx.glance.GlanceId
 import androidx.glance.action.ActionParameters
 import androidx.glance.appwidget.action.ActionCallback
-import com.miladmusic.app.widget.FlutifyWidgets
+import com.miladmusic.app.widget.MiladWidgets
 import com.miladmusic.app.widget.MediaKeyDispatcher
 import com.miladmusic.app.widget.WidgetBridgePlugin
 import com.miladmusic.app.widget.WidgetStateStore
@@ -28,7 +28,7 @@ class PlayPauseAction : ActionCallback {
         // Commit the optimistic state before sending the key: Dart's real
         // push is always ordered after it, so it cannot be overwritten by it
         MediaKeyDispatcher.playPause(context)
-        if (state.hasTrack) FlutifyWidgets.refreshAll(context)
+        if (state.hasTrack) MiladWidgets.refreshAll(context)
     }
 }
 

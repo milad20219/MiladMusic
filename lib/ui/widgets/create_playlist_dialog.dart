@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/l10n.dart';
 import 'app_button.dart';
 import 'app_modal.dart';
-import 'flutify_dialog.dart';
+import 'milad_dialog.dart';
 
 /// "Name your playlist" dialog. Returns the entered name, or null when
 /// cancelled.
@@ -47,7 +47,7 @@ class _CreatePlaylistDialogState extends State<CreatePlaylistDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return FlutifyDialog(
+    return MiladDialog(
       title: l10n.createPlaylistTitle,
       content: Material(
         type: MaterialType.transparency,

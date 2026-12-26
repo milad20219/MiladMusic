@@ -1,5 +1,5 @@
-import 'package:flutify_app/models/lyrics.dart';
-import 'package:flutify_app/services/lyrics/netease_translation_source.dart';
+import 'package:milad_app/models/lyrics.dart';
+import 'package:milad_app/services/lyrics/netease_translation_source.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

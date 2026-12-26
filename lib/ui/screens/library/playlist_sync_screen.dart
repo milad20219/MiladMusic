@@ -4,10 +4,10 @@ import 'package:provider/provider.dart';
 import '../../../l10n/l10n.dart';
 import '../../../models/playlist.dart';
 import '../../../providers/library_provider.dart';
-import '../../../theme/flutify_tokens.dart';
+import '../../../theme/milad_tokens.dart';
 import '../../widgets/app_button.dart';
 import '../../widgets/cover_image.dart';
-import '../../widgets/flutify_progress.dart';
+import '../../widgets/milad_progress.dart';
 import '../../widgets/library_error_text.dart';
 
 enum _SyncState { pending, running, done, failed }
@@ -16,7 +16,7 @@ enum _SyncState { pending, running, done, failed }
 /// device and writes the checked ones into the current account one by one.
 ///
 /// In older versions, playlists saved, created, or imported from a backup in
-/// Flutify were stored only on this device and never written to the
+/// Milad were stored only on this device and never written to the
 /// account's library (rootlist), so they did not show in the official
 /// client / web player. This writes them over:
 /// - Someone else's playlist: add it to the library (if that fails and the
@@ -154,7 +154,7 @@ class _PlaylistSyncScreenState extends State<PlaylistSyncScreen> {
                     const SizedBox(
                       width: 24,
                       height: 24,
-                      child: FlutifyLoadingIndicator(),
+                      child: MiladLoadingIndicator(),
                     )
                   else if (finished && pendingSelected == 0)
                     AppButton.filled(

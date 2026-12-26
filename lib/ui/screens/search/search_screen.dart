@@ -16,7 +16,7 @@ import '../../../models/track.dart';
 import '../../../models/watch_feed.dart';
 import '../../../providers/playback_provider.dart';
 import '../../../providers/spotify_provider.dart';
-import '../../../theme/flutify_tokens.dart';
+import '../../../theme/milad_tokens.dart';
 import '../../navigation/app_routes.dart';
 import '../../widgets/app_button.dart';
 import '../../widgets/category_card.dart';
@@ -24,7 +24,7 @@ import '../../widgets/content_bottom_spacer.dart';
 import '../../widgets/cover_image.dart';
 import '../../widgets/empty_state.dart';
 import '../../widgets/filter_pill.dart';
-import '../../widgets/flutify_progress.dart';
+import '../../widgets/milad_progress.dart';
 import '../../widgets/skeleton.dart';
 import '../../widgets/track_tile.dart';
 import '../detail/widgets/collection_widgets.dart';
@@ -433,7 +433,7 @@ class _SearchResults extends StatelessWidget {
     final spotify = context.watch<SpotifyProvider>();
     final l10n = context.l10n;
     if (spotify.isSearching) {
-      return const Center(child: FlutifyLoadingIndicator());
+      return const Center(child: MiladLoadingIndicator());
     }
     if (spotify.searchError != null) {
       if (spotify.searchRequiresSignIn) {
@@ -622,7 +622,7 @@ class _SearchPageControl extends StatelessWidget {
         child: Center(
           child: SizedBox.square(
             dimension: 24,
-            child: FlutifySpinner(
+            child: MiladSpinner(
               size: 24,
               key: ValueKey('search-loading-${type.name}'),
               semanticsLabel: l10n.commonLoadMore,

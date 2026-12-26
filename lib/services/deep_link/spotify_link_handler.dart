@@ -20,7 +20,7 @@ import 'package:flutter/services.dart';
 class SpotifyLinkHandler {
   SpotifyLinkHandler._();
 
-  static const MethodChannel _channel = MethodChannel('flutify/protocol');
+  static const MethodChannel _channel = MethodChannel('milad/protocol');
 
   static bool get isSupported =>
       !kIsWeb &&
@@ -116,7 +116,7 @@ class SpotifyLinkHandler {
 class SpotifyLinkStatus {
   final bool isDefault;
 
-  /// When it isn't Flutify, the current handler's executable name (e.g.
+  /// When it isn't Milad, the current handler's executable name (e.g.
   /// `Spotify.exe`); empty if there is none.
   final String otherHandler;
 

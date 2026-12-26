@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutify_app/models/update_release.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/services/updates/update_installer.dart';
-import 'package:flutify_app/services/updates/update_service.dart';
+import 'package:milad_app/models/update_release.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/services/updates/update_installer.dart';
+import 'package:milad_app/services/updates/update_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -30,7 +30,7 @@ void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
     storage = await StorageService.init();
-    temporary = await Directory.systemTemp.createTemp('flutify-channel-test-');
+    temporary = await Directory.systemTemp.createTemp('milad-channel-test-');
   });
   tearDown(() => temporary.delete(recursive: true));
 

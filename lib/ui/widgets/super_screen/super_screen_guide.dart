@@ -5,7 +5,7 @@ import '../../../l10n/l10n.dart';
 import '../../../providers/preferences_provider.dart';
 import '../app_button.dart';
 import '../app_modal.dart';
-import '../flutify_dialog.dart';
+import '../milad_dialog.dart';
 import '../keyboard_shortcuts.dart';
 import 'super_screen_gestures.dart';
 import 'super_screen_settings_list.dart';
@@ -50,7 +50,7 @@ class _SuperScreenGuideState extends State<SuperScreenGuide> {
       (Icons.swipe_rounded, SuperScreenHelp.skip(l10n, shortcuts)),
       (Icons.info_outline_rounded, l10n.superScreenHelpAgain),
     ];
-    return FlutifyDialog(
+    return MiladDialog(
       title: l10n.superScreenTitle,
       content: SizedBox(
         width: 420,

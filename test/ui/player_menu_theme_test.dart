@@ -1,12 +1,12 @@
-import 'package:flutify_app/models/appearance.dart';
-import 'package:flutify_app/providers/appearance_provider.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/theme/flutify_tokens.dart';
-import 'package:flutify_app/ui/screens/player/player_scene_chrome.dart';
-import 'package:flutify_app/ui/widgets/liquid_artwork_background.dart';
-import 'package:flutify_app/ui/widgets/menu/apple_more_menu_route.dart';
-import 'package:flutify_app/ui/widgets/menu/desktop_menu.dart';
-import 'package:flutify_app/ui/widgets/menu/mobile_menu.dart';
+import 'package:milad_app/models/appearance.dart';
+import 'package:milad_app/providers/appearance_provider.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/theme/milad_tokens.dart';
+import 'package:milad_app/ui/screens/player/player_scene_chrome.dart';
+import 'package:milad_app/ui/widgets/liquid_artwork_background.dart';
+import 'package:milad_app/ui/widgets/menu/apple_more_menu_route.dart';
+import 'package:milad_app/ui/widgets/menu/desktop_menu.dart';
+import 'package:milad_app/ui/widgets/menu/mobile_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
@@ -38,7 +38,7 @@ void main() {
             // Same as FullPlayerSheet: the whole page forces dark
             data: ThemeData(
               brightness: Brightness.dark,
-              extensions: [FlutifyTokens.fallback],
+              extensions: [MiladTokens.fallback],
             ),
             child: Scaffold(
               body: Align(

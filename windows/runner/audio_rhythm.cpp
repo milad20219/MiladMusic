@@ -61,7 +61,7 @@ class ActivationHandler
   ComPtr<IAudioClient> client_;
 };
 
-// Activates a capture client for this process tree (Flutify + WebView2).
+// Activates a capture client for this process tree (Milad + WebView2).
 ComPtr<IAudioClient> ActivateProcessLoopback() {
   AUDIOCLIENT_ACTIVATION_PARAMS params = {};
   params.ActivationType = AUDIOCLIENT_ACTIVATION_TYPE_PROCESS_LOOPBACK;
@@ -90,7 +90,7 @@ AudioRhythm::AudioRhythm(flutter::BinaryMessenger* messenger) {
   ready_event_ = CreateEventW(nullptr, TRUE, FALSE, nullptr);
   wake_event_ = CreateEventW(nullptr, FALSE, FALSE, nullptr);
   channel_ = std::make_unique<flutter::MethodChannel<EncodableValue>>(
-      messenger, "com.flutify/audio_rhythm",
+      messenger, "com.milad/audio_rhythm",
       &flutter::StandardMethodCodec::GetInstance());
   channel_->SetMethodCallHandler([this](const auto& call, auto result) {
     OnMethodCall(call, std::move(result));

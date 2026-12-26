@@ -1,13 +1,13 @@
 import 'dart:async';
 
 import 'package:audio_service/audio_service.dart' as service;
-import 'package:flutify_app/models/playback_state.dart';
-import 'package:flutify_app/models/track.dart';
-import 'package:flutify_app/providers/playback_provider.dart';
-import 'package:flutify_app/services/media_controls/audio_service_media_controls.dart';
-import 'package:flutify_app/services/media_controls/media_controls_sync.dart';
-import 'package:flutify_app/services/protocol/track_audio_loader.dart';
-import 'package:flutify_app/services/storage_service.dart';
+import 'package:milad_app/models/playback_state.dart';
+import 'package:milad_app/models/track.dart';
+import 'package:milad_app/providers/playback_provider.dart';
+import 'package:milad_app/services/media_controls/audio_service_media_controls.dart';
+import 'package:milad_app/services/media_controls/media_controls_sync.dart';
+import 'package:milad_app/services/protocol/track_audio_loader.dart';
+import 'package:milad_app/services/storage_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -149,7 +149,7 @@ void main() {
   late _PreparingAudio audio;
   late _DelayedSource source;
   late PlaybackProvider playback;
-  late FlutifyAudioHandler handler;
+  late MiladAudioHandler handler;
   late MediaControlsSync sync;
   late StreamSubscription<service.PlaybackState> subscription;
   late List<service.PlaybackState> states;
@@ -163,7 +163,7 @@ void main() {
       (await StorageService.init()).playback,
       audioLoader: source,
     );
-    handler = FlutifyAudioHandler();
+    handler = MiladAudioHandler();
     sync = MediaControlsSync(
       playback,
       AudioServiceMediaControls.withHandler(handler),

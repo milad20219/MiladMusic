@@ -92,7 +92,7 @@ class DesktopWindow {
       size: saved?.rect.size ?? const Size(1360, 860),
       minimumSize: minimumSize,
       center: saved == null,
-      title: 'Flutify',
+      title: 'Milad',
       titleBarStyle: TitleBarStyle.hidden,
       // On macOS, keep the native traffic lights (red/yellow/green) floating at
       // the top left when the title bar is hidden; Windows / Linux draw all
@@ -176,7 +176,7 @@ class DesktopWindow {
 
   static bool _exitRequested = false;
 
-  /// macOS quit request (Cmd+Q / Quit from the Dock menu / the "Quit Flutify"
+  /// macOS quit request (Cmd+Q / Quit from the Dock menu / the "Quit Milad"
   /// menu item): first run the cleanup registered via [addBeforeCloseHook] in
   /// parallel (save the playback session, unregister the Connect device,
   /// persist tokens, save the window position...), then let the system quit.
@@ -216,7 +216,7 @@ class DesktopWindow {
   }
 
   /// Brings the window to the front (restoring it first if minimized). Used by
-  /// the taskbar lyrics "Open Flutify" action.
+  /// the taskbar lyrics "Open Milad" action.
   static Future<void> bringToFront() async {
     if (!_enabled) return;
     if (await windowManager.isMinimized()) await windowManager.restore();

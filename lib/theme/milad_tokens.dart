@@ -24,7 +24,7 @@ const Color kLikedSongsTint = Color(0xFF4A2FB8);
 /// Components read them via `context.tokens`; they change with the theme, so
 /// adjustments in Settings take effect on every page immediately.
 @immutable
-class FlutifyTokens extends ThemeExtension<FlutifyTokens> {
+class MiladTokens extends ThemeExtension<MiladTokens> {
   /// Accent fill (big play button, selected pill, hover play button).
   final Color accent;
 
@@ -54,7 +54,7 @@ class FlutifyTokens extends ThemeExtension<FlutifyTokens> {
   /// dialogs use the HyperOS material.
   final bool hyperMaterial;
 
-  const FlutifyTokens({
+  const MiladTokens({
     required this.accent,
     required this.onAccent,
     required this.glassSigma,
@@ -68,8 +68,8 @@ class FlutifyTokens extends ThemeExtension<FlutifyTokens> {
 
   /// Built from the appearance settings and the accent color this theme
   /// actually uses.
-  factory FlutifyTokens.from(AppearanceSettings s, Color accent) {
-    return FlutifyTokens(
+  factory MiladTokens.from(AppearanceSettings s, Color accent) {
+    return MiladTokens(
       accent: accent,
       onAccent: AccentColors.onAccent(accent),
       glassSigma: sigmaFor(s.glassBlur),
@@ -89,13 +89,13 @@ class FlutifyTokens extends ThemeExtension<FlutifyTokens> {
   /// Opacity (0~1) -> alpha of the glass's white fill.
   static double tintFor(double glassOpacity) => 0.015 + 0.12 * glassOpacity;
 
-  static final FlutifyTokens fallback = FlutifyTokens.from(
+  static final MiladTokens fallback = MiladTokens.from(
     AppearanceSettings.defaults,
     AccentPreset.spotify.color,
   );
 
-  static FlutifyTokens of(BuildContext context) =>
-      Theme.of(context).extension<FlutifyTokens>() ?? fallback;
+  static MiladTokens of(BuildContext context) =>
+      Theme.of(context).extension<MiladTokens>() ?? fallback;
 
   /// Corner radius scaled by the style.
   double corner(double base) => base * cornerScale;
@@ -111,7 +111,7 @@ class FlutifyTokens extends ThemeExtension<FlutifyTokens> {
       : const StadiumBorder();
 
   @override
-  FlutifyTokens copyWith({
+  MiladTokens copyWith({
     Color? accent,
     Color? onAccent,
     double? glassSigma,
@@ -122,7 +122,7 @@ class FlutifyTokens extends ThemeExtension<FlutifyTokens> {
     bool? powerSaving,
     bool? hyperMaterial,
   }) {
-    return FlutifyTokens(
+    return MiladTokens(
       accent: accent ?? this.accent,
       onAccent: onAccent ?? this.onAccent,
       glassSigma: glassSigma ?? this.glassSigma,
@@ -136,9 +136,9 @@ class FlutifyTokens extends ThemeExtension<FlutifyTokens> {
   }
 
   @override
-  FlutifyTokens lerp(FlutifyTokens? other, double t) {
+  MiladTokens lerp(MiladTokens? other, double t) {
     if (other == null) return this;
-    return FlutifyTokens(
+    return MiladTokens(
       accent: Color.lerp(accent, other.accent, t)!,
       onAccent: t < 0.5 ? onAccent : other.onAccent,
       glassSigma: lerpDouble(glassSigma, other.glassSigma, t)!,
@@ -152,8 +152,8 @@ class FlutifyTokens extends ThemeExtension<FlutifyTokens> {
   }
 }
 
-extension FlutifyTokensContext on BuildContext {
-  FlutifyTokens get tokens => FlutifyTokens.of(this);
+extension MiladTokensContext on BuildContext {
+  MiladTokens get tokens => MiladTokens.of(this);
 
   /// True when the user turns on "Reduce motion" or the system asks for
   /// reduced motion.

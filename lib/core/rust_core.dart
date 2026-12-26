@@ -6,7 +6,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
 
 import '../src/rust/frb_generated.dart';
 
-/// Load state of the Rust core (flutify_core).
+/// Load state of the Rust core (milad_core).
 ///
 /// If the Rust core fails to load at app startup, the process exits;
 /// pure Dart unit test environments (where [initialize] is not called) keep
@@ -18,7 +18,7 @@ class RustCore {
   static bool get ready => _ready;
 
   /// [externalLibrary]: in tests, loads a locally built dynamic library
-  /// (rust/flutify_core/target/release) to check that the Rust and pure Dart
+  /// (rust/milad_core/target/release) to check that the Rust and pure Dart
   /// implementations match byte for byte.
   static Future<void> initialize({
     bool exitOnFailure = true,
@@ -39,7 +39,7 @@ class RustCore {
   /// Release builds only load the Rust library bundled with the app.
   ///
   /// On desktop, flutter_rust_bridge's default loader first looks in
-  /// "current working directory / rust/flutify_core/target/release/" and also
+  /// "current working directory / rust/milad_core/target/release/" and also
   /// honors the FRB_DART_LOAD_EXTERNAL_LIBRARY_NATIVE_LIB_DIR environment
   /// variable. Handy during development, but in a release build that amounts
   /// to loading any DLL with the same name from the launch directory. Those
@@ -47,7 +47,7 @@ class RustCore {
   /// Debug / test builds keep the default.
   static ExternalLibrary? _bundledLibrary() {
     if (!kReleaseMode) return null;
-    const stem = 'rust_lib_flutify';
+    const stem = 'rust_lib_milad';
     if (Platform.isWindows) {
       final dir = File(Platform.resolvedExecutable).parent.path;
       return ExternalLibrary.open('$dir${Platform.pathSeparator}$stem.dll');

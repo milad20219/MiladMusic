@@ -1,30 +1,30 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutify_app/core/utils/artwork_palette.dart';
-import 'package:flutify_app/main.dart';
-import 'package:flutify_app/models/album.dart';
-import 'package:flutify_app/models/artist.dart';
-import 'package:flutify_app/models/image.dart';
-import 'package:flutify_app/models/lyrics.dart';
-import 'package:flutify_app/models/track.dart';
-import 'package:flutify_app/providers/library_provider.dart';
-import 'package:flutify_app/providers/playback_provider.dart';
-import 'package:flutify_app/services/eme/eme_player.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/ui/navigation/app_routes.dart';
-import 'package:flutify_app/ui/screens/detail/album_detail_screen.dart';
-import 'package:flutify_app/ui/screens/detail/artist_detail_screen.dart';
-import 'package:flutify_app/ui/screens/main_shell.dart';
-import 'package:flutify_app/ui/screens/player/android_player_scene.dart';
-import 'package:flutify_app/ui/screens/player/device_picker_sheet.dart';
-import 'package:flutify_app/ui/screens/player/full_player_sheet.dart';
-import 'package:flutify_app/ui/screens/player/player_destinations_sheet.dart';
-import 'package:flutify_app/ui/screens/player/player_expansion.dart';
-import 'package:flutify_app/ui/widgets/cover_image.dart';
-import 'package:flutify_app/ui/widgets/marquee_text.dart';
-import 'package:flutify_app/ui/widgets/playback_scrubber.dart';
-import 'package:flutify_app/ui/widgets/player_controls.dart';
+import 'package:milad_app/core/utils/artwork_palette.dart';
+import 'package:milad_app/main.dart';
+import 'package:milad_app/models/album.dart';
+import 'package:milad_app/models/artist.dart';
+import 'package:milad_app/models/image.dart';
+import 'package:milad_app/models/lyrics.dart';
+import 'package:milad_app/models/track.dart';
+import 'package:milad_app/providers/library_provider.dart';
+import 'package:milad_app/providers/playback_provider.dart';
+import 'package:milad_app/services/eme/eme_player.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/ui/navigation/app_routes.dart';
+import 'package:milad_app/ui/screens/detail/album_detail_screen.dart';
+import 'package:milad_app/ui/screens/detail/artist_detail_screen.dart';
+import 'package:milad_app/ui/screens/main_shell.dart';
+import 'package:milad_app/ui/screens/player/android_player_scene.dart';
+import 'package:milad_app/ui/screens/player/device_picker_sheet.dart';
+import 'package:milad_app/ui/screens/player/full_player_sheet.dart';
+import 'package:milad_app/ui/screens/player/player_destinations_sheet.dart';
+import 'package:milad_app/ui/screens/player/player_expansion.dart';
+import 'package:milad_app/ui/widgets/cover_image.dart';
+import 'package:milad_app/ui/widgets/marquee_text.dart';
+import 'package:milad_app/ui/widgets/playback_scrubber.dart';
+import 'package:milad_app/ui/widgets/player_controls.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -113,7 +113,7 @@ _open(
     },
   );
   await tester.pumpWidget(
-    FlutifyApp(
+    MiladApp(
       storageService: storage,
       audioEngine: audio,
       emePlayer: EmePlayer(),

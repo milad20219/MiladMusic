@@ -387,11 +387,11 @@ class MediaKitPlayer extends AudioPlayerPlatform {
         .then((_) => ConcatenatingMoveResponse());
   }
 
-  /// Flutify patch: output device of this player (libmpv `audio-device`).
+  /// Milad patch: output device of this player (libmpv `audio-device`).
   Future<void> setOutputDevice(AudioDevice device) =>
       _player.setAudioDevice(device);
 
-  /// Flutify patch: devices libmpv can output to.
+  /// Milad patch: devices libmpv can output to.
   List<AudioDevice> get outputDevices => _player.state.audioDevices;
 
   /// Release the resources used by this player.

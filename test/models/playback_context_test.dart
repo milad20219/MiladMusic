@@ -1,9 +1,9 @@
-import 'package:flutify_app/l10n/app_localizations_fa.dart';
-import 'package:flutify_app/l10n/model_labels.dart';
-import 'package:flutify_app/models/connect_cluster.dart';
-import 'package:flutify_app/models/playback_context.dart';
-import 'package:flutify_app/models/playback_session.dart';
-import 'package:flutify_app/models/track.dart';
+import 'package:milad_app/l10n/app_localizations_fa.dart';
+import 'package:milad_app/l10n/model_labels.dart';
+import 'package:milad_app/models/connect_cluster.dart';
+import 'package:milad_app/models/playback_context.dart';
+import 'package:milad_app/models/playback_session.dart';
+import 'package:milad_app/models/track.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

@@ -1,8 +1,8 @@
-import 'package:flutify_app/ui/navigation/app_routes.dart';
-import 'package:flutify_app/ui/screens/main_shell.dart';
-import 'package:flutify_app/ui/screens/settings/settings_category.dart';
-import 'package:flutify_app/ui/screens/settings/settings_screen.dart';
-import 'package:flutify_app/ui/shell/shell_breakpoints.dart';
+import 'package:milad_app/ui/navigation/app_routes.dart';
+import 'package:milad_app/ui/screens/main_shell.dart';
+import 'package:milad_app/ui/screens/settings/settings_category.dart';
+import 'package:milad_app/ui/screens/settings/settings_screen.dart';
+import 'package:milad_app/ui/shell/shell_breakpoints.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

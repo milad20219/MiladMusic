@@ -1,15 +1,15 @@
-import 'package:flutify_app/core/utils/artwork_palette.dart';
-import 'package:flutify_app/main.dart';
-import 'package:flutify_app/models/playlist.dart';
-import 'package:flutify_app/models/track.dart';
-import 'package:flutify_app/providers/playback_provider.dart';
-import 'package:flutify_app/services/eme/eme_player.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/ui/screens/main_shell.dart';
-import 'package:flutify_app/ui/shell/desktop/library_sidebar.dart';
-import 'package:flutify_app/ui/shell/desktop/library_sidebar_item.dart';
-import 'package:flutify_app/ui/shell/desktop/now_playing_details.dart';
-import 'package:flutify_app/ui/widgets/desktop_player_bar.dart';
+import 'package:milad_app/core/utils/artwork_palette.dart';
+import 'package:milad_app/main.dart';
+import 'package:milad_app/models/playlist.dart';
+import 'package:milad_app/models/track.dart';
+import 'package:milad_app/providers/playback_provider.dart';
+import 'package:milad_app/services/eme/eme_player.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/ui/screens/main_shell.dart';
+import 'package:milad_app/ui/shell/desktop/library_sidebar.dart';
+import 'package:milad_app/ui/shell/desktop/library_sidebar_item.dart';
+import 'package:milad_app/ui/shell/desktop/now_playing_details.dart';
+import 'package:milad_app/ui/widgets/desktop_player_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
@@ -38,7 +38,7 @@ void main() {
     await storage.auth.setUsername('synthetic-user');
     await storage.auth.setDisplayName('Synthetic User');
     await tester.pumpWidget(
-      FlutifyApp(
+      MiladApp(
         storageService: storage,
         audioEngine: FakeAudioPlayerService(),
         emePlayer: EmePlayer(),

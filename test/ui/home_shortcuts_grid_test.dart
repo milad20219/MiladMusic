@@ -1,8 +1,8 @@
-import 'package:flutify_app/l10n/l10n.dart';
-import 'package:flutify_app/models/home_feed.dart';
-import 'package:flutify_app/ui/screens/home/widgets/home_shortcuts_grid.dart';
-import 'package:flutify_app/ui/widgets/cover_image.dart';
-import 'package:flutify_app/ui/widgets/hover_builder.dart';
+import 'package:milad_app/l10n/l10n.dart';
+import 'package:milad_app/models/home_feed.dart';
+import 'package:milad_app/ui/screens/home/widgets/home_shortcuts_grid.dart';
+import 'package:milad_app/ui/widgets/cover_image.dart';
+import 'package:milad_app/ui/widgets/hover_builder.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

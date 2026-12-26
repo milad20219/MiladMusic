@@ -42,7 +42,7 @@ import '../services/taskbar_lyrics/taskbar_lyrics_controls.dart';
 import '../services/updates/update_service.dart';
 import '../services/widget/widget_bridge.dart';
 import '../ui/app_automation.dart';
-import '../ui/flutify_material_app.dart';
+import '../ui/milad_material_app.dart';
 import '../ui/shell/desktop/desktop_window.dart';
 import '../ui/widgets/automatic_gateway_binding.dart';
 import '../ui/widgets/dynamic_accent_sync.dart';
@@ -54,13 +54,13 @@ import 'wiring/played_track_recorder.dart';
 import 'wiring/update_resume_wiring.dart';
 
 /// The composition root: installs every service and state provider, wires
-/// them together, and shows [FlutifyMaterialApp] below them.
+/// them together, and shows [MiladMaterialApp] below them.
 ///
 /// Only the services are passed in (by the bootstrap code or by tests); the
 /// state providers are created here. Optional services left null switch the
 /// matching feature off, which is how widget tests keep network and platform
 /// code out of the way.
-class FlutifyApp extends StatelessWidget {
+class MiladApp extends StatelessWidget {
   final StorageService storageService;
   final AudioEngine audioEngine;
 
@@ -145,7 +145,7 @@ class FlutifyApp extends StatelessWidget {
   /// Optional external driver, such as the self-test E2E runner.
   final AppAutomation? automation;
 
-  const FlutifyApp({
+  const MiladApp({
     super.key,
     required this.storageService,
     required this.audioEngine,
@@ -245,7 +245,7 @@ class FlutifyApp extends StatelessWidget {
         child: AutomaticGatewayBinding(
           regionGate: playbackRegionGate,
           child: DynamicAccentSync(
-            child: FlutifyMaterialApp(
+            child: MiladMaterialApp(
               automation: automation,
               showOnboarding: showOnboarding,
             ),

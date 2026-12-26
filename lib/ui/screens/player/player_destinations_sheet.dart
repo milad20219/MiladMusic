@@ -5,7 +5,7 @@ import '../../../l10n/l10n.dart';
 import '../../../models/artist.dart';
 import '../../../models/track.dart';
 import '../../../services/spotify_api_service.dart';
-import '../../../theme/flutify_tokens.dart';
+import '../../../theme/milad_tokens.dart';
 import '../../navigation/app_routes.dart';
 import '../../widgets/app_modal.dart';
 import '../../widgets/cover_image.dart';

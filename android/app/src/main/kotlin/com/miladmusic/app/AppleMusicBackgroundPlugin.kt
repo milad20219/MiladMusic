@@ -33,7 +33,7 @@ class AppleMusicBackgroundPlugin : FlutterPlugin, MethodChannel.MethodCallHandle
         this.binding = binding
         thread = HandlerThread("lyrics-micro-canvas").apply { start() }
         worker = Handler(thread.looper)
-        channel = MethodChannel(binding.binaryMessenger, "com.flutify/apple_music_background")
+        channel = MethodChannel(binding.binaryMessenger, "com.milad/apple_music_background")
         channel.setMethodCallHandler(this)
     }
 

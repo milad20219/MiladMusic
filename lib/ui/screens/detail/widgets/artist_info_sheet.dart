@@ -9,7 +9,7 @@ import '../../../../l10n/l10n.dart';
 import '../../../../models/artist.dart';
 import '../../../../models/artist_overview.dart';
 import '../../../../theme/artist_artwork_scheme.dart';
-import '../../../../theme/flutify_tokens.dart';
+import '../../../../theme/milad_tokens.dart';
 import '../../../widgets/cover_image.dart';
 import '../../../widgets/freeze_when_covered.dart';
 

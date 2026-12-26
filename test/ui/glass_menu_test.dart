@@ -1,5 +1,5 @@
-import 'package:flutify_app/ui/widgets/liquid_glass.dart';
-import 'package:flutify_app/ui/widgets/menu/desktop_menu.dart';
+import 'package:milad_app/ui/widgets/liquid_glass.dart';
+import 'package:milad_app/ui/widgets/menu/desktop_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';

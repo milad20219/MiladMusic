@@ -30,7 +30,7 @@ Future<void> main() async {
   final prefs =
       jsonDecode(
             File(
-              '${Platform.environment['APPDATA']}\\com.flutify.music\\flutify_app\\shared_preferences.json',
+              '${Platform.environment['APPDATA']}\\com.milad.music\\milad_app\\shared_preferences.json',
             ).readAsStringSync(),
           )
           as Map<String, dynamic>;
@@ -138,6 +138,6 @@ Future<void> main() async {
     'dart garbage license HTTP ${garbage.statusCode} ${garbage.body}',
   );
   File(
-    '${Directory.systemTemp.path}\\flutify_probe_tokens.txt',
+    '${Directory.systemTemp.path}\\milad_probe_tokens.txt',
   ).writeAsStringSync('$token\n$ct');
 }

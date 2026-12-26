@@ -1,6 +1,6 @@
-import 'package:flutify_app/theme/flutify_tokens.dart';
-import 'package:flutify_app/ui/widgets/menu/desktop_menu.dart';
-import 'package:flutify_app/ui/widgets/menu/mobile_menu.dart';
+import 'package:milad_app/theme/milad_tokens.dart';
+import 'package:milad_app/ui/widgets/menu/desktop_menu.dart';
+import 'package:milad_app/ui/widgets/menu/mobile_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -12,7 +12,7 @@ void main() {
       useMaterial3: true,
       colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xff277af7)),
       extensions: [
-        FlutifyTokens(
+        MiladTokens(
           accent: const Color(0xff277af7),
           onAccent: Colors.white,
           glassSigma: 20,

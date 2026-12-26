@@ -1,12 +1,12 @@
 import 'dart:convert';
 
-import 'package:flutify_app/core/utils/artwork_palette.dart';
-import 'package:flutify_app/main.dart';
-import 'package:flutify_app/models/appearance.dart';
-import 'package:flutify_app/services/eme/eme_player.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/ui/screens/settings/settings_category.dart';
-import 'package:flutify_app/ui/screens/settings/settings_screen.dart';
+import 'package:milad_app/core/utils/artwork_palette.dart';
+import 'package:milad_app/main.dart';
+import 'package:milad_app/models/appearance.dart';
+import 'package:milad_app/services/eme/eme_player.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/ui/screens/settings/settings_category.dart';
+import 'package:milad_app/ui/screens/settings/settings_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -65,7 +65,7 @@ void main() {
         for (final width in widths) {
           tester.view.physicalSize = Size(width, height);
           await tester.pumpWidget(
-            FlutifyApp(
+            MiladApp(
               key: ValueKey(width),
               storageService: storage,
               audioEngine: FakeAudioPlayerService(),

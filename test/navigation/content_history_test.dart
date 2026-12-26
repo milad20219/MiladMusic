@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutify_app/ui/navigation/content_history.dart';
+import 'package:milad_app/ui/navigation/content_history.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

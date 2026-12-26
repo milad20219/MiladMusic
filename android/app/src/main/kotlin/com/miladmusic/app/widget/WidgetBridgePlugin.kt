@@ -20,7 +20,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.coroutines.resume
 
 /**
- * Dart <-> native widget channel (channel `flutify/widget_bridge`).
+ * Dart <-> native widget channel (channel `milad/widget_bridge`).
  *
  * Dart -> native: "update" track + playback state, "queue" source name + up
  * next list, "clear" to reset, "requestPin" to add a widget style to the home
@@ -51,7 +51,7 @@ object WidgetBridgePlugin {
         // engine
         if (this.engine === engine) return
         this.engine = engine
-        channel = MethodChannel(engine.dartExecutor.binaryMessenger, "flutify/widget_bridge").apply {
+        channel = MethodChannel(engine.dartExecutor.binaryMessenger, "milad/widget_bridge").apply {
             setMethodCallHandler { call, result ->
                 when (call.method) {
                     "update" -> {
@@ -67,7 +67,7 @@ object WidgetBridgePlugin {
                     "clear" -> {
                         writes.trySend {
                             WidgetStateStore.clear(context)
-                            FlutifyWidgets.refreshAll(context)
+                            MiladWidgets.refreshAll(context)
                         }
                         result.success(null)
                     }
@@ -129,7 +129,7 @@ object WidgetBridgePlugin {
         writes.trySend {
             // Redraw once the new locale config reaches this process
             delay(800)
-            FlutifyWidgets.refreshAll(context)
+            MiladWidgets.refreshAll(context)
         }
     }
 
@@ -169,7 +169,7 @@ object WidgetBridgePlugin {
             val next = transform(WidgetStateStore.current(context))
             ArtworkCache.load(next.coverPath)
             WidgetStateStore.update(context) { transform(it) }
-            FlutifyWidgets.refreshAll(context)
+            MiladWidgets.refreshAll(context)
         }
     }
 

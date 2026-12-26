@@ -10,7 +10,7 @@ import '../../../l10n/l10n.dart';
 import '../../../models/shortcut_settings.dart';
 import '../../../services/screen_reader/screen_reader.dart';
 import '../../../services/super_screen/super_screen_channel.dart';
-import '../../../theme/flutify_tokens.dart';
+import '../../../theme/milad_tokens.dart';
 import '../../../theme/md3e_typography.dart';
 import '../keyboard_shortcuts.dart';
 

@@ -1,14 +1,14 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutify_app/l10n/app_locale.dart';
-import 'package:flutify_app/models/track.dart';
-import 'package:flutify_app/models/track_credits.dart';
-import 'package:flutify_app/services/pathfinder/credits_parser.dart';
-import 'package:flutify_app/services/pathfinder/desktop_data_source.dart';
-import 'package:flutify_app/services/spotify_api_service.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/ui/widgets/track_actions/track_credits_view.dart';
+import 'package:milad_app/l10n/app_locale.dart';
+import 'package:milad_app/models/track.dart';
+import 'package:milad_app/models/track_credits.dart';
+import 'package:milad_app/services/pathfinder/credits_parser.dart';
+import 'package:milad_app/services/pathfinder/desktop_data_source.dart';
+import 'package:milad_app/services/spotify_api_service.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/ui/widgets/track_actions/track_credits_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;

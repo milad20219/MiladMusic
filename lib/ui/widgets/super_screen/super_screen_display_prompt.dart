@@ -10,7 +10,7 @@ import '../../../services/super_screen/super_screen_controls.dart';
 import '../../shell/desktop/desktop_window.dart';
 import '../app_button.dart';
 import '../app_modal.dart';
-import '../flutify_dialog.dart';
+import '../milad_dialog.dart';
 import 'super_screen_settings_list.dart';
 
 /// Offers to start the super screen on a display that was just connected to
@@ -122,7 +122,7 @@ class _NewDisplayDialogState extends State<_NewDisplayDialog> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    return FlutifyDialog(
+    return MiladDialog(
       icon: const Icon(Icons.tv_rounded),
       title: l10n.superScreenNewDisplayTitle,
       content: SizedBox(

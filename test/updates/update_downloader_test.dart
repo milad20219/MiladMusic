@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
-import 'package:flutify_app/services/updates/update_downloader.dart';
+import 'package:milad_app/services/updates/update_downloader.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -15,7 +15,7 @@ void main() {
   final digest = sha256.convert(bytes).toString();
 
   setUp(() async {
-    temporary = await Directory.systemTemp.createTemp('flutify-download-test-');
+    temporary = await Directory.systemTemp.createTemp('milad-download-test-');
     destination = File(p.join(temporary.path, 'update.zip'));
   });
   tearDown(() async {

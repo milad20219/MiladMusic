@@ -1,13 +1,13 @@
 import 'dart:async';
 import 'dart:typed_data';
 
-import 'package:flutify_app/models/app_preferences.dart';
-import 'package:flutify_app/models/lyrics.dart';
-import 'package:flutify_app/models/lyrics_query.dart';
-import 'package:flutify_app/services/media_controls/multi_media_controls.dart';
-import 'package:flutify_app/services/media_controls/system_media_controls.dart';
-import 'package:flutify_app/services/taskbar_lyrics/taskbar_lyrics_channel.dart';
-import 'package:flutify_app/services/taskbar_lyrics/taskbar_lyrics_controls.dart';
+import 'package:milad_app/models/app_preferences.dart';
+import 'package:milad_app/models/lyrics.dart';
+import 'package:milad_app/models/lyrics_query.dart';
+import 'package:milad_app/services/media_controls/multi_media_controls.dart';
+import 'package:milad_app/services/media_controls/system_media_controls.dart';
+import 'package:milad_app/services/taskbar_lyrics/taskbar_lyrics_channel.dart';
+import 'package:milad_app/services/taskbar_lyrics/taskbar_lyrics_controls.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';

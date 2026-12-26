@@ -4,7 +4,7 @@ import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 
 import '../core/constants/spotify_endpoints.dart';
-import '../core/platform/flutify_platform.dart';
+import '../core/platform/milad_platform.dart';
 import '../l10n/app_locale.dart';
 import '../models/album.dart';
 import '../models/artist.dart';
@@ -85,10 +85,10 @@ class SpotifyApiService {
 
   /// Apple Music artist header images / motion video (public catalog API,
   /// unrelated to the Spotify account).
-  /// No requests are made in tests ([FlutifyPlatform.isTest]).
+  /// No requests are made in tests ([MiladPlatform.isTest]).
   late final AppleMusicArtistService appleMusicArtist = AppleMusicArtistService(
     _client,
-    enabled: !FlutifyPlatform.isTest,
+    enabled: !MiladPlatform.isTest,
   );
 
   /// The official vertical discovery feed (Watch Feed): "Discover something

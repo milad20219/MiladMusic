@@ -1,9 +1,9 @@
-import 'package:flutify_app/models/album.dart';
-import 'package:flutify_app/ui/navigation/app_routes.dart';
-import 'package:flutify_app/ui/screens/detail/artist_catalog_screen.dart';
-import 'package:flutify_app/ui/screens/detail/widgets/artist_catalog_widgets.dart';
-import 'package:flutify_app/ui/screens/main_shell.dart';
-import 'package:flutify_app/ui/widgets/cover_image.dart';
+import 'package:milad_app/models/album.dart';
+import 'package:milad_app/ui/navigation/app_routes.dart';
+import 'package:milad_app/ui/screens/detail/artist_catalog_screen.dart';
+import 'package:milad_app/ui/screens/detail/widgets/artist_catalog_widgets.dart';
+import 'package:milad_app/ui/screens/main_shell.dart';
+import 'package:milad_app/ui/widgets/cover_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';

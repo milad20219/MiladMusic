@@ -1,7 +1,7 @@
-import 'package:flutify_app/models/artist.dart';
-import 'package:flutify_app/models/catalog_page.dart';
-import 'package:flutify_app/models/playlist.dart';
-import 'package:flutify_app/models/track.dart';
+import 'package:milad_app/models/artist.dart';
+import 'package:milad_app/models/catalog_page.dart';
+import 'package:milad_app/models/playlist.dart';
+import 'package:milad_app/models/track.dart';
 
 List<SpotifyTrack> tracks(int from, int to) => [
   for (var index = from; index < to; index++)

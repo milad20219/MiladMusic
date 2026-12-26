@@ -10,7 +10,7 @@ import '../../providers/preferences_provider.dart';
 import '../../providers/spotify_provider.dart';
 import '../../services/taskbar_lyrics/taskbar_lyrics_channel.dart';
 import '../../services/taskbar_lyrics/taskbar_lyrics_controls.dart';
-import '../../theme/flutify_tokens.dart';
+import '../../theme/milad_tokens.dart';
 import '../shell/desktop/desktop_window.dart';
 
 /// Wires taskbar lyrics to the UI state (placed in MaterialApp.builder since
@@ -23,7 +23,7 @@ import '../shell/desktop/desktop_window.dart';
 /// - Lyrics source = SpotifyProvider (shares the cache and LRCLIB completion
 ///   with in-app lyrics); lyrics fetched in the app are synced to the
 ///   taskbar;
-/// - The context menu's `打开 Flutify` brings the window to the front, and
+/// - The context menu's `打开 Milad` brings the window to the front, and
 ///   `关闭任务栏歌词` writes back to settings.
 /// Returns [child] as is when no [TaskbarLyricsControls] is injected
 /// (non-Windows, tests).

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """InstaBox persistent Android box lifecycle, in-app Settings upgrade driver,
-and Mock E2E orchestrator for Flutify CI.
+and Mock E2E orchestrator for Milad CI.
 
 Design guarantees:
 - Reuses a single named persistent InstaBox Android container (`create` as a
   persistent box, `resume`/`start` on later runs, `suspend` after cleanup).
-- Never destroys the container and never removes or resets the installed Flutify package.
+- Never destroys the container and never removes or resets the installed Milad package.
 - Cleans only temporary E2E outputs, staging files, and app process state.
 - Drives real in-app Settings -> self-test channel -> Check updates -> Download ->
   SHA-256 verification -> Android PackageInstaller in-place upgrade before E2E.
@@ -30,13 +30,13 @@ import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 
-PACKAGE_ID = "com.flutify.music.flutify_app"
+PACKAGE_ID = "com.milad.music.milad_app"
 MAIN_ACTIVITY = f"{PACKAGE_ID}/.MainActivity"
-DEVICE_E2E_DIR = f"/sdcard/Android/data/{PACKAGE_ID}/files/flutify_e2e"
-BOX_OUT_DIR = "/data/home/flutify_e2e_out"
-BOX_STAGE_DIR = "/data/home/flutify_stage"
-BOX_KEYSTORE_DIR = "/data/home/flutify-e2e-keystore"
-UI_DUMP_DEVICE_PATH = "/data/local/tmp/flutify_ui.xml"
+DEVICE_E2E_DIR = f"/sdcard/Android/data/{PACKAGE_ID}/files/milad_e2e"
+BOX_OUT_DIR = "/data/home/milad_e2e_out"
+BOX_STAGE_DIR = "/data/home/milad_stage"
+BOX_KEYSTORE_DIR = "/data/home/milad-e2e-keystore"
+UI_DUMP_DEVICE_PATH = "/data/local/tmp/milad_ui.xml"
 
 # Shell helpers prepended to every box script that talks to adb.
 #
@@ -418,12 +418,12 @@ def clean_environment(
     *,
     suspend: bool = False,
 ) -> None:
-    """Clean temporary E2E & staging state on the box without uninstalling Flutify or destroying the box."""
+    """Clean temporary E2E & staging state on the box without uninstalling Milad or destroying the box."""
     clean_cmd = f"""
 set +e
 adb shell am force-stop {shlex.quote(PACKAGE_ID)} >/dev/null 2>&1 || true
-adb shell rm -rf {shlex.quote(DEVICE_E2E_DIR)} {shlex.quote(UI_DUMP_DEVICE_PATH)} /data/local/tmp/flutify* >/dev/null 2>&1 || true
-rm -rf {shlex.quote(BOX_OUT_DIR)} {shlex.quote(BOX_STAGE_DIR)} /data/home/flutify_*.apk >/dev/null 2>&1 || true
+adb shell rm -rf {shlex.quote(DEVICE_E2E_DIR)} {shlex.quote(UI_DUMP_DEVICE_PATH)} /data/local/tmp/milad* >/dev/null 2>&1 || true
+rm -rf {shlex.quote(BOX_OUT_DIR)} {shlex.quote(BOX_STAGE_DIR)} /data/home/milad_*.apk >/dev/null 2>&1 || true
 """
     runner.exec_box(box_name, clean_cmd, check=False, timeout=120)
     if suspend:
@@ -445,7 +445,7 @@ def parse_dumpsys_package(output: str) -> tuple[int | None, str | None]:
 
 
 def get_installed_package_info(runner: Runner, box_name: str) -> tuple[int | None, str | None]:
-    """Query currently installed Flutify versionCode & versionName on the Android container."""
+    """Query currently installed Milad versionCode & versionName on the Android container."""
     res = runner.exec_box(
         box_name,
         f"adb shell dumpsys package {shlex.quote(PACKAGE_ID)} 2>/dev/null || true",
@@ -475,8 +475,8 @@ def select_baseline_releases(
         has_apk = any(
             isinstance(a, dict)
             and str(a.get("name", "")) in (
-                f"Flutify-{tag}-android-x86_64.apk",
-                f"Flutify-{tag}-android-universal.apk",
+                f"Milad-{tag}-android-x86_64.apk",
+                f"Milad-{tag}-android-universal.apk",
             )
             for a in assets
         )
@@ -500,8 +500,8 @@ def determine_upgrade_action(
     if installed_vc == target_vc:
         return "already_latest"
     raise RuntimeError(
-        f"Installed Flutify versionCode ({installed_vc}) exceeds target versionCode ({target_vc}). "
-        "Refusing to uninstall Flutify from the persistent box."
+        f"Installed Milad versionCode ({installed_vc}) exceeds target versionCode ({target_vc}). "
+        "Refusing to uninstall Milad from the persistent box."
     )
 
 
@@ -600,7 +600,7 @@ def ensure_persistent_box_keystore(
     github_env_path: Path | None = None,
 ) -> dict[str, str]:
     """Reuse or create once a dedicated persistent E2E keystore inside InstaBox /data."""
-    remote_p12 = f"{BOX_KEYSTORE_DIR}/flutify-e2e.p12"
+    remote_p12 = f"{BOX_KEYSTORE_DIR}/milad-e2e.p12"
     remote_meta = f"{BOX_KEYSTORE_DIR}/keystore.json"
     probe = runner.exec_box(
         box_name,
@@ -615,14 +615,14 @@ def ensure_persistent_box_keystore(
             check=True,
             timeout=60,
         )
-        pulled = local_output_p12.parent / "flutify-e2e.p12"
+        pulled = local_output_p12.parent / "milad-e2e.p12"
         if pulled != local_output_p12 and pulled.exists():
             shutil.move(str(pulled), str(local_output_p12))
     else:
         import secrets
 
         password = secrets.token_hex(24)
-        alias = "flutify-e2e-persistent"
+        alias = "milad-e2e-persistent"
         local_output_p12.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(
             [
@@ -646,7 +646,7 @@ def ensure_persistent_box_keystore(
                 "-keypass",
                 password,
                 "-dname",
-                "CN=Flutify Persistent E2E,OU=CI InstaBox",
+                "CN=Milad Persistent E2E,OU=CI InstaBox",
             ],
             check=True,
             stdout=subprocess.DEVNULL,
@@ -787,7 +787,7 @@ def find_node_by_labels(
 
 
 def find_settings_tap_target(nodes: list[dict[str, Any]]) -> tuple[int, int] | None:
-    """Locate Settings entry point on either new (Semantics-labeled) or older Flutify builds."""
+    """Locate Settings entry point on either new (Semantics-labeled) or older Milad builds."""
     direct = find_node_by_labels(nodes, LABELS_SETTINGS)
     if direct is not None:
         return direct["center"]
@@ -839,16 +839,16 @@ def apply_inapp_downloaded_apk_if_needed(
     """Apply the verified update APK when headless PackageInstaller UI does not complete."""
     script = (
         f"apk=$(adb shell 'su 0 sh -c \"ls -t "
-        f"/data/user/0/{PACKAGE_ID}/cache/flutify-updates/download-*/*.apk "
-        f"/data/data/{PACKAGE_ID}/cache/flutify-updates/download-*/*.apk "
+        f"/data/user/0/{PACKAGE_ID}/cache/milad-updates/download-*/*.apk "
+        f"/data/data/{PACKAGE_ID}/cache/milad-updates/download-*/*.apk "
         f"2>/dev/null | head -n 1\" || ls -t "
-        f"/data/user/0/{PACKAGE_ID}/cache/flutify-updates/download-*/*.apk "
-        f"/data/data/{PACKAGE_ID}/cache/flutify-updates/download-*/*.apk "
+        f"/data/user/0/{PACKAGE_ID}/cache/milad-updates/download-*/*.apk "
+        f"/data/data/{PACKAGE_ID}/cache/milad-updates/download-*/*.apk "
         f"2>/dev/null | head -n 1' | tr -d '\\r'); "
         f"if [ -z \"$apk\" ]; then exit 1; fi; "
-        f"adb shell \"(su 0 sh -c 'cp \\\"$apk\\\" /data/local/tmp/flutify_inapp_update.apk && chmod 644 /data/local/tmp/flutify_inapp_update.apk' || cp '$apk' /data/local/tmp/flutify_inapp_update.apk) && "
-        f"pm install -r /data/local/tmp/flutify_inapp_update.apk && "
-        f"rm -f /data/local/tmp/flutify_inapp_update.apk\""
+        f"adb shell \"(su 0 sh -c 'cp \\\"$apk\\\" /data/local/tmp/milad_inapp_update.apk && chmod 644 /data/local/tmp/milad_inapp_update.apk' || cp '$apk' /data/local/tmp/milad_inapp_update.apk) && "
+        f"pm install -r /data/local/tmp/milad_inapp_update.apk && "
+        f"rm -f /data/local/tmp/milad_inapp_update.apk\""
     )
     res = runner.exec_box(box_name, script, check=False, timeout=180)
     if res.returncode == 0 and "Success" in (res.stdout or ""):
@@ -906,7 +906,7 @@ def fetch_github_releases(repo: str, token: str | None) -> list[dict[str, Any]]:
     headers = {
         "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
-        "User-Agent": "Flutify-InstaBox-E2E",
+        "User-Agent": "Milad-InstaBox-E2E",
     }
     if token:
         headers["Authorization"] = f"Bearer {token}"
@@ -919,7 +919,7 @@ def fetch_github_releases(repo: str, token: str | None) -> list[dict[str, Any]]:
 
 
 def download_release_asset(url: str, destination: Path, token: str | None) -> Path:
-    headers = {"User-Agent": "Flutify-InstaBox-E2E"}
+    headers = {"User-Agent": "Milad-InstaBox-E2E"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
     req = urllib.request.Request(url, headers=headers)
@@ -970,7 +970,7 @@ SETTINGS_STALLED_DUMPS = 4
 
 
 def open_update_section(runner: Runner, box_name: str) -> tuple[list[dict[str, Any]], tuple[int, int]]:
-    """Launch Flutify and walk Settings to UpdateSection (or stop at an open UpdateDialog).
+    """Launch Milad and walk Settings to UpdateSection (or stop at an open UpdateDialog).
 
     Returns the last UI nodes and the screen size; raises `SettingsStalled` when the UI can't be read
     or no longer moves.
@@ -999,7 +999,7 @@ def open_update_section(runner: Runner, box_name: str) -> tuple[list[dict[str, A
         time.sleep(2)
 
     if not nodes:
-        raise SettingsStalled("Flutify did not expose any UI nodes within 40s after launch")
+        raise SettingsStalled("Milad did not expose any UI nodes within 40s after launch")
 
     # Open Settings directly (prefer Settings flow even if startup toast appears, so channel switching is exercised).
     settings_pt = find_settings_tap_target(nodes)
@@ -1063,7 +1063,7 @@ def drive_settings_upgrade(
     previous_vn: str,
     target_apk: Path | None = None,
 ) -> dict[str, Any]:
-    """Launch installed Flutify in normal mode and drive Settings -> self-test upgrade."""
+    """Launch installed Milad in normal mode and drive Settings -> self-test upgrade."""
     print(
         f"[upgrade] Starting in-app Settings upgrade from vCode={previous_vc} "
         f"({previous_vn}) -> target vCode={target_vc} ({target_tag})"
@@ -1263,7 +1263,7 @@ def drive_settings_upgrade(
         # Handle unknown-sources Settings page if Android opened it.
         unknown_src = find_node_by_labels(nodes, LABELS_ANDROID_UNKNOWN_SOURCES)
         if unknown_src is not None or "com.android.settings" in pkgs:
-            print("[upgrade] Granting unknown-sources permission and returning to Flutify...")
+            print("[upgrade] Granting unknown-sources permission and returning to Milad...")
             if unknown_src is not None:
                 adb_tap(runner, box_name, unknown_src["center"])
             runner.exec_box(
@@ -1345,7 +1345,7 @@ def run_mock_e2e_and_collect(
     box_name: str,
     out_dir: Path,
 ) -> None:
-    """Launch Flutify in `--mock --self-test-e2e=auto` and pull screenshots & metrics."""
+    """Launch Milad in `--mock --self-test-e2e=auto` and pull screenshots & metrics."""
     out_dir.mkdir(parents=True, exist_ok=True)
     # Healing only happens before the app is launched and must leave the 300s E2E wait plus the pull:
     # the container is never restarted here, and healing stops ~360s before the exec timeout.
@@ -1367,11 +1367,11 @@ for attempt in 1 2 3 4 5; do
 done
 adb shell rm -rf {shlex.quote(DEVICE_E2E_DIR)}
 for attempt in 1 2 3 4 5; do
-  if timeout 60 adb shell am start -W -n {shlex.quote(MAIN_ACTIVITY)} --ez flutify_mock true --es flutify_e2e auto; then
+  if timeout 60 adb shell am start -W -n {shlex.quote(MAIN_ACTIVITY)} --ez milad_mock true --es milad_e2e auto; then
     break
   fi
   if [ "$attempt" -eq 5 ]; then
-    echo "Failed to launch Flutify for E2E after $attempt attempts" >&2
+    echo "Failed to launch Milad for E2E after $attempt attempts" >&2
     exit 1
   fi
   echo "Retrying am start after transient activity service failure (attempt $attempt)..."
@@ -1448,9 +1448,9 @@ def run_android_e2e(
         )
 
         installed_vc, installed_vn = get_installed_package_info(runner, box_name)
-        print(f"[box] Currently installed Flutify: vCode={installed_vc}, vName={installed_vn}")
+        print(f"[box] Currently installed Milad: vCode={installed_vc}, vName={installed_vn}")
 
-        with tempfile.TemporaryDirectory(prefix="flutify-instabox-") as tmp_str:
+        with tempfile.TemporaryDirectory(prefix="milad-instabox-") as tmp_str:
             tmp_dir = Path(tmp_str)
             baseline_apk: Path | None = None
             baseline_tag: str | None = None
@@ -1460,8 +1460,8 @@ def run_android_e2e(
                 for rel in select_baseline_releases(releases, target_tag):
                     rel_tag = str(rel["tag_name"])
                     for preferred_name in (
-                        f"Flutify-{rel_tag}-android-x86_64.apk",
-                        f"Flutify-{rel_tag}-android-universal.apk",
+                        f"Milad-{rel_tag}-android-x86_64.apk",
+                        f"Milad-{rel_tag}-android-universal.apk",
                     ):
                         asset = next(
                             (
@@ -1500,7 +1500,7 @@ def run_android_e2e(
                     raise RuntimeError(
                         f"Signing certificate mismatch on reused box '{box_name}': "
                         f"installed={installed_cert} vs target={target_cert}. "
-                        "Refusing to uninstall Flutify; re-sign with matching keystore."
+                        "Refusing to uninstall Milad; re-sign with matching keystore."
                     )
 
             action = determine_upgrade_action(

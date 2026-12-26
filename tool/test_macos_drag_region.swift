@@ -4,7 +4,7 @@ import ObjectiveC
 // Compile with:
 // swiftc -target "$(uname -m)-apple-macos12.0" \
 //   macos/Runner/TrafficLightAligner.swift tool/test_macos_drag_region.swift \
-//   -o /tmp/flutify-drag-region-test
+//   -o /tmp/milad-drag-region-test
 //
 // Default (production): use TrafficLightAligner's real configuration and fail if
 // AppKit treats a search-box point as an implicit drag, including after resize
@@ -53,7 +53,7 @@ private final class FlutterLikeView: NSView {
     for (text, point) in [
       ("SEARCH: must not move", NSPoint(x: 245, y: 18)),
       ("EXPLICIT performDrag", NSPoint(x: 635, y: 18)),
-      ("Flutify Drag Probe — \(mode)", NSPoint(x: 30, y: 100)),
+      ("Milad Drag Probe — \(mode)", NSPoint(x: 30, y: 100)),
       ("Drag inside BLUE, then ORANGE. Frame changes print to terminal.", NSPoint(x: 30, y: 135)),
       ("Blue matches Flutter: opaque NSView, no native NSTextField.", NSPoint(x: 30, y: 165)),
       ("Orange explicitly invokes NSWindow.performDrag(with:).", NSPoint(x: 30, y: 195)),
@@ -241,7 +241,7 @@ enum DragRegionTest {
     NSApp.finishLaunching()
     let window = NativeDragTestWindow(contentRect: NSRect(x: 100, y: 100, width: 900, height: 420),
       styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
-    window.title = "Flutify Drag Probe [\(mode)]"
+    window.title = "Milad Drag Probe [\(mode)]"
     window.isReleasedWhenClosed = false
     let content = FlutterLikeView(frame: NSRect(x: 0, y: 0, width: 900, height: 420))
     content.mode = mode

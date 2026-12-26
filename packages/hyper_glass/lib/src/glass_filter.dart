@@ -340,7 +340,7 @@ class GlassFx {
   /// uDynamicLightDirection, the moving light inside [iconRect].
   final List<double>? dynamicLight;
 
-  // Value equality (Flutify): a surface reuses its last rendered glass when nothing it draws from changed.
+  // Value equality (Milad): a surface reuses its last rendered glass when nothing it draws from changed.
   @override
   bool operator ==(Object other) =>
       other is GlassFx &&

@@ -288,7 +288,7 @@ class LinuxChrome {
   }
 
   /// Whether to add `--no-sandbox`: when running as root (effective UID 0) or
-  /// when `FLUTIFY_CHROME_NO_SANDBOX=1` is set.
+  /// when `MILAD_CHROME_NO_SANDBOX=1` is set.
   /// Chrome refuses to run as root with the sandbox, and exits right away
   /// without it.
   static bool needsNoSandbox({
@@ -296,7 +296,7 @@ class LinuxChrome {
     String? procStatus,
   }) {
     final env = environment ?? Platform.environment;
-    if (env['FLUTIFY_CHROME_NO_SANDBOX'] == '1') return true;
+    if (env['MILAD_CHROME_NO_SANDBOX'] == '1') return true;
     String? status = procStatus;
     if (status == null) {
       try {
@@ -578,13 +578,13 @@ class LinuxChromeManager {
   /// Whether to use windowless headless mode.
   /// Headless by default (no window, audio still goes to the system); always
   /// windowed when [visible] needs a window.
-  /// Set `FLUTIFY_CHROME_WINDOW=1` (or the old `FLUTIFY_CHROME_HEADLESS=0`)
+  /// Set `MILAD_CHROME_WINDOW=1` (or the old `MILAD_CHROME_HEADLESS=0`)
   /// to force windowed mode for debugging.
   static bool _desiredHeadless(bool visible) {
     if (visible) return false;
     final forceWindow =
-        Platform.environment['FLUTIFY_CHROME_WINDOW'] == '1' ||
-        Platform.environment['FLUTIFY_CHROME_HEADLESS'] == '0';
+        Platform.environment['MILAD_CHROME_WINDOW'] == '1' ||
+        Platform.environment['MILAD_CHROME_HEADLESS'] == '0';
     return !forceWindow;
   }
 
@@ -667,7 +667,7 @@ class LinuxChromeManager {
   }
 
   Future<void> _launch(bool visible) async {
-    final override = Platform.environment['FLUTIFY_CHROME_PROFILE_DIR'];
+    final override = Platform.environment['MILAD_CHROME_PROFILE_DIR'];
     final dir = override != null && override.isNotEmpty
         ? Directory(override)
         : Directory(

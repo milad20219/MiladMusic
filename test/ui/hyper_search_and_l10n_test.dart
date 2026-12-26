@@ -1,17 +1,17 @@
-import 'package:flutify_app/l10n/app_locale.dart';
-import 'package:flutify_app/l10n/app_localizations.dart';
-import 'package:flutify_app/l10n/model_labels.dart';
-import 'package:flutify_app/models/home_feed.dart';
-import 'package:flutify_app/providers/library_provider.dart';
-import 'package:flutify_app/providers/playback_provider.dart';
-import 'package:flutify_app/providers/spotify_provider.dart';
-import 'package:flutify_app/services/spotify_api_service.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/theme/flutify_tokens.dart';
-import 'package:flutify_app/theme/hyper_back_chevron.dart';
-import 'package:flutify_app/ui/screens/home/home_section_screen.dart';
-import 'package:flutify_app/ui/screens/search/search_screen.dart';
-import 'package:flutify_app/ui/widgets/hyper_surface.dart';
+import 'package:milad_app/l10n/app_locale.dart';
+import 'package:milad_app/l10n/app_localizations.dart';
+import 'package:milad_app/l10n/model_labels.dart';
+import 'package:milad_app/models/home_feed.dart';
+import 'package:milad_app/providers/library_provider.dart';
+import 'package:milad_app/providers/playback_provider.dart';
+import 'package:milad_app/providers/spotify_provider.dart';
+import 'package:milad_app/services/spotify_api_service.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/theme/milad_tokens.dart';
+import 'package:milad_app/theme/hyper_back_chevron.dart';
+import 'package:milad_app/ui/screens/home/home_section_screen.dart';
+import 'package:milad_app/ui/screens/search/search_screen.dart';
+import 'package:milad_app/ui/widgets/hyper_surface.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hyper_glass/hyper_ui.dart' show HySegmented;
@@ -151,7 +151,7 @@ void main() {
             localizationsDelegates: AppLocale.delegates,
             theme: ThemeData(
               extensions: const [
-                FlutifyTokens(
+                MiladTokens(
                   accent: Color(0xff277af7),
                   onAccent: Colors.white,
                   glassSigma: 20,

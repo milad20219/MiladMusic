@@ -1,8 +1,8 @@
 import 'dart:io';
 
-import 'package:flutify_app/services/network/proxy_endpoint.dart';
-import 'package:flutify_app/services/network/system_proxy.dart';
-import 'package:flutify_app/services/network/system_proxy_macos.dart';
+import 'package:milad_app/services/network/proxy_endpoint.dart';
+import 'package:milad_app/services/network/system_proxy.dart';
+import 'package:milad_app/services/network/system_proxy_macos.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// macOS system proxy: parsing the native channel map (a

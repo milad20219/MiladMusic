@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutify_app/services/apple_music/apple_music_artist_service.dart';
+import 'package:milad_app/services/apple_music/apple_music_artist_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';

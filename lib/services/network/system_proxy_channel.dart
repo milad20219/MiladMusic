@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'system_proxy.dart';
 
 /// Wires up the macOS system proxy native channel (MethodChannel
-/// `flutify/system_proxy`).
+/// `milad/system_proxy`).
 ///
 /// GUI apps don't inherit the shell's `http_proxy` environment variable, so on
 /// macOS this must be called first for [SystemProxyReader] to read the
@@ -15,7 +15,7 @@ import 'system_proxy.dart';
 /// of main.dart).
 void installMacOSSystemProxyReader() {
   if (!Platform.isMacOS) return;
-  const channel = MethodChannel('flutify/system_proxy');
+  const channel = MethodChannel('milad/system_proxy');
   SystemProxyReader.macOSSettingsReader = () async {
     try {
       return await channel.invokeMethod<Map<dynamic, dynamic>>(
@@ -30,7 +30,7 @@ void installMacOSSystemProxyReader() {
 }
 
 /// Wires up the Windows system proxy native channel (MethodChannel
-/// `flutify/system_proxy`).
+/// `milad/system_proxy`).
 ///
 /// Static proxies are still read from the registry by
 /// [SystemProxyReader.parseRegQuery]; this adds the automatic configuration
@@ -40,7 +40,7 @@ void installMacOSSystemProxyReader() {
 /// section of main.dart).
 void installWindowsSystemProxyReader() {
   if (!Platform.isWindows) return;
-  const channel = MethodChannel('flutify/system_proxy');
+  const channel = MethodChannel('milad/system_proxy');
   SystemProxyReader.windowsAutoProxyReader = () async {
     try {
       return await channel.invokeMethod<bool>('autoProxyInfo') ?? false;

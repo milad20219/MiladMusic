@@ -2,11 +2,11 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutify_app/models/lyrics.dart';
-import 'package:flutify_app/models/lyrics_query.dart';
-import 'package:flutify_app/services/lyrics/amll_ttml_source.dart';
-import 'package:flutify_app/services/lyrics/community_lyrics.dart';
-import 'package:flutify_app/services/lyrics/lyrics_disk_cache.dart';
+import 'package:milad_app/models/lyrics.dart';
+import 'package:milad_app/models/lyrics_query.dart';
+import 'package:milad_app/services/lyrics/amll_ttml_source.dart';
+import 'package:milad_app/services/lyrics/community_lyrics.dart';
+import 'package:milad_app/services/lyrics/lyrics_disk_cache.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -56,7 +56,7 @@ void main() {
   late LyricsDiskCache cache;
 
   setUp(() {
-    dir = Directory.systemTemp.createTempSync('flutify_amll_test');
+    dir = Directory.systemTemp.createTempSync('milad_amll_test');
     cache = LyricsDiskCache(dir);
   });
   tearDown(() => dir.deleteSync(recursive: true));

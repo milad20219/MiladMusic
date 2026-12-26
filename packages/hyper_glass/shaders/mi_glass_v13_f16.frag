@@ -9,14 +9,14 @@
 #define f16mat2 mat2
 #define f16mat3 mat3
 #define f16mat4 mat4
-#define _198_uUseMaskTex 0 // Flutify: constant in this port (see FLUTIFY_PATCH.md); the uniform is still declared so the layout is unchanged
+#define _198_uUseMaskTex 0 // Milad: constant in this port (see MILAD_PATCH.md); the uniform is still declared so the layout is unchanged
 #define _198_uHit int(_198_uHit__f)
-#define _198_uIconMove 0 // Flutify: constant in this port (see FLUTIFY_PATCH.md); the uniform is still declared so the layout is unchanged
-#define _198_uHasRotation 0 // Flutify: constant in this port (see FLUTIFY_PATCH.md); the uniform is still declared so the layout is unchanged
+#define _198_uIconMove 0 // Milad: constant in this port (see MILAD_PATCH.md); the uniform is still declared so the layout is unchanged
+#define _198_uHasRotation 0 // Milad: constant in this port (see MILAD_PATCH.md); the uniform is still declared so the layout is unchanged
 #define _198_uUsePowGate int(_198_uUsePowGate__f)
-#define _198_colorSpaceConvertMode 0 // Flutify: constant in this port (see FLUTIFY_PATCH.md); the uniform is still declared so the layout is unchanged
-#define hdr_info_enable_hdr 0 // Flutify: constant in this port (see FLUTIFY_PATCH.md); the uniform is still declared so the layout is unchanged
-#define glass_tint_enabled 1 // Flutify: constant in this port (see FLUTIFY_PATCH.md); the uniform is still declared so the layout is unchanged
+#define _198_colorSpaceConvertMode 0 // Milad: constant in this port (see MILAD_PATCH.md); the uniform is still declared so the layout is unchanged
+#define hdr_info_enable_hdr 0 // Milad: constant in this port (see MILAD_PATCH.md); the uniform is still declared so the layout is unchanged
+#define glass_tint_enabled 1 // Milad: constant in this port (see MILAD_PATCH.md); the uniform is still declared so the layout is unchanged
 uniform vec2 _fl_size;
 uniform vec4 _fl_rect;
 uniform float _fl_sdf_range;
@@ -407,7 +407,7 @@ void main()
     }
     highp vec4 _1391 = vec4(_3469);
     highp vec4 _3470 = _1391;
-    // Flutify: uMaskTex is only read under _198_uIconMove, a constant 0 here, so impellerc drops it and Impeller
+    // Milad: uMaskTex is only read under _198_uIconMove, a constant 0 here, so impellerc drops it and Impeller
     // binds every later sampler one slot early (the backdrop as the SDF). This uniform branch keeps it.
     if (_198_uUseMaskTex__f > 1.5) _3470 = texture(uMaskTex, vec2(0.5));
     fragColor = vec4(_3470.xyz * _3470.w, _3470.w);

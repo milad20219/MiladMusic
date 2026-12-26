@@ -13,8 +13,8 @@ function fakeBundle(root) {
   const bundle = join(root, 'bundle');
   mkdirSync(join(bundle, 'lib'), { recursive: true });
   mkdirSync(join(bundle, 'data/flutter_assets'), { recursive: true });
-  writeFileSync(join(bundle, 'flutify'), '#!/bin/sh\nexit 0\n');
-  chmodSync(join(bundle, 'flutify'), 0o755);
+  writeFileSync(join(bundle, 'milad'), '#!/bin/sh\nexit 0\n');
+  chmodSync(join(bundle, 'milad'), 0o755);
   writeFileSync(join(bundle, 'lib/libapp.so'), 'aot snapshot stand-in');
   writeFileSync(join(bundle, 'data/icudtl.dat'), 'icu stand-in');
   writeFileSync(join(bundle, 'data/flutter_assets/kernel_blob.bin'), 'debug leftover');
@@ -22,17 +22,17 @@ function fakeBundle(root) {
 }
 
 test('package_linux_tarball.sh builds a relocatable archive with licenses', () => {
-  const root = mkdtempSync(join(tmpdir(), 'flutify-tarball-test-'));
+  const root = mkdtempSync(join(tmpdir(), 'milad-tarball-test-'));
   try {
     const bundle = fakeBundle(root);
     const output = join(root, 'dist');
     execFileSync('bash', [script, '--label', 'v9.9-test', '--bundle', bundle, '--output', output], { stdio: 'pipe' });
 
-    const tarball = join(output, 'Flutify-v9.9-test-linux-x64.tar.gz');
+    const tarball = join(output, 'Milad-v9.9-test-linux-x64.tar.gz');
     const members = execFileSync('tar', ['-tzf', tarball], { encoding: 'utf8' })
       .trim().split('\n');
-    const prefix = 'Flutify-v9.9-test-linux-x64';
-    assert.ok(members.includes(`${prefix}/flutify`));
+    const prefix = 'Milad-v9.9-test-linux-x64';
+    assert.ok(members.includes(`${prefix}/milad`));
     assert.ok(members.includes(`${prefix}/lib/libapp.so`));
     assert.ok(members.includes(`${prefix}/data/icudtl.dat`));
     assert.ok(members.includes(`${prefix}/LICENSE`));
@@ -47,7 +47,7 @@ test('package_linux_tarball.sh builds a relocatable archive with licenses', () =
 });
 
 test('package_linux_tarball.sh refuses a bundle without the release executable', () => {
-  const root = mkdtempSync(join(tmpdir(), 'flutify-tarball-test-'));
+  const root = mkdtempSync(join(tmpdir(), 'milad-tarball-test-'));
   try {
     const bundle = join(root, 'bundle');
     mkdirSync(join(bundle, 'lib'), { recursive: true });

@@ -1,13 +1,13 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutify_app/models/playback_context.dart';
-import 'package:flutify_app/models/track.dart';
-import 'package:flutify_app/providers/playback_provider.dart';
-import 'package:flutify_app/services/connect/dealer_client.dart';
-import 'package:flutify_app/services/connect/receiver/connect_receiver.dart';
-import 'package:flutify_app/services/connect/receiver/playback_receiver_host.dart';
-import 'package:flutify_app/services/storage_service.dart';
+import 'package:milad_app/models/playback_context.dart';
+import 'package:milad_app/models/track.dart';
+import 'package:milad_app/providers/playback_provider.dart';
+import 'package:milad_app/services/connect/dealer_client.dart';
+import 'package:milad_app/services/connect/receiver/connect_receiver.dart';
+import 'package:milad_app/services/connect/receiver/playback_receiver_host.dart';
+import 'package:milad_app/services/storage_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -164,7 +164,7 @@ void main() {
     await tap('A', ['a1', 'x', 'a3'], 'a1');
     await tap('B', ['b1', 'x', 'b3'], 'x');
     expect(playback.playbackContext.name, 'B');
-    // Simulates flutify_app's cluster listener: adopt the cluster context when
+    // Simulates milad_app's cluster listener: adopt the cluster context when
     // the current track is in the state machine
     if (receiver.hasTrack(playback.currentTrack!.uri)) {
       playback.adoptReceiverContext(

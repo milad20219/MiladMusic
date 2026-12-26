@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutify_app/services/audio/audio_engine.dart';
-import 'package:flutify_app/services/eme/eme_audio_engine.dart';
-import 'package:flutify_app/services/eme/eme_player.dart';
+import 'package:milad_app/services/audio/audio_engine.dart';
+import 'package:milad_app/services/eme/eme_audio_engine.dart';
+import 'package:milad_app/services/eme/eme_player.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class RecordingPlayer extends EmePlayer {

@@ -10,7 +10,7 @@ import '../../../../providers/playback_provider.dart';
 import '../../../../providers/preferences_provider.dart';
 import '../../../../providers/spotify_provider.dart';
 import '../../../../services/audio/track_rhythm.dart';
-import '../../../../theme/flutify_tokens.dart';
+import '../../../../theme/milad_tokens.dart';
 import '../../../widgets/apple_music_background.dart';
 import '../../../widgets/liquid_artwork_background.dart';
 

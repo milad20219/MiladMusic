@@ -1,24 +1,24 @@
 import 'dart:ui' show lerpDouble;
 
-import 'package:flutify_app/l10n/l10n.dart';
-import 'package:flutify_app/models/app_preferences.dart';
-import 'package:flutify_app/models/lyrics.dart';
-import 'package:flutify_app/models/lyrics_query.dart';
-import 'package:flutify_app/models/track.dart';
-import 'package:flutify_app/providers/playback_provider.dart';
-import 'package:flutify_app/providers/preferences_provider.dart';
-import 'package:flutify_app/providers/spotify_provider.dart';
-import 'package:flutify_app/services/lyrics/lyrics_translation.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/theme/flutify_tokens.dart';
-import 'package:flutify_app/ui/screens/player/lyrics/apple_music_motion.dart';
-import 'package:flutify_app/ui/screens/player/lyrics/breathing_dots.dart';
-import 'package:flutify_app/ui/screens/player/lyrics/karaoke_line_view.dart';
-import 'package:flutify_app/ui/screens/player/lyrics/lyric_line_view.dart';
-import 'package:flutify_app/ui/screens/player/lyrics/lyrics_translation_controls.dart';
-import 'package:flutify_app/ui/screens/player/lyrics/lyrics_view.dart';
-import 'package:flutify_app/ui/screens/player/lyrics/lyrics_view_parts.dart';
-import 'package:flutify_app/ui/widgets/liquid_artwork_background.dart';
+import 'package:milad_app/l10n/l10n.dart';
+import 'package:milad_app/models/app_preferences.dart';
+import 'package:milad_app/models/lyrics.dart';
+import 'package:milad_app/models/lyrics_query.dart';
+import 'package:milad_app/models/track.dart';
+import 'package:milad_app/providers/playback_provider.dart';
+import 'package:milad_app/providers/preferences_provider.dart';
+import 'package:milad_app/providers/spotify_provider.dart';
+import 'package:milad_app/services/lyrics/lyrics_translation.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/theme/milad_tokens.dart';
+import 'package:milad_app/ui/screens/player/lyrics/apple_music_motion.dart';
+import 'package:milad_app/ui/screens/player/lyrics/breathing_dots.dart';
+import 'package:milad_app/ui/screens/player/lyrics/karaoke_line_view.dart';
+import 'package:milad_app/ui/screens/player/lyrics/lyric_line_view.dart';
+import 'package:milad_app/ui/screens/player/lyrics/lyrics_translation_controls.dart';
+import 'package:milad_app/ui/screens/player/lyrics/lyrics_view.dart';
+import 'package:milad_app/ui/screens/player/lyrics/lyrics_view_parts.dart';
+import 'package:milad_app/ui/widgets/liquid_artwork_background.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
@@ -847,7 +847,7 @@ void main() {
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               theme: ThemeData.dark().copyWith(
                 extensions: [
-                  FlutifyTokens.fallback.copyWith(powerSaving: true),
+                  MiladTokens.fallback.copyWith(powerSaving: true),
                 ],
               ),
               home: const Scaffold(
@@ -944,7 +944,7 @@ void main() {
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 theme: ThemeData.dark().copyWith(
                   extensions: [
-                    FlutifyTokens.fallback.copyWith(powerSaving: ps),
+                    MiladTokens.fallback.copyWith(powerSaving: ps),
                   ],
                 ),
                 home: const Scaffold(

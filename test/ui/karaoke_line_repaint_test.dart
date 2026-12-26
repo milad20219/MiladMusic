@@ -1,6 +1,6 @@
-import 'package:flutify_app/models/lyrics.dart';
-import 'package:flutify_app/theme/flutify_tokens.dart';
-import 'package:flutify_app/ui/screens/player/lyrics/karaoke_line_view.dart';
+import 'package:milad_app/models/lyrics.dart';
+import 'package:milad_app/theme/milad_tokens.dart';
+import 'package:milad_app/ui/screens/player/lyrics/karaoke_line_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -48,7 +48,7 @@ void main() {
 
   Widget host(ValueNotifier<Duration> position, {required bool playing}) =>
       MaterialApp(
-        theme: ThemeData.dark().copyWith(extensions: [FlutifyTokens.fallback]),
+        theme: ThemeData.dark().copyWith(extensions: [MiladTokens.fallback]),
         home: Scaffold(
           body: SizedBox(
             width: 360,

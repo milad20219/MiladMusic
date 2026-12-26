@@ -3,7 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../../../../theme/flutify_tokens.dart';
+import '../../../../theme/milad_tokens.dart';
 
 /// Slider row (iOS brightness / font size slider style, with small icons at
 /// both ends).

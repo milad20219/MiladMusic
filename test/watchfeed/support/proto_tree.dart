@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:flutify_app/services/auth/proto_codec.dart';
+import 'package:milad_app/services/auth/proto_codec.dart';
 
 /// A read-only protobuf message tree: splits out all fields once and looks
 /// values up by field number.

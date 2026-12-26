@@ -1,16 +1,16 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutify_app/models/lyrics.dart';
-import 'package:flutify_app/models/lyrics_query.dart';
-import 'package:flutify_app/models/lyrics_source.dart';
-import 'package:flutify_app/providers/spotify_provider.dart';
-import 'package:flutify_app/services/lyrics/lrclib_client.dart';
-import 'package:flutify_app/services/lyrics/lrclib_lyrics_source.dart';
-import 'package:flutify_app/services/lyrics/lyrics_resolver.dart';
-import 'package:flutify_app/services/lyrics/smart_lyrics_cache.dart';
-import 'package:flutify_app/services/spotify_api_service.dart';
-import 'package:flutify_app/services/storage_service.dart';
+import 'package:milad_app/models/lyrics.dart';
+import 'package:milad_app/models/lyrics_query.dart';
+import 'package:milad_app/models/lyrics_source.dart';
+import 'package:milad_app/providers/spotify_provider.dart';
+import 'package:milad_app/services/lyrics/lrclib_client.dart';
+import 'package:milad_app/services/lyrics/lrclib_lyrics_source.dart';
+import 'package:milad_app/services/lyrics/lyrics_resolver.dart';
+import 'package:milad_app/services/lyrics/smart_lyrics_cache.dart';
+import 'package:milad_app/services/spotify_api_service.dart';
+import 'package:milad_app/services/storage_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -242,7 +242,7 @@ void main() {
     setUp(() async {
       SharedPreferences.setMockInitialValues({});
       storage = await StorageService.init();
-      dir = Directory.systemTemp.createTempSync('flutify_lyrics_pin_test');
+      dir = Directory.systemTemp.createTempSync('milad_lyrics_pin_test');
       lrclib = _FakeLrclib(original: _lrclib);
     });
 

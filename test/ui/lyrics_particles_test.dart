@@ -2,17 +2,17 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:flutify_app/l10n/app_localizations.dart';
-import 'package:flutify_app/models/lyrics.dart';
-import 'package:flutify_app/models/lyrics_particles.dart';
-import 'package:flutify_app/theme/flutify_tokens.dart';
-import 'package:flutify_app/ui/screens/player/lyrics/apple_music_motion.dart';
-import 'package:flutify_app/ui/screens/player/lyrics/karaoke_line_view.dart';
-import 'package:flutify_app/ui/screens/settings/widgets/lyrics_particles_tile.dart';
-import 'package:flutify_app/ui/widgets/lyrics_particles/glyph_points.dart';
-import 'package:flutify_app/ui/widgets/lyrics_particles/particle_pace.dart';
-import 'package:flutify_app/ui/widgets/lyrics_particles/particle_painter.dart';
-import 'package:flutify_app/ui/widgets/super_screen/super_line_text.dart';
+import 'package:milad_app/l10n/app_localizations.dart';
+import 'package:milad_app/models/lyrics.dart';
+import 'package:milad_app/models/lyrics_particles.dart';
+import 'package:milad_app/theme/milad_tokens.dart';
+import 'package:milad_app/ui/screens/player/lyrics/apple_music_motion.dart';
+import 'package:milad_app/ui/screens/player/lyrics/karaoke_line_view.dart';
+import 'package:milad_app/ui/screens/settings/widgets/lyrics_particles_tile.dart';
+import 'package:milad_app/ui/widgets/lyrics_particles/glyph_points.dart';
+import 'package:milad_app/ui/widgets/lyrics_particles/particle_pace.dart';
+import 'package:milad_app/ui/widgets/lyrics_particles/particle_painter.dart';
+import 'package:milad_app/ui/widgets/super_screen/super_line_text.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -253,7 +253,7 @@ void main() {
       bool powerSaving = false,
     }) => MaterialApp(
       theme: ThemeData.dark().copyWith(
-        extensions: [FlutifyTokens.fallback.copyWith(powerSaving: powerSaving)],
+        extensions: [MiladTokens.fallback.copyWith(powerSaving: powerSaving)],
       ),
       builder: (context, child) => MediaQuery(
         data: MediaQuery.of(context).copyWith(disableAnimations: reduceMotion),
@@ -338,7 +338,7 @@ void main() {
         await tester.pumpWidget(
           MaterialApp(
             theme: ThemeData.dark().copyWith(
-              extensions: [FlutifyTokens.fallback],
+              extensions: [MiladTokens.fallback],
             ),
             home: Align(
               alignment: Alignment.topLeft,

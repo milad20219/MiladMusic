@@ -43,7 +43,7 @@ pub fn runtime() -> &'static Runtime {
     RUNTIME.get_or_init(|| {
         tokio::runtime::Builder::new_multi_thread()
             .worker_threads(2)
-            .thread_name("flutify-http")
+            .thread_name("milad-http")
             .enable_all()
             .build()
             .expect("tokio runtime")

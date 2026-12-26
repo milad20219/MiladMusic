@@ -1,14 +1,14 @@
 import 'dart:async';
 
-import 'package:flutify_app/l10n/app_localizations.dart';
-import 'package:flutify_app/models/app_preferences.dart';
-import 'package:flutify_app/models/proxy_mode.dart';
-import 'package:flutify_app/models/spotify_gateway.dart';
-import 'package:flutify_app/providers/preferences_provider.dart';
-import 'package:flutify_app/services/network/network_proxy.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/theme/md3e_theme.dart';
-import 'package:flutify_app/ui/screens/settings/widgets/gateway_settings.dart';
+import 'package:milad_app/l10n/app_localizations.dart';
+import 'package:milad_app/models/app_preferences.dart';
+import 'package:milad_app/models/proxy_mode.dart';
+import 'package:milad_app/models/spotify_gateway.dart';
+import 'package:milad_app/providers/preferences_provider.dart';
+import 'package:milad_app/services/network/network_proxy.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/theme/md3e_theme.dart';
+import 'package:milad_app/ui/screens/settings/widgets/gateway_settings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_3_expressive/material_3_expressive.dart'

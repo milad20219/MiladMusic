@@ -1,4 +1,4 @@
-import 'package:flutify_app/core/debug_toggles.dart';
+import 'package:milad_app/core/debug_toggles.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -430,7 +430,7 @@ void main()
     }
     highp vec4 _fl_s = vec4(f16vec4(_3287.xy, float16_t((_3249 < _797) ? _797 : _3249), _753));
     {
-        // Two bytes per distance (Flutify). Each byte is written a quarter step above its value: converting to an
+        // Two bytes per distance (Milad). Each byte is written a quarter step above its value: converting to an
         // 8-bit channel rounds on some GPUs and truncates on others, and k / 255 * 255 can land just under k, so an
         // exact value sometimes came back one less. A high byte one off moves the distance by half a pixel, which
         // showed on Adreno as speckle along the rim of small round chips (the lyrics translate button).

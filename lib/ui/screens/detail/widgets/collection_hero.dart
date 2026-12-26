@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/utils/artwork_palette.dart';
-import '../../../../theme/flutify_tokens.dart';
+import '../../../../theme/milad_tokens.dart';
 import '../../../shell/shell_breakpoints.dart';
 import '../../../widgets/cover_image.dart';
 import '../../../widgets/hyper_surface.dart';

@@ -1,9 +1,9 @@
-import 'package:flutify_app/models/lyrics_query.dart';
-import 'package:flutify_app/services/lyrics/artist_match.dart';
-import 'package:flutify_app/services/lyrics/lrclib_candidate.dart';
-import 'package:flutify_app/services/lyrics/lrclib_selector.dart';
-import 'package:flutify_app/services/lyrics/lyric_script.dart';
-import 'package:flutify_app/services/lyrics/translation_filter.dart';
+import 'package:milad_app/models/lyrics_query.dart';
+import 'package:milad_app/services/lyrics/artist_match.dart';
+import 'package:milad_app/services/lyrics/lrclib_candidate.dart';
+import 'package:milad_app/services/lyrics/lrclib_selector.dart';
+import 'package:milad_app/services/lyrics/lyric_script.dart';
+import 'package:milad_app/services/lyrics/translation_filter.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// LRCLIB candidate selection: translated versions excluded, original

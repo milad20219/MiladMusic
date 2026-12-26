@@ -2,20 +2,20 @@
 // Not imported by the production entry point.
 import 'dart:async';
 
-import 'package:flutify_app/l10n/l10n.dart';
-import 'package:flutify_app/models/album.dart';
-import 'package:flutify_app/models/app_preferences.dart';
-import 'package:flutify_app/models/artist.dart';
-import 'package:flutify_app/models/image.dart';
-import 'package:flutify_app/models/lyrics.dart';
-import 'package:flutify_app/models/track.dart';
-import 'package:flutify_app/providers/library_provider.dart';
-import 'package:flutify_app/providers/playback_provider.dart';
-import 'package:flutify_app/providers/preferences_provider.dart';
-import 'package:flutify_app/providers/spotify_provider.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/theme/md3e_theme.dart';
-import 'package:flutify_app/ui/screens/player/full_player_sheet.dart';
+import 'package:milad_app/l10n/l10n.dart';
+import 'package:milad_app/models/album.dart';
+import 'package:milad_app/models/app_preferences.dart';
+import 'package:milad_app/models/artist.dart';
+import 'package:milad_app/models/image.dart';
+import 'package:milad_app/models/lyrics.dart';
+import 'package:milad_app/models/track.dart';
+import 'package:milad_app/providers/library_provider.dart';
+import 'package:milad_app/providers/playback_provider.dart';
+import 'package:milad_app/providers/preferences_provider.dart';
+import 'package:milad_app/providers/spotify_provider.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/theme/md3e_theme.dart';
+import 'package:milad_app/ui/screens/player/full_player_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:provider/provider.dart';
@@ -39,7 +39,7 @@ SpotifyLyrics buildRichShowcaseLyrics() {
     language: 'ja',
     provider: LyricsProvider.amllTtml,
     translationProvider: LyricsProvider.amllTtml,
-    songwriters: ['Aoi Takahashi', 'Elena Vance', 'Flutify Studio'],
+    songwriters: ['Aoi Takahashi', 'Elena Vance', 'Milad Studio'],
     lines: [
       LyricLine(
         startTimeMs: 1200,
@@ -400,7 +400,7 @@ Future<void> main() async {
   const album = SpotifyAlbum(
     id: 'preview',
     name: 'Apple Music 7.0 Motion Study',
-    images: [SpotifyImage(url: 'http://127.0.0.1:8766/flutify_logo_1024.png')],
+    images: [SpotifyImage(url: 'http://127.0.0.1:8766/milad_logo_1024.png')],
   );
   const richTrack = SpotifyTrack(
     id: 'lyrics-scene-preview',
@@ -417,7 +417,7 @@ Future<void> main() async {
     id: 'lyrics-line-synced-preview',
     uri: 'spotify:track:lyrics-line-synced-preview',
     name: '渐入夜色 · Into the Evening (Line-Synced)',
-    artists: [SpotifyArtist(id: 'preview', name: 'Flutify Studio')],
+    artists: [SpotifyArtist(id: 'preview', name: 'Milad Studio')],
     album: album,
     durationMs: 65000,
   );
@@ -425,7 +425,7 @@ Future<void> main() async {
   final richLyrics = buildRichShowcaseLyrics();
   const lineSyncedLyrics = SpotifyLyrics(
     language: 'en',
-    songwriters: ['Flutify Studio'],
+    songwriters: ['Milad Studio'],
     lines: [
       LyricLine(startTimeMs: 8000, words: 'The city settles into blue'),
       LyricLine(startTimeMs: 16000, words: 'A quiet road beneath our feet'),

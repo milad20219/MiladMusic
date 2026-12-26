@@ -1,5 +1,5 @@
-import 'package:flutify_app/services/auth/login_region_check.dart';
-import 'package:flutify_app/services/playback/playback_region_gate.dart';
+import 'package:milad_app/services/auth/login_region_check.dart';
+import 'package:milad_app/services/playback/playback_region_gate.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

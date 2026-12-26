@@ -26,7 +26,7 @@ class FlutterWindow : public Win32Window {
   virtual ~FlutterWindow();
 
   // The `spotify:` link from the launch arguments; the Dart side picks it up via
-  // `flutify/protocol` once ready.
+  // `milad/protocol` once ready.
   void SetInitialLink(std::string link) { initial_link_ = std::move(link); }
 
  protected:

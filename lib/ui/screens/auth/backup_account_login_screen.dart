@@ -11,7 +11,7 @@ import '../../../services/auth/auth_constants.dart';
 import '../../../services/auth/login_region_check.dart';
 import '../../../services/auth/webview_error_logger.dart';
 import '../../widgets/app_button.dart';
-import '../../widgets/flutify_progress.dart';
+import '../../widgets/milad_progress.dart';
 
 /// Result of the standalone WebView profile sign-in page: credentials and the
 /// account's unique identifier (email / unique user ID) taken directly from
@@ -76,19 +76,19 @@ class _BackupAccountLoginScreenState extends State<BackupAccountLoginScreen> {
   /// embedded in the page; never builds a TOTP to mint a token by hand.
   static const String _sessionHookScript = r'''
 (function() {
-  if (window.__flutifyBackupHooked) return;
-  window.__flutifyBackupHooked = true;
-  window.__flutifySession = { accessToken: '', clientToken: '', id: '', email: '', displayName: '', avatarUrl: '' };
+  if (window.__miladBackupHooked) return;
+  window.__miladBackupHooked = true;
+  window.__miladSession = { accessToken: '', clientToken: '', id: '', email: '', displayName: '', avatarUrl: '' };
 
   function recordAuth(val) {
     if (typeof val === 'string' && val.startsWith('Bearer ')) {
       var t = val.slice(7).trim();
-      if (t.length > 20) window.__flutifySession.accessToken = t;
+      if (t.length > 20) window.__miladSession.accessToken = t;
     }
   }
   function recordClientToken(val) {
     if (typeof val === 'string' && val.trim().length > 10) {
-      window.__flutifySession.clientToken = val.trim();
+      window.__miladSession.clientToken = val.trim();
     }
   }
   function inspectHeaders(h) {
@@ -152,7 +152,7 @@ class _BackupAccountLoginScreenState extends State<BackupAccountLoginScreen> {
   void initState() {
     super.initState();
     _profileDir =
-        '${Directory.systemTemp.path}${Platform.pathSeparator}flutify_backup_profile_${DateTime.now().millisecondsSinceEpoch}';
+        '${Directory.systemTemp.path}${Platform.pathSeparator}milad_backup_profile_${DateTime.now().millisecondsSinceEpoch}';
     _pollTimer = Timer.periodic(
       const Duration(seconds: 2),
       (_) => unawaited(_pollSession()),
@@ -264,7 +264,7 @@ class _BackupAccountLoginScreenState extends State<BackupAccountLoginScreen> {
       final raw = await controller.evaluateJavascript(
         source: r'''
 (function() {
-  var s = window.__flutifySession || { accessToken: '', clientToken: '' };
+  var s = window.__miladSession || { accessToken: '', clientToken: '' };
   if (!s.accessToken) {
     try {
       var el = document.getElementById('session');
@@ -387,7 +387,7 @@ return '';
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const FlutifyLoadingIndicator(),
+                  const MiladLoadingIndicator(),
                   const SizedBox(height: 16),
                   Text(l10n.webLoginRegionChecking),
                 ],
@@ -421,7 +421,7 @@ return '';
               ),
             )
           : !_envReady
-          ? const Center(child: FlutifyLoadingIndicator())
+          ? const Center(child: MiladLoadingIndicator())
           : InAppWebView(
               webViewEnvironment: _environment,
               initialUrlRequest: URLRequest(url: WebUri(_loginUrl)),

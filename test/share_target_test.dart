@@ -1,4 +1,4 @@
-import 'package:flutify_app/models/share_target.dart';
+import 'package:milad_app/models/share_target.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Share targets: generation rules for links / URIs / embed codes, and the

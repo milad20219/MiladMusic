@@ -37,7 +37,7 @@ import 'rhythm_palette.dart';
 /// the beats of the playing track ([RhythmFollower]): each beat lights up a
 /// place of the background and swirls the covers ahead, and loudness changes
 /// the flow speed. The beats come from what
-/// Flutify is playing ([AudioRhythm], Windows) or, when that gives nothing
+/// Milad is playing ([AudioRhythm], Windows) or, when that gives nothing
 /// (macOS, Linux, older Windows), from Spotify's beat analysis lined up with
 /// the playback position ([trackRhythm]). Without either it eases back to the
 /// plain flow. When off, nothing is captured or computed.

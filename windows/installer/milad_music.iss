@@ -90,10 +90,10 @@ begin
   Temp := GetEnv('TEMP');
   if Temp = '' then
     Exit;
-  DeleteFile(Temp + '\flutify.log');
-  DeleteFile(Temp + '\flutify.prev.log');
+  DeleteFile(Temp + '\milad.log');
+  DeleteFile(Temp + '\milad.prev.log');
   DelTree(Temp + '\libCachedImageData', True, True, True);
-  if FindFirst(Temp + '\flutify_backup_profile_*', Find) then
+  if FindFirst(Temp + '\milad_backup_profile_*', Find) then
   begin
     try
       repeat

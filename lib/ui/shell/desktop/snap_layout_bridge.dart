@@ -20,7 +20,7 @@ import 'desktop_window.dart';
 class SnapLayoutBridge {
   SnapLayoutBridge._();
 
-  static const MethodChannel _channel = MethodChannel('flutify/window');
+  static const MethodChannel _channel = MethodChannel('milad/window');
 
   /// Hover / pressed state reported by the native side (Flutter receives no
   /// pointer events while the mouse is over the maximize button).

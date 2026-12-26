@@ -7,7 +7,7 @@ import '../../../providers/appearance_provider.dart';
 import '../../../providers/connect_provider.dart';
 import '../../../providers/playback_provider.dart';
 import '../../../services/storage/preferences_store.dart';
-import '../../../theme/flutify_tokens.dart';
+import '../../../theme/milad_tokens.dart';
 import '../../../theme/md3e_theme.dart';
 import '../../../theme/system_bars.dart';
 import '../../navigation/app_routes.dart';

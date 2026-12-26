@@ -16,7 +16,7 @@ def main():
         tid = tid.split(':')[-1]
     uri = 'spotify:track:' + tid
 
-    prefs = json.load(open(os.environ['APPDATA'] + r'\com.flutify.music\flutify_app\shared_preferences.json', encoding='utf-8'))
+    prefs = json.load(open(os.environ['APPDATA'] + r'\com.milad.music\milad_app\shared_preferences.json', encoding='utf-8'))
     H = {
         'Authorization': 'Bearer ' + prefs['flutter.sp_access_token'],
         'client-token': prefs['flutter.sp_client_token'],

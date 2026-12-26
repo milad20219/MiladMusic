@@ -9,7 +9,7 @@ import 'package:flutter/services.dart';
 import '../../core/debug_toggles.dart';
 import '../../core/perf_flags.dart';
 import '../../services/audio/track_rhythm.dart';
-import '../../theme/flutify_tokens.dart';
+import '../../theme/milad_tokens.dart';
 import 'rhythm_palette.dart';
 
 /// A tiny native Canvas texture, enlarged by Flutter rather than blurred at
@@ -47,7 +47,7 @@ class AppleMusicBackground extends StatefulWidget {
 
 class _AppleMusicBackgroundState extends State<AppleMusicBackground>
     with WidgetsBindingObserver {
-  static const _channel = MethodChannel('com.flutify/apple_music_background');
+  static const _channel = MethodChannel('com.milad/apple_music_background');
   int? _texture;
   ImageStream? _stream;
   ImageStreamListener? _listener;

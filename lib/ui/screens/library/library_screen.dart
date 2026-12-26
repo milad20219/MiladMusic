@@ -9,7 +9,7 @@ import '../../../models/artist.dart';
 import '../../../models/playlist.dart';
 import '../../../providers/library_provider.dart';
 import '../../../providers/preferences_provider.dart';
-import '../../../theme/flutify_tokens.dart';
+import '../../../theme/milad_tokens.dart';
 import '../../../theme/md3e_shapes.dart';
 import '../../navigation/app_routes.dart';
 import '../../widgets/cover_image.dart';
@@ -305,7 +305,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
               padding: const EdgeInsets.fromLTRB(8, 4, 8, 0),
               child: Row(
                 children: [
-                  FlutifyPopupMenuButton<LibrarySort>(
+                  MiladPopupMenuButton<LibrarySort>(
                     initialValue: sort,
                     onSelected: _setSort,
                     itemBuilder: (_) => [

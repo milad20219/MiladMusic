@@ -1,5 +1,5 @@
-import 'package:flutify_app/models/update_release.dart';
-import 'package:flutify_app/self_test/launch_args.dart';
+import 'package:milad_app/models/update_release.dart';
+import 'package:milad_app/self_test/launch_args.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -20,7 +20,7 @@ void main() {
       for (final args in const [
         ['--mock'],
         ['--mock=true'],
-        ['--flutify-mock'],
+        ['--milad-mock'],
         ['--self-test-e2e=/tmp/e2e'],
         ['--mock', '--self-test-e2e', 'D:/out'],
       ]) {
@@ -40,7 +40,7 @@ void main() {
         isTrue,
       );
       expect(
-        LaunchArgs.parse(const ['--flutify-mock'], isSelfTest: true).mockMode,
+        LaunchArgs.parse(const ['--milad-mock'], isSelfTest: true).mockMode,
         isTrue,
       );
     });
@@ -49,10 +49,10 @@ void main() {
       'parses --self-test-e2e=<dir> and spaced form and enables mockMode',
       () {
         final eq = LaunchArgs.parse(const [
-          '--self-test-e2e=/tmp/flutify_out',
+          '--self-test-e2e=/tmp/milad_out',
         ], isSelfTest: true);
         expect(eq.mockMode, isTrue);
-        expect(eq.e2eOutputDir, '/tmp/flutify_out');
+        expect(eq.e2eOutputDir, '/tmp/milad_out');
 
         final spaced = LaunchArgs.parse(const [
           '--mock',

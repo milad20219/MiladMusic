@@ -71,7 +71,7 @@ class AmllTtmlLyricsSource implements OriginalLyricsSource {
   LyricsProvider get provider => LyricsProvider.amllTtml;
 
   /// Binds a preference reader at runtime (e.g. hooking up
-  /// `prefs.amllMirrorUrl` in `FlutifyApp`).
+  /// `prefs.amllMirrorUrl` in `MiladApp`).
   set mirrorUrlProvider(String Function() provider) => _mirrorUrl = provider;
 
   /// The AMLL base prefix currently in effect (used to compute the smart

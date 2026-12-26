@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../widgets/app_button.dart';
 import '../../../widgets/app_modal.dart';
-import '../../../widgets/flutify_dialog.dart';
+import '../../../widgets/milad_dialog.dart';
 import 'gradient_track_slider.dart';
 
 /// Custom accent color dialog: three gradient sliders for hue / saturation /
@@ -69,14 +69,14 @@ class _CustomColorDialogState extends State<CustomColorDialog> {
     final theme = Theme.of(context);
     final color = _hsv.toColor();
 
-    return FlutifyDialog(
+    return MiladDialog(
       title: l10n.settingsCustomColorTitle,
       content: Material(
         type: MaterialType.transparency,
         child: SizedBox(
           width: 340,
           // When the window is short the content area is squeezed (see
-          // FlutifyDialog), so it becomes scrollable here
+          // MiladDialog), so it becomes scrollable here
           child: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,

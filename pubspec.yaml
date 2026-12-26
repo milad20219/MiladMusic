@@ -1,4 +1,4 @@
-name: flutify_app
+name: milad_app
 description: "Milad Music — Spotify-style music client for Android and Windows."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
@@ -49,12 +49,12 @@ dependencies:
   path_provider: ^2.1.6
   file_selector: ^1.1.0
   flutter_rust_bridge: 2.13.0
-  rust_lib_flutify:
+  rust_lib_milad:
     path: rust_builder
   connectivity_plus: ^7.0.0
   material_3_expressive: ^1.1.2
   material_color_utilities: ^0.13.0
-  # Local patch: adds output device selection (Connect "local audio devices"); see packages/just_audio_media_kit/FLUTIFY_PATCH.md
+  # Local patch: adds output device selection (Connect "local audio devices"); see packages/just_audio_media_kit/MILAD_PATCH.md
   just_audio_media_kit:
     path: packages/just_audio_media_kit
   # Uses its AudioDevice type directly (local output device selection)
@@ -73,7 +73,7 @@ dependencies:
   audio_service: ^0.18.19
   pinyin: ^3.3.0
   device_info_plus: ^13.3.0
-  # Soft glass (port of the HyperOS material); see packages/hyper_glass/FLUTIFY_PATCH.md
+  # Soft glass (port of the HyperOS material); see packages/hyper_glass/MILAD_PATCH.md
   hyper_glass:
     path: packages/hyper_glass
   hotkey_manager: ^0.2.3
@@ -83,12 +83,12 @@ dependencies:
 
 
 dependency_overrides:
-  # Linux release packages do not depend on keybinder / appindicator; see the FLUTIFY_PATCH.md of both packages
+  # Linux release packages do not depend on keybinder / appindicator; see the MILAD_PATCH.md of both packages
   hotkey_manager_linux:
     path: packages/hotkey_manager_linux
   tray_manager:
     path: packages/tray_manager
-  # Local patch: lets the local EME page pick the audio output device during WebView2 playback; see packages/flutter_inappwebview_windows/FLUTIFY_PATCH.md
+  # Local patch: lets the local EME page pick the audio output device during WebView2 playback; see packages/flutter_inappwebview_windows/MILAD_PATCH.md
   flutter_inappwebview_windows:
     path: packages/flutter_inappwebview_windows
   # Local patch: AGP 9 rejects the legacy `proguard-android.txt` default file;

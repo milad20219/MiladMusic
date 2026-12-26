@@ -1,10 +1,10 @@
-import 'package:flutify_app/models/lyrics.dart';
-import 'package:flutify_app/models/shortcut_settings.dart';
-import 'package:flutify_app/models/super_screen_settings.dart';
-import 'package:flutify_app/services/super_screen/super_screen_state.dart';
-import 'package:flutify_app/ui/super_screen_mirror_app.dart';
-import 'package:flutify_app/ui/widgets/super_screen/super_line_text.dart';
-import 'package:flutify_app/ui/widgets/super_screen/super_screen_view.dart';
+import 'package:milad_app/models/lyrics.dart';
+import 'package:milad_app/models/shortcut_settings.dart';
+import 'package:milad_app/models/super_screen_settings.dart';
+import 'package:milad_app/services/super_screen/super_screen_state.dart';
+import 'package:milad_app/ui/super_screen_mirror_app.dart';
+import 'package:milad_app/ui/widgets/super_screen/super_line_text.dart';
+import 'package:milad_app/ui/widgets/super_screen/super_screen_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -316,7 +316,7 @@ void main() {
     expect(texts(tester).join(), isEmpty);
     await tester.pump(const Duration(seconds: 1));
     await tester.pump(const Duration(seconds: 1));
-    expect(texts(tester).join(), contains('Flutify'));
+    expect(texts(tester).join(), contains('Milad'));
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 5));
   });

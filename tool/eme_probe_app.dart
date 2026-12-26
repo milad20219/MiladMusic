@@ -3,14 +3,14 @@
 // Run: flutter run -d windows -t tool/eme_probe_app.dart
 //
 // Uses the downloaded blinding_128.m4a + pssh128.bin (D:\tmp); the token is
-// read from Flutify's shared_preferences.json. Success: the status bar shows
+// read from Milad's shared_preferences.json. Success: the status bar shows
 // playing, progress advances, and the song is audible.
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutify_app/services/eme/eme_player.dart';
+import 'package:milad_app/services/eme/eme_player.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
@@ -59,7 +59,7 @@ class _EmeProbeAppState extends State<EmeProbeApp> {
   Map<String, dynamic> _prefs() {
     final appdata = Platform.environment['APPDATA']!;
     final f = File(
-      '$appdata\\com.flutify.music\\flutify_app\\shared_preferences.json',
+      '$appdata\\com.milad.music\\milad_app\\shared_preferences.json',
     );
     return jsonDecode(f.readAsStringSync());
   }
@@ -78,10 +78,10 @@ class _EmeProbeAppState extends State<EmeProbeApp> {
     // to tmp\token_mix.txt; default is web,web
     String auth = 'Bearer ${_pref('sp_access_token')}';
     String ct = _pref('sp_client_token');
-    final wa = File(r'D:\Flutify\SpotifyApi\tmp\web_auth.txt');
-    final wc = File(r'D:\Flutify\SpotifyApi\tmp\web_ct.txt');
+    final wa = File(r'D:\Milad\SpotifyApi\tmp\web_auth.txt');
+    final wc = File(r'D:\Milad\SpotifyApi\tmp\web_ct.txt');
     String mix = 'web,web';
-    final mixFile = File(r'D:\Flutify\SpotifyApi\tmp\token_mix.txt');
+    final mixFile = File(r'D:\Milad\SpotifyApi\tmp\token_mix.txt');
     if (mixFile.existsSync()) mix = mixFile.readAsStringSync().trim();
     final parts = mix.split(',');
     final authSrc = parts.isNotEmpty ? parts[0] : 'web';
@@ -134,10 +134,10 @@ class _EmeProbeAppState extends State<EmeProbeApp> {
     try {
       setState(() => _status = '加载 HLS.js…');
       EmePlayer.hlsJsSource = File(
-        r'D:\Flutify\SpotifyApi\tmp\hls.min.js',
+        r'D:\Milad\SpotifyApi\tmp\hls.min.js',
       ).readAsStringSync();
       final m3u8 = File(
-        r'D:\Flutify\SpotifyApi\tmp\blinding_p1.m3u8',
+        r'D:\Milad\SpotifyApi\tmp\blinding_p1.m3u8',
       ).readAsStringSync();
       setState(() => _status = 'EME 启动…');
       await _eme.play(

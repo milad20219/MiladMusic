@@ -1,11 +1,11 @@
-// Control experiment: open Flutify's local EME page in real Edge (Widevine
+// Control experiment: open Milad's local EME page in real Edge (Widevine
 // with a VMP signature) and call emePlayHls().
 // The page, manifest and license reverse proxy all come from the running
-// Flutify; the only variable is the CDM that generates the license request.
+// Milad; the only variable is the CDM that generates the license request.
 //
 //   dart run tool/edge_eme_probe.dart <local EME server port>
 //
-// Check the result in `license POST → HTTP …` in %TEMP%\flutify.log.
+// Check the result in `license POST → HTTP …` in %TEMP%\milad.log.
 import 'dart:convert';
 import 'dart:io';
 
@@ -17,7 +17,7 @@ Future<void> main(List<String> args) async {
     r'C:\Program Files\Microsoft\Edge\Application\msedge.exe',
   ].firstWhere((p) => File(p).existsSync());
   await Process.start(edge, [
-    '--user-data-dir=${Directory.systemTemp.path}\\flutify_edge_probe',
+    '--user-data-dir=${Directory.systemTemp.path}\\milad_edge_probe',
     '--remote-debugging-port=$debugPort',
     '--autoplay-policy=no-user-gesture-required',
     '--no-first-run',

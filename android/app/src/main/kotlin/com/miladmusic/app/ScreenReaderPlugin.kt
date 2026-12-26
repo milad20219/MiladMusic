@@ -19,7 +19,7 @@ object ScreenReaderPlugin {
     fun register(engine: FlutterEngine, context: Context) {
         val manager = context.applicationContext
             .getSystemService(Context.ACCESSIBILITY_SERVICE) as? AccessibilityManager
-        val channel = MethodChannel(engine.dartExecutor.binaryMessenger, "flutify/screen_reader")
+        val channel = MethodChannel(engine.dartExecutor.binaryMessenger, "milad/screen_reader")
         channel.setMethodCallHandler { call, result ->
             when (call.method) {
                 "isTouchExplorationEnabled" ->

@@ -1,4 +1,4 @@
-import 'package:flutify_app/services/library/rootlist_parser.dart';
+import 'package:milad_app/services/library/rootlist_parser.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

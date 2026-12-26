@@ -13,7 +13,7 @@ import '../../../../models/share_target.dart';
 import '../../../../models/track.dart';
 import '../../../../providers/playback_provider.dart';
 import '../../../../theme/artist_artwork_scheme.dart';
-import '../../../../theme/flutify_tokens.dart';
+import '../../../../theme/milad_tokens.dart';
 import '../../../../theme/hyper_back_chevron.dart';
 import '../../../../theme/system_bars.dart';
 import '../../../shell/desktop/desktop_window.dart';
@@ -602,7 +602,7 @@ class _ArtistMoreMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return FlutifyPopupMenuButton<String>(
+    return MiladPopupMenuButton<String>(
       icon: Icon(Icons.more_horiz_rounded, size: 22, color: color),
       tooltip: l10n.commonMoreOptions,
       morph: true,

@@ -1,6 +1,6 @@
-import 'package:flutify_app/models/app_preferences.dart';
-import 'package:flutify_app/models/playback_state.dart' show SpotifyRepeatMode;
-import 'package:flutify_app/models/proxy_mode.dart';
+import 'package:milad_app/models/app_preferences.dart';
+import 'package:milad_app/models/playback_state.dart' show SpotifyRepeatMode;
+import 'package:milad_app/models/proxy_mode.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Preference serialization: round trips are stable; bad data /

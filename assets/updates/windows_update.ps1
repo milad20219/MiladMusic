@@ -29,7 +29,7 @@ function Assert-PackagePath([string]$name) {
     if ($name -match '(^[/\\]|:|[<>"|?*]|(^|[/\\])\.\.?([/\\]|$)|[. ]([/\\]|$))') { throw 'Unsafe ZIP entry' }
     if ($name -match '(^|[/\\])(CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9])([./\\]|$)') { throw 'Reserved ZIP entry' }
     # Only shipped program files. Never overwrite WebView profiles or music/cache.
-    if ($name -notmatch '^(MiladMusic\.exe|flutify_cdm_bridge\.exe|[^/\\]+\.dll|native_assets\.json|LICENSE|THIRD_PARTY_NOTICES\.md|data[/\\](icudtl\.dat|app\.so|flutter_assets[/\\].+))$') {
+    if ($name -notmatch '^(MiladMusic\.exe|milad_cdm_bridge\.exe|[^/\\]+\.dll|native_assets\.json|LICENSE|THIRD_PARTY_NOTICES\.md|data[/\\](icudtl\.dat|app\.so|flutter_assets[/\\].+))$') {
         throw "Unexpected package entry: $name"
     }
 }

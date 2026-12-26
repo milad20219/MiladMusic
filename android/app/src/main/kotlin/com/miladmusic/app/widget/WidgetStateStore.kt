@@ -60,7 +60,7 @@ data class WidgetState(
  * reading a snapshot once in provideGlance.
  */
 object WidgetStateStore {
-    private const val FILE = "flutify_widget"
+    private const val FILE = "milad_widget"
     const val PAUSE_TIMEOUT_MS = 480_000L
 
     @Volatile

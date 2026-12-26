@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutify_app/services/auth/web_token_exception.dart';
-import 'package:flutify_app/services/eme/eme_player.dart';
-import 'package:flutify_app/services/eme/license_client.dart';
+import 'package:milad_app/services/auth/web_token_exception.dart';
+import 'package:milad_app/services/eme/eme_player.dart';
+import 'package:milad_app/services/eme/license_client.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Only a clear authentication failure or a missing signed-in state prompts

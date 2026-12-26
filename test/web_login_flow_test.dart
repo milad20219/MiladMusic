@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutify_app/services/auth/web_login_flow.dart';
-import 'package:flutify_app/services/auth/web_token_exception.dart';
+import 'package:milad_app/services/auth/web_login_flow.dart';
+import 'package:milad_app/services/auth/web_token_exception.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Unified sign-in flow: web sign-in → fetch credentials automatically (mint a

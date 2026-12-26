@@ -1,12 +1,12 @@
 import 'dart:async';
-import 'package:flutify_app/models/appearance.dart';
-import 'package:flutify_app/theme/flutify_tokens.dart';
-import 'package:flutify_app/ui/widgets/app_button.dart';
-import 'package:flutify_app/ui/widgets/app_modal.dart';
-import 'package:flutify_app/ui/widgets/app_switch.dart';
-import 'package:flutify_app/ui/widgets/flutify_dialog.dart';
-import 'package:flutify_app/ui/widgets/hyper_surface.dart';
-import 'package:flutify_app/ui/widgets/toast/app_toast.dart';
+import 'package:milad_app/models/appearance.dart';
+import 'package:milad_app/theme/milad_tokens.dart';
+import 'package:milad_app/ui/widgets/app_button.dart';
+import 'package:milad_app/ui/widgets/app_modal.dart';
+import 'package:milad_app/ui/widgets/app_switch.dart';
+import 'package:milad_app/ui/widgets/milad_dialog.dart';
+import 'package:milad_app/ui/widgets/hyper_surface.dart';
+import 'package:milad_app/ui/widgets/toast/app_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hyper_glass/hyper_ui.dart' show HySwitch, Pressable;
@@ -18,7 +18,7 @@ import 'package:material_3_expressive/material_3_expressive.dart';
 void main() {
   Future<BuildContext> pump(WidgetTester tester, GlassMaterial material) async {
     late BuildContext captured;
-    final tokens = FlutifyTokens.from(
+    final tokens = MiladTokens.from(
       AppearanceSettings(glassMaterial: material),
       const Color(0xFF1ED760),
     );
@@ -44,7 +44,7 @@ void main() {
     }
   }
 
-  Widget dialog(BuildContext context) => FlutifyDialog(
+  Widget dialog(BuildContext context) => MiladDialog(
     title: 'title',
     actions: [
       AppButton.text(
@@ -136,7 +136,7 @@ void main() {
     unawaited(
       showAppDialog<void>(
         context: context,
-        builder: (_) => FlutifyDialog(
+        builder: (_) => MiladDialog(
           title: 'title',
           actions: [
             AppButton.text(onPressed: () {}, child: const Text('cancel')),

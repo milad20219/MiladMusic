@@ -5,7 +5,7 @@ import '../../../../l10n/l10n.dart';
 import '../../../../models/playback_context.dart';
 import '../../../../models/track.dart';
 import '../../../../providers/playback_provider.dart';
-import '../../../../theme/flutify_tokens.dart';
+import '../../../../theme/milad_tokens.dart';
 import '../../../widgets/empty_state.dart';
 import '../../../widgets/player_controls.dart';
 import '../../../widgets/skeleton.dart';

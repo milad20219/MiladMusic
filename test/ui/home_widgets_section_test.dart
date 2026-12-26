@@ -1,13 +1,13 @@
-import 'package:flutify_app/l10n/l10n.dart';
-import 'package:flutify_app/services/widget/widget_bridge.dart';
-import 'package:flutify_app/ui/screens/settings/sections/home_widgets_section.dart';
+import 'package:milad_app/l10n/l10n.dart';
+import 'package:milad_app/services/widget/widget_bridge.dart';
+import 'package:milad_app/ui/screens/settings/sections/home_widgets_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
 void main() {
-  const channel = MethodChannel('flutify/widget_bridge');
+  const channel = MethodChannel('milad/widget_bridge');
 
   Widget app(WidgetBridge? bridge) => Provider<WidgetBridge?>.value(
     value: bridge,

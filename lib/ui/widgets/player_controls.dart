@@ -7,8 +7,8 @@ import '../../models/playback_state.dart';
 import '../../models/track.dart';
 import '../../providers/library_provider.dart';
 import '../../providers/playback_provider.dart';
-import '../../theme/flutify_tokens.dart';
-import 'flutify_progress.dart';
+import '../../theme/milad_tokens.dart';
+import 'milad_progress.dart';
 
 // Shared player controls. Each control selects only the state it cares
 // about, so e.g. toggling shuffle does not rebuild the play button, cover,
@@ -46,7 +46,7 @@ class PlayPauseButton extends StatelessWidget {
           SizedBox(
             width: size - 8,
             height: size - 8,
-            child: FlutifySpinner(
+            child: MiladSpinner(
               size: size - 8,
               color: foreground.withAlpha(90),
             ),

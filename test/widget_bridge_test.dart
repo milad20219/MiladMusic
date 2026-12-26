@@ -2,13 +2,13 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:fake_async/fake_async.dart';
-import 'package:flutify_app/models/app_preferences.dart';
-import 'package:flutify_app/models/playback_context.dart';
-import 'package:flutify_app/providers/playback_provider.dart';
-import 'package:flutify_app/services/media_controls/media_controls_sync.dart';
-import 'package:flutify_app/services/media_controls/system_media_controls.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/services/widget/widget_bridge.dart';
+import 'package:milad_app/models/app_preferences.dart';
+import 'package:milad_app/models/playback_context.dart';
+import 'package:milad_app/providers/playback_provider.dart';
+import 'package:milad_app/services/media_controls/media_controls_sync.dart';
+import 'package:milad_app/services/media_controls/system_media_controls.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/services/widget/widget_bridge.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:just_audio/just_audio.dart';
@@ -21,7 +21,7 @@ import 'fixtures/sample_catalog.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const channel = MethodChannel('flutify/widget_bridge');
+  const channel = MethodChannel('milad/widget_bridge');
 
   const track = MediaTrackInfo(
     id: 't1',
@@ -60,7 +60,7 @@ void main() {
       final bridge = WidgetBridge(
         artworkFile: (url) async {
           expect(url, 'https://example.test/cover.jpg');
-          return '/tmp/flutify-cover.jpg';
+          return '/tmp/milad-cover.jpg';
         },
       );
       await bridge.update(track, playing);
@@ -74,7 +74,7 @@ void main() {
         'durationMs': 100000,
         'isPlaying': isTrue,
         'isBuffering': isFalse,
-        'coverPath': '/tmp/flutify-cover.jpg',
+        'coverPath': '/tmp/milad-cover.jpg',
       });
     });
 
@@ -458,14 +458,14 @@ void main() {
   });
 }
 
-/// Simulates the native side calling Dart through `flutify/widget_bridge` and
+/// Simulates the native side calling Dart through `milad/widget_bridge` and
 /// returns Dart's result.
 Future<Object?> _nativeCall(String method, Object? arguments) async {
   const codec = StandardMethodCodec();
   final completer = Completer<Object?>();
   await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
       .handlePlatformMessage(
-        'flutify/widget_bridge',
+        'milad/widget_bridge',
         codec.encodeMethodCall(MethodCall(method, arguments)),
         (data) => completer.complete(
           data == null ? null : codec.decodeEnvelope(data),

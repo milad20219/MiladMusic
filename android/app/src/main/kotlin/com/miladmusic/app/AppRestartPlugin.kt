@@ -19,7 +19,7 @@ import io.flutter.plugin.common.MethodChannel
  */
 object AppRestartPlugin {
     fun register(engine: FlutterEngine, activity: MainActivity) {
-        MethodChannel(engine.dartExecutor.binaryMessenger, "flutify/app_restart")
+        MethodChannel(engine.dartExecutor.binaryMessenger, "milad/app_restart")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
                     "restart" -> {

@@ -42,7 +42,7 @@ foreach ($name in 'LICENSE', 'THIRD_PARTY_NOTICES.md') {
 }
 $versionLine = Select-String -LiteralPath (Join-Path $repo 'pubspec.yaml') -Pattern '^version:\s*(\d+\.\d+\.\d+)'
 $version = $versionLine.Matches[0].Groups[1].Value
-& $Compiler "/DAppVersion=$version" "/DAppArch=$Arch" "/DBuildDir=$stage" "/DOutputPath=$dist" "/DArtifactName=$artifact" (Join-Path $repo 'windows\installer\flutify.iss')
+& $Compiler "/DAppVersion=$version" "/DAppArch=$Arch" "/DBuildDir=$stage" "/DOutputPath=$dist" "/DArtifactName=$artifact" (Join-Path $repo 'windows\installer\milad.iss')
 if ($LASTEXITCODE -ne 0) { throw "Installer compiler failed: $LASTEXITCODE" }
 $zip = Join-Path $dist "$artifact.zip"
 Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zip -Force

@@ -51,7 +51,7 @@ class ArtworkCache implements BaseCacheManager {
     final directory = location.imageDirectory.path;
     _manager = CacheManager(
       Config(
-        'flutify_artwork',
+        'milad_artwork',
         fileSystem: _ArtworkFileSystem(directory),
         repo: _ArtworkRepository(io.File(p.join(directory, 'index.json'))),
         maxNrOfCacheObjects: 500,

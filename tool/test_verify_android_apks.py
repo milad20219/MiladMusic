@@ -47,7 +47,7 @@ class VersionNameTest(unittest.TestCase):
                 version_name_for_tag(tag)
 
     def test_apk_version_name_must_match(self):
-        metadata = "package: name='com.flutify.music.flutify_app' versionCode='3940000' versionName='0.19.394-selftest'"
+        metadata = "package: name='com.milad.music.milad_app' versionCode='3940000' versionName='0.19.394-selftest'"
         verify_version_name(metadata, '0.19.394-selftest')
         for expected in ('0.0.22', '0.19.394'):
             with self.subTest(expected=expected), self.assertRaises(ValueError):

@@ -1,5 +1,5 @@
-import 'package:flutify_app/services/eme/fairplay.dart';
-import 'package:flutify_app/services/eme/license_client.dart';
+import 'package:milad_app/services/eme/fairplay.dart';
+import 'package:milad_app/services/eme/license_client.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

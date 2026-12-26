@@ -6,10 +6,10 @@
 // desktop Skia draws them straight onto the canvas.
 import 'dart:ui' as ui;
 
-import 'package:flutify_app/l10n/app_localizations.dart';
-import 'package:flutify_app/theme/flutify_tokens.dart';
-import 'package:flutify_app/ui/screens/settings/widgets/hyper_glass_preview.dart';
-import 'package:flutify_app/ui/widgets/hyper_surface.dart';
+import 'package:milad_app/l10n/app_localizations.dart';
+import 'package:milad_app/theme/milad_tokens.dart';
+import 'package:milad_app/ui/screens/settings/widgets/hyper_glass_preview.dart';
+import 'package:milad_app/ui/widgets/hyper_surface.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -55,7 +55,7 @@ Widget _app(Widget child) => MaterialApp(
   supportedLocales: AppLocalizations.supportedLocales,
   theme: ThemeData(
     extensions: const [
-      FlutifyTokens(
+      MiladTokens(
         accent: Color(0xff277af7),
         onAccent: Colors.white,
         glassSigma: 20,

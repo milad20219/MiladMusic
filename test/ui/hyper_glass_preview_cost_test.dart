@@ -4,9 +4,9 @@ import 'dart:async';
 // material captured at full resolution on Skia,
 // about 650 megapixels per second on a 144 Hz display; it kept capturing
 // even when covered by another page or dialog.
-import 'package:flutify_app/l10n/app_localizations.dart';
-import 'package:flutify_app/theme/flutify_tokens.dart';
-import 'package:flutify_app/ui/screens/settings/widgets/hyper_glass_preview.dart';
+import 'package:milad_app/l10n/app_localizations.dart';
+import 'package:milad_app/theme/milad_tokens.dart';
+import 'package:milad_app/ui/screens/settings/widgets/hyper_glass_preview.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hyper_glass/hyper_glass.dart';
@@ -19,7 +19,7 @@ Widget _app() => MaterialApp(
   supportedLocales: AppLocalizations.supportedLocales,
   theme: ThemeData(
     extensions: const [
-      FlutifyTokens(
+      MiladTokens(
         accent: Color(0xff277af7),
         onAccent: Colors.white,
         glassSigma: 20,

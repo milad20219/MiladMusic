@@ -71,8 +71,8 @@ class NativeDrmPlugin(
     }
 
     companion object {
-        private const val METHOD_CHANNEL = "flutify/native_drm"
-        private const val EVENT_CHANNEL = "flutify/native_drm/events"
+        private const val METHOD_CHANNEL = "milad/native_drm"
+        private const val EVENT_CHANNEL = "milad/native_drm/events"
         private const val POSITION_INTERVAL_MS = 500L
 
         /// Error code of a play call refused because the device has no

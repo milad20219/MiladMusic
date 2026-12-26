@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../theme/flutify_tokens.dart';
+import '../../theme/milad_tokens.dart';
 
 /// A single panel in the desktop three-column layout: radius 16 (scaled by the
 /// "corner style"), clipped content, `surface` background.

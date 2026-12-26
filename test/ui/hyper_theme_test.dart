@@ -1,8 +1,8 @@
-import 'package:flutify_app/models/appearance.dart';
-import 'package:flutify_app/theme/md3e_theme.dart';
-import 'package:flutify_app/ui/widgets/app_button.dart';
-import 'package:flutify_app/ui/widgets/flutify_progress.dart';
-import 'package:flutify_app/ui/widgets/hyper_surface.dart';
+import 'package:milad_app/models/appearance.dart';
+import 'package:milad_app/theme/md3e_theme.dart';
+import 'package:milad_app/ui/widgets/app_button.dart';
+import 'package:milad_app/ui/widgets/milad_progress.dart';
+import 'package:milad_app/ui/widgets/hyper_surface.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
@@ -107,8 +107,8 @@ void main() {
                   style: M3EButtonStyle.outlined,
                 ),
                 AppCheckbox(value: true, onChanged: (_) {}),
-                const FlutifySpinner(),
-                const FlutifyLinearProgress(value: 0.5),
+                const MiladSpinner(),
+                const MiladLinearProgress(value: 0.5),
               ],
             ),
           ),

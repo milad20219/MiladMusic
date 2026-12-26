@@ -36,7 +36,7 @@ class MotionVideoPlugin private constructor(
     private val cacheDir = File(context.cacheDir, "motion_video")
 
     companion object {
-        private const val CHANNEL = "com.flutify/motion_video"
+        private const val CHANNEL = "com.milad/motion_video"
 
         // Apple Music's HLS fMP4 often starts its clock at 10s. When playing
         // it as a local short clip, ignore tfdt and accumulate sample durations

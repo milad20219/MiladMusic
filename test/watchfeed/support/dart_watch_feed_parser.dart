@@ -1,12 +1,12 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:flutify_app/models/album.dart';
-import 'package:flutify_app/models/artist.dart';
-import 'package:flutify_app/models/image.dart';
-import 'package:flutify_app/models/track.dart';
-import 'package:flutify_app/models/watch_feed.dart';
-import 'package:flutify_app/services/watchfeed/watch_feed_decoder.dart';
+import 'package:milad_app/models/album.dart';
+import 'package:milad_app/models/artist.dart';
+import 'package:milad_app/models/image.dart';
+import 'package:milad_app/models/track.dart';
+import 'package:milad_app/models/watch_feed.dart';
+import 'package:milad_app/services/watchfeed/watch_feed_decoder.dart';
 
 import 'proto_tree.dart';
 
@@ -19,7 +19,7 @@ import 'proto_tree.dart';
 ///
 /// In production Rust does the parsing ([RustWatchFeedDecoder]), and its
 /// correctness is covered with the same fixtures by
-/// `rust/flutify_core/src/watchfeed_backend_tests.rs`; this is a copy of the
+/// `rust/milad_core/src/watchfeed_backend_tests.rs`; this is a copy of the
 /// original Dart implementation.
 class DartWatchFeedDecoder implements WatchFeedDecoder {
   const DartWatchFeedDecoder();

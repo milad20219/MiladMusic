@@ -62,7 +62,7 @@ class MacMenuActions {
 /// platform channel.
 ///
 /// Menu structure and actions:
-/// - "Flutify" app menu: the system-provided About / Services / Hide / Quit,
+/// - "Milad" app menu: the system-provided About / Services / Hide / Quit,
 ///   plus "Settings…" (⌘,);
 /// - "Edit": Undo / Redo / Cut / Copy / Paste / Select All (see [_EditMenu]);
 /// - "Playback": play / pause, previous, next, volume, shuffle, repeat;
@@ -70,7 +70,7 @@ class MacMenuActions {
 ///   shortcuts;
 /// - "Window": the system-provided Minimize / Zoom / Enter Full Screen, plus
 ///   "Close" (⌘W, going down the same hide-not-destroy path as the red button),
-///   "Flutify" (⌘0, brings back the hidden main window) and "Full-screen
+///   "Milad" (⌘0, brings back the hidden main window) and "Full-screen
 ///   lyrics" (⌘⇧F).
 ///
 /// Items that act on the main window (settings, search, full-screen lyrics)
@@ -179,7 +179,7 @@ class _MacMenuBarState extends State<MacMenuBar> {
     return [
       // App menu: rendered by the system as the bold app-name menu.
       PlatformMenu(
-        label: 'Flutify',
+        label: 'Milad',
         menus: [
           PlatformMenuItemGroup(
             members: provided([PlatformProvidedMenuItemType.about]),
@@ -334,7 +334,7 @@ class _MacMenuBarState extends State<MacMenuBar> {
               // brought back from here as well as from the Dock icon (macOS
               // convention: ⌘0).
               PlatformMenuItem(
-                label: 'Flutify',
+                label: 'Milad',
                 shortcut: const SingleActivator(
                   LogicalKeyboardKey.digit0,
                   meta: true,
@@ -379,14 +379,14 @@ void _showWindowThen(VoidCallback action) {
 /// implement them ourselves:
 /// - When focus is in a native view (e.g. the sign-in page WKWebView), send
 ///   standard selectors such as `copy:` to the responder chain over the
-///   `flutify/edit_menu` channel (without an Edit menu, ⌘C / ⌘V don't work in a
+///   `milad/edit_menu` channel (without an Edit menu, ⌘C / ⌘V don't work in a
 ///   WebView);
 /// - Otherwise invoke the matching text editing Intent on Flutter's current
 ///   focus.
 /// ⌘C etc. in a Flutter text field are handed to Flutter by the engine first
 /// and never reach here, so nothing fires twice.
 abstract final class _EditMenu {
-  static const _channel = MethodChannel('flutify/edit_menu');
+  static const _channel = MethodChannel('milad/edit_menu');
 
   static PlatformMenu build(AppLocalizations l10n) {
     PlatformMenuItem item(

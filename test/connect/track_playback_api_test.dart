@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutify_app/models/audio_playback_info.dart';
-import 'package:flutify_app/services/auth/auth_constants.dart';
-import 'package:flutify_app/services/connect/receiver/connect_receiver.dart';
-import 'package:flutify_app/services/connect/receiver/track_playback_api.dart';
-import 'package:flutify_app/services/storage_service.dart';
+import 'package:milad_app/models/audio_playback_info.dart';
+import 'package:milad_app/services/auth/auth_constants.dart';
+import 'package:milad_app/services/connect/receiver/connect_receiver.dart';
+import 'package:milad_app/services/connect/receiver/track_playback_api.dart';
+import 'package:milad_app/services/storage_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';

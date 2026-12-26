@@ -65,7 +65,7 @@ class ConnectActions {
     final position = connect.player.positionAt(connect.serverNowMs);
     return _guard(report, () async {
       // The local receiver is online: transfer via Connect so other devices see
-      // "Playing on Flutify".
+      // "Playing on Milad".
       if (connect.receiverOnline) {
         await connect.transferToReceiver();
         return;

@@ -1,8 +1,8 @@
-import 'package:flutify_app/l10n/app_localizations.dart';
-import 'package:flutify_app/providers/auth_provider.dart';
-import 'package:flutify_app/ui/navigation/content_history.dart';
-import 'package:flutify_app/ui/shell/desktop/desktop_top_bar.dart';
-import 'package:flutify_app/ui/shell/desktop/desktop_window.dart';
+import 'package:milad_app/l10n/app_localizations.dart';
+import 'package:milad_app/providers/auth_provider.dart';
+import 'package:milad_app/ui/navigation/content_history.dart';
+import 'package:milad_app/ui/shell/desktop/desktop_top_bar.dart';
+import 'package:milad_app/ui/shell/desktop/desktop_window.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';

@@ -1,6 +1,6 @@
-import 'package:flutify_app/models/appearance.dart';
-import 'package:flutify_app/theme/md3e_theme.dart';
-import 'package:flutify_app/ui/widgets/toast/app_toast.dart';
+import 'package:milad_app/models/appearance.dart';
+import 'package:milad_app/theme/md3e_theme.dart';
+import 'package:milad_app/ui/widgets/toast/app_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -1,5 +1,5 @@
-import 'package:flutify_app/app/wiring/lyrics_preferences_binding.dart';
-import 'package:flutify_app/models/app_preferences.dart';
+import 'package:milad_app/app/wiring/lyrics_preferences_binding.dart';
+import 'package:milad_app/models/app_preferences.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

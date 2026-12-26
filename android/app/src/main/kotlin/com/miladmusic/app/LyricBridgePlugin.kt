@@ -69,7 +69,7 @@ class LyricBridgePlugin private constructor(activity: MainActivity) :
             val plugin = LyricBridgePlugin(activity)
             registeredEngines[engine] = plugin
             val messenger = engine.dartExecutor.binaryMessenger
-            MethodChannel(messenger, "flutify/lyric_bridge").setMethodCallHandler { call, result ->
+            MethodChannel(messenger, "milad/lyric_bridge").setMethodCallHandler { call, result ->
                 try {
                     when (call.method) {
                         "isFlyme" -> result.success(isFlyme())
@@ -89,7 +89,7 @@ class LyricBridgePlugin private constructor(activity: MainActivity) :
                     result.error("LYRIC_BRIDGE", e.message, null)
                 }
             }
-            EventChannel(messenger, "flutify/bluetooth_audio").setStreamHandler(plugin)
+            EventChannel(messenger, "milad/bluetooth_audio").setStreamHandler(plugin)
         }
 
         fun isFlyme(): Boolean {

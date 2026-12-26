@@ -7,7 +7,7 @@ import '../storage/update_state_store.dart';
 /// update" is tapped, a marker is recorded; the new version consumes it at
 /// startup.
 ///
-/// - Windows: the update script / installer relaunches Flutify right after
+/// - Windows: the update script / installer relaunches Milad right after
 ///   installing; the time limit is relaxed to 10 minutes (UAC prompt,
 ///   installer time);
 /// - Android: the system installer does not reopen the app when done; resume

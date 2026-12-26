@@ -34,7 +34,7 @@ enum HomeWidgetStyle {
 /// reuse the same resolution; an older push superseded by a newer one is not
 /// sent, to avoid out-of-order overwrites.
 class WidgetBridge {
-  static const MethodChannel _ch = MethodChannel('flutify/widget_bridge');
+  static const MethodChannel _ch = MethodChannel('milad/widget_bridge');
 
   static const Duration coverWait = Duration(milliseconds: 600);
   static const Duration coverTimeout = Duration(seconds: 5);

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../theme/flutify_tokens.dart';
+import '../../../theme/milad_tokens.dart';
 import '../../shell/shell_breakpoints.dart';
 import '../liquid_artwork_background.dart';
 import '../liquid_glass.dart';
@@ -376,8 +376,8 @@ class _GlassMenuEntryState<T> extends State<_GlassMenuEntry<T>> {
 /// material is soft glass, it opens a HyperOS 4 menu at the button
 /// ([DesktopMenu.show] → HyperMenuRoute); otherwise it uses
 /// [PopupMenuButton] as is.
-class FlutifyPopupMenuButton<T> extends StatelessWidget {
-  const FlutifyPopupMenuButton({
+class MiladPopupMenuButton<T> extends StatelessWidget {
+  const MiladPopupMenuButton({
     super.key,
     required this.itemBuilder,
     this.onSelected,

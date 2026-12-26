@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:flutify_app/models/app_preferences.dart';
-import 'package:flutify_app/models/lyrics.dart';
-import 'package:flutify_app/services/audio/audio_output_service.dart';
-import 'package:flutify_app/services/lyric_bridge/lyric_bridge_channel.dart';
-import 'package:flutify_app/services/lyric_bridge/lyric_metadata_controls.dart';
-import 'package:flutify_app/services/media_controls/system_media_controls.dart';
+import 'package:milad_app/models/app_preferences.dart';
+import 'package:milad_app/models/lyrics.dart';
+import 'package:milad_app/services/audio/audio_output_service.dart';
+import 'package:milad_app/services/lyric_bridge/lyric_bridge_channel.dart';
+import 'package:milad_app/services/lyric_bridge/lyric_metadata_controls.dart';
+import 'package:milad_app/services/media_controls/system_media_controls.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _Inner implements SystemMediaControls {

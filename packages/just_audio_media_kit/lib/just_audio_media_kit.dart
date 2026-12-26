@@ -53,7 +53,7 @@ class JustAudioMediaKit extends JustAudioPlatform {
   final _players = HashMap<String, MediaKitPlayer>();
 
   // ---------------------------------------------------------------------------
-  // Flutify patch: output device selection (libmpv `audio-device`).
+  // Milad patch: output device selection (libmpv `audio-device`).
   // ---------------------------------------------------------------------------
 
   static JustAudioMediaKit? _instance;

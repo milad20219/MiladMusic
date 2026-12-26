@@ -1,11 +1,11 @@
 import 'dart:ui' as ui;
 
-import 'package:flutify_app/core/utils/artwork_palette.dart';
-import 'package:flutify_app/l10n/l10n.dart';
-import 'package:flutify_app/models/home_feed.dart';
-import 'package:flutify_app/ui/screens/home/widgets/home_chip_bar.dart';
-import 'package:flutify_app/ui/screens/home/widgets/home_shortcuts_grid.dart';
-import 'package:flutify_app/ui/screens/home/widgets/home_top_gradient.dart';
+import 'package:milad_app/core/utils/artwork_palette.dart';
+import 'package:milad_app/l10n/l10n.dart';
+import 'package:milad_app/models/home_feed.dart';
+import 'package:milad_app/ui/screens/home/widgets/home_chip_bar.dart';
+import 'package:milad_app/ui/screens/home/widgets/home_shortcuts_grid.dart';
+import 'package:milad_app/ui/screens/home/widgets/home_top_gradient.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';

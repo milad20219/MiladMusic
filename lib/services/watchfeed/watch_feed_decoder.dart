@@ -10,7 +10,7 @@ import 'watch_feed_service.dart';
 /// Watch Feed response -> in-memory model.
 ///
 /// In production everything is parsed by Rust (the watchfeed_backend in
-/// `flutify_core`), see [RustWatchFeedDecoder]; this interface only serves as
+/// `milad_core`), see [RustWatchFeedDecoder]; this interface only serves as
 /// a test seam: the Rust core is not loaded in unit tests, so a stand-in can
 /// be injected.
 abstract interface class WatchFeedDecoder {

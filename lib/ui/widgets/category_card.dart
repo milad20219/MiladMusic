@@ -5,7 +5,7 @@ import 'package:hyper_glass/hyper_ui.dart' show Pressable;
 
 import '../../l10n/l10n.dart';
 import '../../models/category.dart';
-import '../../theme/flutify_tokens.dart';
+import '../../theme/milad_tokens.dart';
 import '../../theme/md3e_shapes.dart';
 import 'cover_image.dart';
 

@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../../../theme/flutify_tokens.dart';
+import '../../../theme/milad_tokens.dart';
 
 /// "Now playing" bouncing equalizer: three round-capped bars rising and falling
 /// out of phase; static at three heights when [playing] is false or motion is

@@ -1,18 +1,18 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutify_app/services/audio/audio_rhythm.dart';
-import 'package:flutify_app/theme/flutify_tokens.dart';
-import 'package:flutify_app/ui/widgets/apple_music_background.dart';
-import 'package:flutify_app/ui/widgets/liquid_artwork_background.dart';
-import 'package:flutify_app/ui/widgets/liquid_artwork_painter.dart';
+import 'package:milad_app/services/audio/audio_rhythm.dart';
+import 'package:milad_app/theme/milad_tokens.dart';
+import 'package:milad_app/ui/widgets/apple_music_background.dart';
+import 'package:milad_app/ui/widgets/liquid_artwork_background.dart';
+import 'package:milad_app/ui/widgets/liquid_artwork_painter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('desktop background (LiquidArtworkBackground)', () {
-    const channel = MethodChannel('com.flutify/audio_rhythm');
+    const channel = MethodChannel('com.milad/audio_rhythm');
     final calls = <String>[];
 
     setUp(() {
@@ -130,7 +130,7 @@ void main() {
 
   group('leaving the lyrics right after a beat', () {
     // As in the group above: a capture that reports a beat at every reading.
-    const channel = MethodChannel('com.flutify/audio_rhythm');
+    const channel = MethodChannel('com.milad/audio_rhythm');
 
     setUp(() {
       AudioRhythm.debugReset();
@@ -218,7 +218,7 @@ void main() {
   });
 
   group('Android background (AppleMusicBackground)', () {
-    const channel = MethodChannel('com.flutify/apple_music_background');
+    const channel = MethodChannel('com.milad/apple_music_background');
     final calls = <MethodCall>[];
 
     setUp(() {
@@ -236,7 +236,7 @@ void main() {
     );
 
     Widget host({required bool rhythm, bool tickers = true}) => MaterialApp(
-      theme: ThemeData(extensions: [FlutifyTokens.fallback]),
+      theme: ThemeData(extensions: [MiladTokens.fallback]),
       home: TickerMode(
         enabled: tickers,
         child: AppleMusicBackground(imageUrl: '', rhythm: rhythm),
@@ -249,7 +249,7 @@ void main() {
       Object? last(String key) =>
           calls.lastWhere((c) => c.method == 'configure').arguments[key];
       Widget app({bool powerSaving = false, bool reduceMotion = false}) {
-        final tokens = FlutifyTokens.fallback.copyWith(
+        final tokens = MiladTokens.fallback.copyWith(
           powerSaving: powerSaving,
         );
         return MaterialApp(

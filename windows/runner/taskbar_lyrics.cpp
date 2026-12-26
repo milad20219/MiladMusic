@@ -136,7 +136,7 @@ const char* EventName(Event event) {
 
 TaskbarLyrics::TaskbarLyrics(HWND window, flutter::BinaryMessenger* messenger) : window_(window) {
   channel_ = std::make_unique<flutter::MethodChannel<EncodableValue>>(
-      messenger, "flutify/taskbar_lyrics", &flutter::StandardMethodCodec::GetInstance());
+      messenger, "milad/taskbar_lyrics", &flutter::StandardMethodCodec::GetInstance());
   channel_->SetMethodCallHandler([this](const auto& call, auto result) { OnMethodCall(call, std::move(result)); });
 }
 

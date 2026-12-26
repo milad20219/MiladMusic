@@ -492,7 +492,7 @@ class MockSpotifyAuthService implements SpotifyAuthService {
 
   @override
   Map<String, String> get clientHeaders =>
-      isLoggedIn ? const {'user-agent': 'Flutify-Mock/1.0'} : const {};
+      isLoggedIn ? const {'user-agent': 'Milad-Mock/1.0'} : const {};
 
   @override
   DateTime? get accessTokenExpiry =>
@@ -668,7 +668,7 @@ class MockSpotifyApiService extends SpotifyApiService {
         name: '${artist.name} 艺人电台',
         uri: 'spotify:playlist:mock_radio_${artist.id}',
         description: '基于 ${artist.name} 生成的 Mock 相似推荐',
-        ownerName: 'Flutify Radio',
+        ownerName: 'Milad Radio',
         images: catalog.playlists.last.images,
         tracks: catalog.coreTracks.take(10).toList(),
         totalTracks: 10,
@@ -681,7 +681,7 @@ class MockSpotifyApiService extends SpotifyApiService {
         name: '${track.name} 歌曲电台',
         uri: 'spotify:playlist:mock_radio_${track.id}',
         description: '基于 ${track.name} 生成的 Mock 相似推荐',
-        ownerName: 'Flutify Radio',
+        ownerName: 'Milad Radio',
         images: catalog.playlists.last.images,
         tracks: catalog.coreTracks.take(10).toList(),
         totalTracks: 10,
@@ -904,7 +904,7 @@ class MockBootstrap {
     final server = MockCoverServer();
     await server.start();
     final catalog = MockCatalog(server);
-    final tempDir = await Directory.systemTemp.createTemp('flutify_mock_');
+    final tempDir = await Directory.systemTemp.createTemp('milad_mock_');
 
     final farFutureMs = DateTime.now()
         .add(const Duration(days: 30))
@@ -924,7 +924,7 @@ class MockBootstrap {
       'sp_display_name': catalog.currentUser.displayName,
       'sp_email': catalog.currentUser.email,
       'sp_avatar_url': catalog.currentUser.avatarUrl,
-      'sp_device_id': 'mock_device_id_flutify_selftest_0001',
+      'sp_device_id': 'mock_device_id_milad_selftest_0001',
     });
 
     final cacheLocation = CacheLocation(

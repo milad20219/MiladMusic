@@ -2,12 +2,12 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutify_app/models/lyrics.dart';
-import 'package:flutify_app/models/lyrics_query.dart';
-import 'package:flutify_app/services/lyrics/community_lyrics.dart';
-import 'package:flutify_app/services/lyrics/lyrics_disk_cache.dart';
-import 'package:flutify_app/services/lyrics/qq_music_client.dart';
-import 'package:flutify_app/services/lyrics/qq_translation_source.dart';
+import 'package:milad_app/models/lyrics.dart';
+import 'package:milad_app/models/lyrics_query.dart';
+import 'package:milad_app/services/lyrics/community_lyrics.dart';
+import 'package:milad_app/services/lyrics/lyrics_disk_cache.dart';
+import 'package:milad_app/services/lyrics/qq_music_client.dart';
+import 'package:milad_app/services/lyrics/qq_translation_source.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -51,7 +51,7 @@ void main() {
   Completer<void>? lyricStarted;
 
   setUp(() {
-    dir = Directory.systemTemp.createTempSync('flutify_qq_test');
+    dir = Directory.systemTemp.createTempSync('milad_qq_test');
     cache = LyricsDiskCache(dir);
     calls = [];
     translation = tlyric;

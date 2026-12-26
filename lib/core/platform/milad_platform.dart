@@ -9,8 +9,8 @@ import 'package:flutter/foundation.dart';
 /// features that rely on an embedded WebView (WebView login, Widevine/FairPlay
 /// EME full-track playback, Canvas video covers, share embeds) must degrade
 /// gracefully on Linux instead of crashing at runtime.
-class FlutifyPlatform {
-  FlutifyPlatform._();
+class MiladPlatform {
+  MiladPlatform._();
 
   /// Whether we are running in a widget / unit test (`flutter test` sets
   /// `FLUTTER_TEST`).

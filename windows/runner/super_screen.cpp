@@ -166,7 +166,7 @@ SuperScreen::SuperScreen(HWND main_window, flutter::BinaryMessenger* messenger)
   power_ = RegisterPowerSettingNotification(main_window_, &kDisplayState,
                                             DEVICE_NOTIFY_WINDOW_HANDLE);
   channel_ = std::make_unique<flutter::MethodChannel<Value>>(
-      messenger, "flutify/super_screen",
+      messenger, "milad/super_screen",
       &flutter::StandardMethodCodec::GetInstance());
   channel_->SetMethodCallHandler([this](const auto& call, auto result) {
     HandleCall(call, std::move(result));

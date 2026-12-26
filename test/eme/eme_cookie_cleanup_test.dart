@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutify_app/services/eme/eme_player.dart';
+import 'package:milad_app/services/eme/eme_player.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 // Exercise the Windows implementation supplied by flutter_inappwebview.

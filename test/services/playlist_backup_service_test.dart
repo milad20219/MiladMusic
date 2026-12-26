@@ -1,14 +1,14 @@
 import 'dart:io';
 
-import 'package:flutify_app/l10n/l10n.dart';
-import 'package:flutify_app/models/app_preferences.dart';
-import 'package:flutify_app/models/playlist.dart';
-import 'package:flutify_app/providers/library_provider.dart';
-import 'package:flutify_app/providers/preferences_provider.dart';
-import 'package:flutify_app/services/backup/playlist_backup_service.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/ui/screens/auth/backup_account_login_screen.dart';
-import 'package:flutify_app/ui/screens/settings/sections/backup_section.dart';
+import 'package:milad_app/l10n/l10n.dart';
+import 'package:milad_app/models/app_preferences.dart';
+import 'package:milad_app/models/playlist.dart';
+import 'package:milad_app/providers/library_provider.dart';
+import 'package:milad_app/providers/preferences_provider.dart';
+import 'package:milad_app/services/backup/playlist_backup_service.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/ui/screens/auth/backup_account_login_screen.dart';
+import 'package:milad_app/ui/screens/settings/sections/backup_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
@@ -38,7 +38,7 @@ void main() {
     storage = await StorageService.init();
     library = LibraryProvider(storage.library);
     preferences = PreferencesProvider(storage.preferences);
-    tempDir = Directory.systemTemp.createTempSync('flutify_backup_test_');
+    tempDir = Directory.systemTemp.createTempSync('milad_backup_test_');
     diskFile = File('${tempDir.path}/playlist_backups.json');
   });
 

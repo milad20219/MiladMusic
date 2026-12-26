@@ -10,7 +10,7 @@ import '../../../providers/auth_provider.dart';
 import '../../../services/auth/web_token_service.dart';
 import '../../../services/eme/chrome/linux_chrome.dart';
 import '../../widgets/app_button.dart';
-import '../../widgets/flutify_progress.dart';
+import '../../widgets/milad_progress.dart';
 import '../../widgets/toast/app_toast.dart';
 import 'manual_login_screen.dart';
 import 'web_login_screen.dart' show WebLoginResult;
@@ -164,7 +164,7 @@ class _LinuxWebLoginScreenState extends State<LinuxWebLoginScreen> {
       ),
       body: Column(
         children: [
-          if (_busy) const FlutifyLinearProgress(thickness: 4),
+          if (_busy) const MiladLinearProgress(thickness: 4),
           Expanded(
             child: Center(
               child: Padding(
@@ -176,7 +176,7 @@ class _LinuxWebLoginScreenState extends State<LinuxWebLoginScreen> {
                       const SizedBox(
                         width: 64,
                         height: 64,
-                        child: FlutifyLoadingIndicator(),
+                        child: MiladLoadingIndicator(),
                       ),
                       const SizedBox(height: 24),
                       Text(

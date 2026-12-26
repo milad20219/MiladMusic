@@ -4,7 +4,7 @@
 // Usage: dart run tool/podcast_probe.dart [showId]
 import 'dart:io';
 
-import 'package:flutify_app/services/podcast/podcast_service.dart';
+import 'package:milad_app/services/podcast/podcast_service.dart';
 
 Future<void> main(List<String> args) async {
   final showId = args.isNotEmpty ? args.first : '4zmKf7s1X6WY1rF2GdyHSy';

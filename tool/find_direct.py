@@ -2,7 +2,7 @@
 # links), and compare what the desktop UA and web UA return.
 import json, os, sys, urllib.request, urllib.error
 
-prefs = json.load(open(os.environ['APPDATA'] + r'\com.flutify.music\flutify_app\shared_preferences.json', encoding='utf-8'))
+prefs = json.load(open(os.environ['APPDATA'] + r'\com.milad.music\milad_app\shared_preferences.json', encoding='utf-8'))
 tok = prefs['flutter.sp_access_token']
 ctok = prefs['flutter.sp_client_token']
 

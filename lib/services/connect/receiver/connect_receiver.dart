@@ -46,7 +46,7 @@ abstract class ReceiverHost {
   Future<void> stop();
 }
 
-/// Spotify Connect receiver: makes Flutify show up in other devices' "device
+/// Spotify Connect receiver: makes Milad show up in other devices' "device
 /// list" and play on this device once selected.
 ///
 /// The protocol is track-playback (the same one the Web Player uses; works
@@ -430,7 +430,7 @@ class ConnectReceiver {
   /// This device moved to track [trackUri] (auto-advance after finishing /
   /// next or previous pressed locally): find the target state via the
   /// transition table and report it. If not found (this device switched to
-  /// another song), clear the state; Flutify is no longer the active
+  /// another song), clear the state; Milad is no longer the active
   /// receiver.
   void onLocalTrackChanged(String trackUri, {required int durationMs}) {
     final m = _machine;

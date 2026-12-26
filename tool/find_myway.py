@@ -5,7 +5,7 @@ import os
 import re
 
 target = '52f565a32c56047cccbad45c460e66918baac55b'
-prefs = json.load(open(os.path.expandvars(r'%APPDATA%\com.flutify.music\flutify_app\shared_preferences.json'), encoding='utf-8'))
+prefs = json.load(open(os.path.expandvars(r'%APPDATA%\com.milad.music\milad_app\shared_preferences.json'), encoding='utf-8'))
 
 text = json.dumps(prefs)
 ids = set(re.findall(r'spotify:track:([0-9A-Za-z]{22})', text))

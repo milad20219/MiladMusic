@@ -1,6 +1,6 @@
 import 'dart:ui' as ui;
 
-import 'package:flutify_app/core/utils/frame_stats.dart';
+import 'package:milad_app/core/utils/frame_stats.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 ui.FrameTiming _frame(int vsync, {int build = 2000, int raster = 3000}) =>

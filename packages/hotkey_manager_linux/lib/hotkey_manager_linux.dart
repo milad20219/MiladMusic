@@ -1,4 +1,4 @@
-/// Empty implementation with no native code; see FLUTIFY_PATCH.md.
+/// Empty implementation with no native code; see MILAD_PATCH.md.
 class HotkeyManagerLinuxStub {
   static void registerWith() {}
 }

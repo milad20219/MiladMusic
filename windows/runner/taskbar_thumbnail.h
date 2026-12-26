@@ -15,7 +15,7 @@ struct ITaskbarList3;
 //   window preview when the mouse hovers over the taskbar icon;
 // - the progress bar drawn on the taskbar icon itself (paused: yellow).
 //
-// Fed by MediaControls from the same `flutify/media_controls` calls as SMTC.
+// Fed by MediaControls from the same `milad/media_controls` calls as SMTC.
 // Everything runs on the window thread.
 class TaskbarThumbnail {
  public:

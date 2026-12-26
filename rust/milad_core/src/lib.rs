@@ -1,5 +1,5 @@
 mod frb_generated; /* AUTO INJECTED BY flutter_rust_bridge. This line may not be accurate, and you can change it according to your needs. */
-// Flutify's Rust core.
+// Milad's Rust core.
 //
 // Contains backend modules for lyrics parsing, script detection, OpenCC
 // Simplified / Traditional phrase-level conversion, bilingual lyrics

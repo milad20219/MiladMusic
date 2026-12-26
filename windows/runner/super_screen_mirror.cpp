@@ -21,7 +21,7 @@
 
 namespace {
 
-constexpr wchar_t kWindowClass[] = L"FLUTIFY_SUPER_SCREEN";
+constexpr wchar_t kWindowClass[] = L"MILAD_SUPER_SCREEN";
 
 // What `main` looks for in Dart.
 constexpr char kMirrorArgument[] = "--super-screen-mirror";
@@ -80,7 +80,7 @@ class MirrorWindow {
     if (!controller_->engine() || !controller_->view()) return false;
     channel_ =
         std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
-            controller_->engine()->messenger(), "flutify/super_screen_mirror",
+            controller_->engine()->messenger(), "milad/super_screen_mirror",
             &flutter::StandardMethodCodec::GetInstance());
     channel_->SetMethodCallHandler([this](const auto& call, auto result) {
       const auto* argument = std::get_if<std::string>(call.arguments());

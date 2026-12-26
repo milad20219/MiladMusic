@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../l10n/l10n.dart';
-import '../../../theme/flutify_tokens.dart';
+import '../../../theme/milad_tokens.dart';
 import '../../screens/detail/widgets/collection_hero.dart';
 import '../hover_builder.dart';
 import '../hyper_surface.dart';

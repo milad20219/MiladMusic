@@ -51,18 +51,18 @@ class MainActivity : AudioServiceActivity() {
         if (intent == null) return emptyList()
         val result = mutableListOf<String>()
 
-        intent.getStringArrayExtra("flutify_args")?.forEach { arg ->
+        intent.getStringArrayExtra("milad_args")?.forEach { arg ->
             val trimmed = arg.trim()
             if (trimmed.isNotEmpty()) result.add(trimmed)
         }
-        intent.getStringExtra("flutify_args")?.let { raw ->
+        intent.getStringExtra("milad_args")?.let { raw ->
             raw.trim().split(Regex("\\s+"))
                 .filter { it.isNotEmpty() }
                 .forEach { result.add(it) }
         }
 
         @Suppress("DEPRECATION")
-        val mockExtra = intent.extras?.get("flutify_mock")
+        val mockExtra = intent.extras?.get("milad_mock")
         val wantsMock = when (mockExtra) {
             is Boolean -> mockExtra
             is Number -> mockExtra.toInt() != 0
@@ -73,7 +73,7 @@ class MainActivity : AudioServiceActivity() {
             result.add("--mock")
         }
 
-        intent.getStringExtra("flutify_e2e")?.trim()?.let { dir ->
+        intent.getStringExtra("milad_e2e")?.trim()?.let { dir ->
             if (dir.isNotEmpty()) {
                 result.add("--self-test-e2e=$dir")
             }

@@ -1,11 +1,11 @@
-import 'package:flutify_app/l10n/app_localizations.dart';
-import 'package:flutify_app/providers/playback_provider.dart';
-import 'package:flutify_app/providers/preferences_provider.dart';
-import 'package:flutify_app/services/screen_awake/screen_awake.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/theme/md3e_theme.dart';
-import 'package:flutify_app/ui/screens/settings/widgets/lyrics_keep_awake_tile.dart';
-import 'package:flutify_app/ui/widgets/lyrics_keep_awake.dart';
+import 'package:milad_app/l10n/app_localizations.dart';
+import 'package:milad_app/providers/playback_provider.dart';
+import 'package:milad_app/providers/preferences_provider.dart';
+import 'package:milad_app/services/screen_awake/screen_awake.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/theme/md3e_theme.dart';
+import 'package:milad_app/ui/screens/settings/widgets/lyrics_keep_awake_tile.dart';
+import 'package:milad_app/ui/widgets/lyrics_keep_awake.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -27,7 +27,7 @@ void main() {
     playback = PlaybackProvider(FakeAudioPlayerService(), storage.playback);
     calls = [];
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(const MethodChannel('flutify/screen_awake'), (
+        .setMockMethodCallHandler(const MethodChannel('milad/screen_awake'), (
           call,
         ) async {
           calls.add(call.arguments);
@@ -38,7 +38,7 @@ void main() {
   tearDown(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
-          const MethodChannel('flutify/screen_awake'),
+          const MethodChannel('milad/screen_awake'),
           null,
         );
     playback.dispose();

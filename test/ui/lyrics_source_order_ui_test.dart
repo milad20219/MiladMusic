@@ -1,10 +1,10 @@
-import 'package:flutify_app/l10n/l10n.dart';
-import 'package:flutify_app/models/app_preferences.dart';
-import 'package:flutify_app/providers/preferences_provider.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/ui/screens/settings/sections/lyrics_section.dart';
-import 'package:flutify_app/ui/screens/settings/widgets/lyrics_particles_tile.dart';
-import 'package:flutify_app/ui/screens/settings/widgets/lyrics_source_order_tile.dart';
+import 'package:milad_app/l10n/l10n.dart';
+import 'package:milad_app/models/app_preferences.dart';
+import 'package:milad_app/providers/preferences_provider.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/ui/screens/settings/sections/lyrics_section.dart';
+import 'package:milad_app/ui/screens/settings/widgets/lyrics_particles_tile.dart';
+import 'package:milad_app/ui/screens/settings/widgets/lyrics_source_order_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';

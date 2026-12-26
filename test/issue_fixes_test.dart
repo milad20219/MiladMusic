@@ -1,17 +1,17 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutify_app/core/utils/pinyin_sort.dart';
-import 'package:flutify_app/models/appearance.dart';
-import 'package:flutify_app/models/artist.dart';
-import 'package:flutify_app/models/shortcut_settings.dart';
-import 'package:flutify_app/models/track.dart';
-import 'package:flutify_app/services/auth/account_profile_service.dart';
-import 'package:flutify_app/services/auth/proto_codec.dart';
-import 'package:flutify_app/services/library/desktop_library_source.dart';
-import 'package:flutify_app/services/library/web_api_library_source.dart';
-import 'package:flutify_app/services/pathfinder/desktop_data_source.dart';
-import 'package:flutify_app/ui/shell/desktop/desktop_integration.dart';
+import 'package:milad_app/core/utils/pinyin_sort.dart';
+import 'package:milad_app/models/appearance.dart';
+import 'package:milad_app/models/artist.dart';
+import 'package:milad_app/models/shortcut_settings.dart';
+import 'package:milad_app/models/track.dart';
+import 'package:milad_app/services/auth/account_profile_service.dart';
+import 'package:milad_app/services/auth/proto_codec.dart';
+import 'package:milad_app/services/library/desktop_library_source.dart';
+import 'package:milad_app/services/library/web_api_library_source.dart';
+import 'package:milad_app/services/pathfinder/desktop_data_source.dart';
+import 'package:milad_app/ui/shell/desktop/desktop_integration.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;

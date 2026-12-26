@@ -1,12 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutify_app/models/lyrics.dart';
-import 'package:flutify_app/models/lyrics_query.dart';
-import 'package:flutify_app/services/lyrics/lyrics_disk_cache.dart';
-import 'package:flutify_app/services/lyrics/netease_client.dart';
-import 'package:flutify_app/services/lyrics/netease_translation_source.dart';
-import 'package:flutify_app/services/network/network_proxy.dart';
+import 'package:milad_app/models/lyrics.dart';
+import 'package:milad_app/models/lyrics_query.dart';
+import 'package:milad_app/services/lyrics/lyrics_disk_cache.dart';
+import 'package:milad_app/services/lyrics/netease_client.dart';
+import 'package:milad_app/services/lyrics/netease_translation_source.dart';
+import 'package:milad_app/services/network/network_proxy.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -178,7 +178,7 @@ void main() {
     ];
 
     test('搜索被风控（403）：不把「没有译文」写进缓存，也不白等按曲名重搜', () async {
-      final dir = Directory.systemTemp.createTempSync('flutify_ne_client_test');
+      final dir = Directory.systemTemp.createTempSync('milad_ne_client_test');
       addTearDown(() => dir.deleteSync(recursive: true));
       final cache = LyricsDiskCache(dir);
       final src = NeteaseTranslationSource(

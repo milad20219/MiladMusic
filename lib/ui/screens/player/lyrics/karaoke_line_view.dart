@@ -9,7 +9,7 @@ import 'package:flutter/scheduler.dart';
 import '../../../../core/debug_toggles.dart';
 import '../../../../models/lyrics.dart';
 import '../../../../models/lyrics_particles.dart';
-import '../../../../theme/flutify_tokens.dart';
+import '../../../../theme/milad_tokens.dart';
 import '../../../widgets/lyrics_particles/glyph_points.dart';
 import '../../../widgets/lyrics_particles/particle_pace.dart';
 import '../../../widgets/lyrics_particles/particle_painter.dart';

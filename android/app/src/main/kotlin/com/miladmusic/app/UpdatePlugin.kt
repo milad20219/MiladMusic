@@ -12,7 +12,7 @@ import java.io.File
 /** Exposes only downloaded APKs, never the app's credentials or other files. */
 object UpdatePlugin {
     fun register(engine: FlutterEngine, activity: MainActivity) {
-        MethodChannel(engine.dartExecutor.binaryMessenger, "flutify/updates")
+        MethodChannel(engine.dartExecutor.binaryMessenger, "milad/updates")
             .setMethodCallHandler { call, result ->
                 if (call.method != "installApk") {
                     result.notImplemented()
@@ -21,7 +21,7 @@ object UpdatePlugin {
                 try {
                     val path = call.argument<String>("path") ?: error("Missing APK path")
                     val apk = File(path).canonicalFile
-                    val root = File(activity.cacheDir, "flutify-updates").canonicalFile
+                    val root = File(activity.cacheDir, "milad-updates").canonicalFile
                     require(apk.path.startsWith(root.path + File.separator) && apk.isFile && apk.extension == "apk") {
                         "Invalid APK path"
                     }

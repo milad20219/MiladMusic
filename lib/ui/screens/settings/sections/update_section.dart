@@ -8,7 +8,7 @@ import '../../../../models/update_release.dart';
 import '../../../../services/updates/update_service.dart';
 import '../../../widgets/app_button.dart';
 import '../../../widgets/app_modal.dart';
-import '../../../widgets/flutify_dialog.dart';
+import '../../../widgets/milad_dialog.dart';
 import '../../../widgets/toast/app_toast.dart';
 import '../../../widgets/update_prompt.dart';
 import '../widgets/settings_menu_field.dart';
@@ -29,7 +29,7 @@ class UpdateSection extends StatelessWidget {
       final l = context.l10n;
       final confirmed = await showAppDialog<bool>(
         context: context,
-        builder: (dialogContext) => FlutifyDialog(
+        builder: (dialogContext) => MiladDialog(
           icon: Icon(
             Icons.warning_amber_rounded,
             color: Theme.of(dialogContext).colorScheme.error,

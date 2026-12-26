@@ -10,7 +10,7 @@ import 'package:http/http.dart' as http;
 import 'package:just_audio_media_kit/just_audio_media_kit.dart';
 import 'package:path_provider/path_provider.dart';
 
-import '../app/flutify_app.dart';
+import '../app/milad_app.dart';
 import '../core/rust_core.dart';
 import '../core/utils/local_device_name.dart';
 import '../core/utils/system_ui_setup.dart';
@@ -121,7 +121,7 @@ Future<Widget> _initializeMockApp(
           },
         );
 
-  return FlutifyApp(
+  return MiladApp(
     mediaControls: superScreen == null
         ? null
         : MultiMediaControls([superScreen]),
@@ -161,7 +161,7 @@ Future<void> _timedStep(String name, Future<void> Function() step) async {
 /// Wires up app startup dependencies: prepares, in order, the runtime
 /// environment, persistent storage, network proxy, DRM audio engine, media
 /// controls and cache directories.
-Future<Widget> initializeFlutifyApp(
+Future<Widget> initializeMiladApp(
   ValueChanged<String> reportStage,
   LaunchArgs launchArgs,
 ) async {
@@ -180,7 +180,7 @@ Future<Widget> initializeFlutifyApp(
   // the Dart implementation automatically
   await _timedStep('Rust core', RustCore.initialize);
 
-  // Transparent system bars with content drawn edge-to-edge; FlutifyApp sets
+  // Transparent system bars with content drawn edge-to-edge; MiladApp sets
   // the icon brightness from the current theme.
   // Phones are locked to portrait (tablets / desktop are not). When the media
   // service starts the app in the background these two calls get no reply, so
@@ -403,7 +403,7 @@ Future<Widget> initializeFlutifyApp(
   );
   EmePlayer.environmentReady = playbackRegionGate.attachEnvironment;
 
-  return FlutifyApp(
+  return MiladApp(
     storageService: storageService,
     audioEngine: audioEngine,
     emePlayer: emePlayer,

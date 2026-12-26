@@ -24,14 +24,14 @@ import '../../../providers/spotify_provider.dart';
 import '../../../services/apple_music/apple_music_artist_service.dart';
 import '../../../services/spotify_api_service.dart';
 import '../../../theme/artist_artwork_scheme.dart';
-import '../../../theme/flutify_tokens.dart';
+import '../../../theme/milad_tokens.dart';
 import '../../navigation/app_routes.dart';
 import '../../shell/shell_chrome.dart';
 import '../../widgets/content_bottom_spacer.dart';
 import '../../widgets/cover_image.dart';
 import '../../widgets/empty_state.dart';
 import '../../widgets/expressive_card.dart';
-import '../../widgets/flutify_progress.dart';
+import '../../widgets/milad_progress.dart';
 import '../../widgets/track_actions/artist_radio.dart';
 import '../../widgets/track_tile.dart';
 import '../watchfeed/widgets/watch_feed_entity_button.dart';
@@ -565,7 +565,7 @@ class _TopSection extends StatelessWidget {
     if (loading) {
       songs = const Padding(
         padding: EdgeInsets.all(24),
-        child: Center(child: FlutifyLoadingIndicator()),
+        child: Center(child: MiladLoadingIndicator()),
       );
     } else if (failed) {
       songs = EmptyState(
@@ -982,7 +982,7 @@ class _AlbumsSection extends StatelessWidget {
               header,
               const Padding(
                 padding: EdgeInsets.all(24),
-                child: Center(child: FlutifyLoadingIndicator()),
+                child: Center(child: MiladLoadingIndicator()),
               ),
             ],
           );

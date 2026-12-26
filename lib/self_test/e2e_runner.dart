@@ -80,7 +80,7 @@ export 'e2e_report.dart' show E2ECheckResult;
 ///    exits the process with 0 / 1.
 class E2ERunner implements AppAutomation {
   static final GlobalKey repaintBoundaryKey = GlobalKey(
-    debugLabel: 'flutify_e2e_repaint_boundary',
+    debugLabel: 'milad_e2e_repaint_boundary',
   );
 
   static const Duration screenshotInterval = Duration(milliseconds: 300);
@@ -245,15 +245,15 @@ class E2ERunner implements AppAutomation {
   Future<Directory> _defaultOutputDir() async {
     if (Platform.isAndroid) {
       final ext = await getExternalStorageDirectory();
-      if (ext != null) return Directory(p.join(ext.path, 'flutify_e2e'));
+      if (ext != null) return Directory(p.join(ext.path, 'milad_e2e'));
     }
     try {
       // macOS App Sandbox resolves getTemporaryDirectory() to the container's
       // Data/tmp even when an inherited shell TMPDIR points outside the sandbox.
       final tmp = await getTemporaryDirectory();
-      return Directory(p.join(tmp.path, 'flutify_e2e'));
+      return Directory(p.join(tmp.path, 'milad_e2e'));
     } catch (_) {
-      return Directory(p.join(Directory.systemTemp.path, 'flutify_e2e'));
+      return Directory(p.join(Directory.systemTemp.path, 'milad_e2e'));
     }
   }
 

@@ -12,7 +12,7 @@ import 'ui/navigation/app_routes.dart';
 import 'ui/super_screen_mirror_app.dart';
 import 'ui/widgets/app_startup.dart';
 
-export 'app/flutify_app.dart';
+export 'app/milad_app.dart';
 
 Future<void> main(List<String> args) async {
   // The engine behind another display: only draws lyrics, and has none of the
@@ -43,7 +43,7 @@ Future<void> main(List<String> args) async {
   runApp(
     AppStartup(
       initialize: (reportStage) =>
-          initializeFlutifyApp(reportStage, launchArgs),
+          initializeMiladApp(reportStage, launchArgs),
     ),
   );
 }

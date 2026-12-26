@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:material_3_expressive/material_3_expressive.dart'
     show M3ELoadingIndicator, M3EProgressIndicator;
 
-import '../../theme/flutify_tokens.dart';
+import '../../theme/milad_tokens.dart';
 
 /// Inline loading spinner: MD3E circular progress (no track when indeterminate,
 /// matching the native look).
@@ -10,14 +10,14 @@ import '../../theme/flutify_tokens.dart';
 /// The size is given explicitly (not LayoutBuilder: it doesn't support
 /// intrinsic size queries and throws when placed in slots like a button's
 /// icon).
-class FlutifySpinner extends StatelessWidget {
+class MiladSpinner extends StatelessWidget {
   final double size;
   final double strokeWidth;
   final Color? color;
   final double? value;
   final String? semanticsLabel;
 
-  const FlutifySpinner({
+  const MiladSpinner({
     super.key,
     this.size = 20,
     this.strokeWidth = 2,
@@ -63,15 +63,15 @@ class FlutifySpinner extends StatelessWidget {
 
 /// Waiting state for a whole page / large area: the MD3E Expressive morphing
 /// loading indicator.
-class FlutifyLoadingIndicator extends StatelessWidget {
+class MiladLoadingIndicator extends StatelessWidget {
   final String? semanticsLabel;
 
-  const FlutifyLoadingIndicator({super.key, this.semanticsLabel});
+  const MiladLoadingIndicator({super.key, this.semanticsLabel});
 
   @override
   Widget build(BuildContext context) {
     if (context.tokens.hyperMaterial) {
-      return FlutifySpinner(
+      return MiladSpinner(
         size: 32,
         strokeWidth: 3,
         semanticsLabel: semanticsLabel,
@@ -86,13 +86,13 @@ class FlutifyLoadingIndicator extends StatelessWidget {
 
 /// Linear progress bar: MD3E style (determinate progress has a gap and an end
 /// dot); indeterminate when [value] is null.
-class FlutifyLinearProgress extends StatelessWidget {
+class MiladLinearProgress extends StatelessWidget {
   final double? value;
   final double? thickness;
   final Color? color;
   final Color? trackColor;
 
-  const FlutifyLinearProgress({
+  const MiladLinearProgress({
     super.key,
     this.value,
     this.thickness,

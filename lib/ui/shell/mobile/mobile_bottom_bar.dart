@@ -5,7 +5,7 @@ import 'package:hyper_glass/hyper_ui.dart'
     show HyperBottomBar, HyperBottomBarItem;
 
 import '../../../l10n/l10n.dart';
-import '../../../theme/flutify_tokens.dart';
+import '../../../theme/milad_tokens.dart';
 import '../../widgets/hyper_surface.dart';
 import '../../widgets/mini_player.dart';
 import '../desktop/desktop_window.dart';

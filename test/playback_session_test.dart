@@ -3,13 +3,13 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
-import 'package:flutify_app/models/playback_context.dart';
-import 'package:flutify_app/models/playback_session.dart';
-import 'package:flutify_app/models/playback_state.dart';
-import 'package:flutify_app/models/track.dart';
-import 'package:flutify_app/providers/playback_provider.dart';
-import 'package:flutify_app/services/playback_session_store.dart';
-import 'package:flutify_app/services/storage_service.dart';
+import 'package:milad_app/models/playback_context.dart';
+import 'package:milad_app/models/playback_session.dart';
+import 'package:milad_app/models/playback_state.dart';
+import 'package:milad_app/models/track.dart';
+import 'package:milad_app/providers/playback_provider.dart';
+import 'package:milad_app/services/playback_session_store.dart';
+import 'package:milad_app/services/storage_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -223,7 +223,7 @@ void main() {
   });
 
   test('文件存储：写入后可读回；损坏的文件按没有会话处理', () async {
-    final dir = await Directory.systemTemp.createTemp('flutify_session_');
+    final dir = await Directory.systemTemp.createTemp('milad_session_');
     addTearDown(() => dir.delete(recursive: true));
     final file = File('${dir.path}${Platform.pathSeparator}session.json');
     final store = FilePlaybackSessionStore(file);

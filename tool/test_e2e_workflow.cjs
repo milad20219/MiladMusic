@@ -46,10 +46,10 @@ test('desktop E2E jobs reuse self-test release artifacts and package per-OS repo
   assert.match(win, /needs: \[prepare, release\]/);
   assert.match(win, /needs\.prepare\.outputs\.channel == 'self-test'/);
   assert.match(win, /name: windows-x64/);
-  assert.match(win, /Flutify\.exe/);
+  assert.match(win, /Milad\.exe/);
   assert.match(win, /--self-test-e2e=/);
   assert.match(win, /Compress-Archive/);
-  assert.match(win, /flutify-e2e-windows-x64\.zip/);
+  assert.match(win, /milad-e2e-windows-x64\.zip/);
   assert.match(win, /tool\/render_e2e_report\.py e2e_out\/windows --fail-on-error/);
 
   const linux = job(source, 'e2e-linux');
@@ -57,15 +57,15 @@ test('desktop E2E jobs reuse self-test release artifacts and package per-OS repo
   assert.match(linux, /needs\.prepare\.outputs\.channel == 'self-test'/);
   assert.match(linux, /xvfb-run/);
   assert.match(linux, /--mock --self-test-e2e=/);
-  assert.match(linux, /flutify-e2e-linux-x64\.zip/);
+  assert.match(linux, /milad-e2e-linux-x64\.zip/);
   assert.match(linux, /tool\/render_e2e_report\.py e2e_out\/linux --fail-on-error/);
 
   const macos = job(source, 'e2e-macos');
   assert.match(macos, /needs: \[prepare, release\]/);
   assert.match(macos, /needs\.prepare\.outputs\.channel == 'self-test'/);
-  assert.match(macos, /Flutify\.app\/Contents\/MacOS\/Flutify/);
+  assert.match(macos, /Milad\.app\/Contents\/MacOS\/Milad/);
   assert.match(macos, /--mock --self-test-e2e=/);
-  assert.match(macos, /flutify-e2e-macos\.zip/);
+  assert.match(macos, /milad-e2e-macos\.zip/);
   assert.match(macos, /tool\/render_e2e_report\.py e2e_out\/macos --fail-on-error/);
 });
 
@@ -76,16 +76,16 @@ test('android E2E reuses InstaBox, upgrades via Settings without uninstalling, a
   assert.match(android, /needs\.prepare\.outputs\.channel == 'self-test'/);
   assert.match(android, /concurrency:\n\s+group: instabox-android-e2e\n\s+cancel-in-progress: false/);
   assert.match(android, /INSTABOX_API_KEY: \$\{\{ secrets\.INSTABOX_API_KEY \}\}/);
-  assert.match(android, /flutify-e2e-android/);
+  assert.match(android, /milad-e2e-android/);
   assert.match(android, /python3 tool\/instabox_android_e2e\.py run/);
   assert.match(android, /if: always\(\) && env\.INSTABOX_API_KEY != ''/);
   assert.match(android, /python3 tool\/instabox_android_e2e\.py cleanup/);
   assert.doesNotMatch(android, /instabox rm|adb uninstall|--delete-after/);
-  assert.match(android, /flutify-e2e-android\.zip/);
+  assert.match(android, /milad-e2e-android\.zip/);
   assert.match(android, /tool\/render_e2e_report\.py e2e_out\/android --fail-on-error/);
 
   const script = instaboxScript();
-  assert.match(script, /adb shell am start -W -n .*--ez flutify_mock true --es flutify_e2e auto/);
+  assert.match(script, /adb shell am start -W -n .*--ez milad_mock true --es milad_e2e auto/);
   assert.match(script, /REQUEST_INSTALL_PACKAGES/);
   assert.match(script, /drive_settings_upgrade/);
   assert.doesNotMatch(script, /"adb",\s*"uninstall"|adb uninstall|"instabox",\s*"rm"/);

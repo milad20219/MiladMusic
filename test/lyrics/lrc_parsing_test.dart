@@ -1,6 +1,6 @@
-import 'package:flutify_app/services/lyrics/lrc_parser.dart';
-import 'package:flutify_app/services/lyrics/lyric_script.dart';
-import 'package:flutify_app/services/lyrics/zh_script.dart';
+import 'package:milad_app/services/lyrics/lrc_parser.dart';
+import 'package:milad_app/services/lyrics/lyric_script.dart';
+import 'package:milad_app/services/lyrics/zh_script.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// LRC parsing, script detection, Simplified/Traditional conversion (all

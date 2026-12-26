@@ -9,7 +9,7 @@ import '../../../../services/lyrics/amll_ttml_source.dart';
 import '../../../../services/lyrics/lyrics_language.dart';
 import '../../../widgets/app_button.dart';
 import '../../../widgets/app_modal.dart';
-import '../../../widgets/flutify_dialog.dart';
+import '../../../widgets/milad_dialog.dart';
 import '../widgets/lyrics_keep_awake_tile.dart';
 import '../widgets/lyrics_particles_tile.dart';
 import '../widgets/lyrics_source_order_tile.dart';
@@ -241,7 +241,7 @@ class LyricsSection extends StatelessWidget {
     final l10n = context.l10n;
     final result = await showAppDialog<List<String>>(
       context: context,
-      builder: (context) => FlutifyDialog(
+      builder: (context) => MiladDialog(
         title: l10n.settingsLyricsExcluded,
         content: Material(
           type: MaterialType.transparency,
@@ -335,7 +335,7 @@ class _AmllMirrorDialogState extends State<_AmllMirrorDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return FlutifyDialog(
+    return MiladDialog(
       title: l10n.lyricsAmllMirrorTitle,
       content: Material(
         type: MaterialType.transparency,

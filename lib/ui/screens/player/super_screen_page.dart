@@ -11,7 +11,7 @@ import '../../../providers/appearance_provider.dart';
 import '../../../services/screen_awake/screen_awake.dart';
 import '../../../services/super_screen/super_screen_channel.dart';
 import '../../../services/super_screen/super_screen_controls.dart';
-import '../../../theme/flutify_tokens.dart';
+import '../../../theme/milad_tokens.dart';
 import '../../../theme/md3e_theme.dart';
 import '../../../theme/system_bars.dart';
 import '../../navigation/app_routes.dart';
@@ -26,7 +26,7 @@ import '../../widgets/super_screen/super_screen_view.dart';
 import '../../widgets/toast/app_toast.dart';
 import 'lyrics/lyrics_backdrop.dart';
 
-/// The super screen in Flutify's own window: nothing but large lyrics, system
+/// The super screen in Milad's own window: nothing but large lyrics, system
 /// full screen on a computer and landscape on a phone.
 ///
 /// - A note explains the gestures before it opens, until the user turns that

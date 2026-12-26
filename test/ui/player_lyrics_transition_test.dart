@@ -1,6 +1,6 @@
-import 'package:flutify_app/services/screen_reader/screen_reader.dart';
-import 'package:flutify_app/ui/screens/player/android_player_scene.dart';
-import 'package:flutify_app/ui/screens/player/player_lyrics_motion.dart';
+import 'package:milad_app/services/screen_reader/screen_reader.dart';
+import 'package:milad_app/ui/screens/player/android_player_scene.dart';
+import 'package:milad_app/ui/screens/player/player_lyrics_motion.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -154,7 +154,7 @@ void main() {
   testWidgets('only a screen reader keeps the lyrics card open', (
     tester,
   ) async {
-    const channel = 'flutify/screen_reader';
+    const channel = 'milad/screen_reader';
     final messenger = tester.binding.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(
       const MethodChannel(channel),

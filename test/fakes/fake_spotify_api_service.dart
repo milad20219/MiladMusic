@@ -1,13 +1,13 @@
-import 'package:flutify_app/models/album.dart';
-import 'package:flutify_app/models/category.dart';
-import 'package:flutify_app/models/device.dart';
-import 'package:flutify_app/models/home_feed.dart';
-import 'package:flutify_app/models/lyrics.dart';
-import 'package:flutify_app/models/playlist.dart';
-import 'package:flutify_app/models/track.dart';
-import 'package:flutify_app/models/user_profile.dart';
-import 'package:flutify_app/services/library/library_source.dart';
-import 'package:flutify_app/services/spotify_api_service.dart';
+import 'package:milad_app/models/album.dart';
+import 'package:milad_app/models/category.dart';
+import 'package:milad_app/models/device.dart';
+import 'package:milad_app/models/home_feed.dart';
+import 'package:milad_app/models/lyrics.dart';
+import 'package:milad_app/models/playlist.dart';
+import 'package:milad_app/models/track.dart';
+import 'package:milad_app/models/user_profile.dart';
+import 'package:milad_app/services/library/library_source.dart';
+import 'package:milad_app/services/spotify_api_service.dart';
 
 /// Data service for UI tests: library, lyrics and album tracks come from
 /// memory; other methods keep the real implementation

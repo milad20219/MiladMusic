@@ -289,7 +289,7 @@ ProtocolChannel::ProtocolChannel(flutter::BinaryMessenger* messenger,
                                  std::string initial_link)
     : initial_link_(std::move(initial_link)) {
   channel_ = std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
-      messenger, "flutify/protocol",
+      messenger, "milad/protocol",
       &flutter::StandardMethodCodec::GetInstance());
   channel_->SetMethodCallHandler([this](const auto& call, auto result) {
     const std::string& method = call.method_name();

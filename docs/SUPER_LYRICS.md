@@ -19,12 +19,12 @@
 
 ## 电脑上的其他屏幕
 
-在设置或「调节」面板的「其他屏幕」里打开一块屏幕后，歌词只在那块屏幕上显示，Flutify 的窗口回到原来的样子，它所在的屏幕可以照常用。选好的屏幕会记住，之后再打开超级歌词会直接在那边显示；把开关关掉，或者那块屏幕没接上时，仍在窗口所在的屏幕全屏。
+在设置或「调节」面板的「其他屏幕」里打开一块屏幕后，歌词只在那块屏幕上显示，Milad 的窗口回到原来的样子，它所在的屏幕可以照常用。选好的屏幕会记住，之后再打开超级歌词会直接在那边显示；把开关关掉，或者那块屏幕没接上时，仍在窗口所在的屏幕全屏。
 
 关掉的办法：
 
 - 在那块屏幕上：`Esc`、单击右键、长按、`Alt+F4`（Windows、Linux）。
-- 在 Flutify 窗口里：再点一次电视图标（显示时是亮的）、再按一次 `Shift+F11`、开始时提示条上的「关闭」，或设置里的开关。窗口里的 `Esc` 不影响歌词。
+- 在 Milad 窗口里：再点一次电视图标（显示时是亮的）、再按一次 `Shift+F11`、开始时提示条上的「关闭」，或设置里的开关。窗口里的 `Esc` 不影响歌词。
 
 运行中接上屏幕时，会弹窗问要不要在那块屏幕上启动，设置里的「接上新屏幕时询问」可以关掉。启动时就接着的屏幕不问。显示器休眠再唤醒对系统来说也是断开再接上，这种情况不问（Windows、macOS 会告诉应用显示器休眠了）。正在放歌而窗口最小化或收进托盘时，会先把窗口显示出来，不抢键盘；没放歌时，弹窗等窗口下次打开再出现。
 
@@ -47,7 +47,7 @@
 
 | 平台 | 其他屏幕的显示方式 |
 |---|---|
-| Windows | 每块显示器一个进程，画一个无边框置顶窗口（`windows/runner/super_screen.cpp`、`super_screen_mirror.cpp`），用管道传消息，关闭时直接结束进程；Flutify 退出时系统会一起结束它们 |
+| Windows | 每块显示器一个进程，画一个无边框置顶窗口（`windows/runner/super_screen.cpp`、`super_screen_mirror.cpp`），用管道传消息，关闭时直接结束进程；Milad 退出时系统会一起结束它们 |
 | macOS | 每块显示器一个无边框 `NSWindow`（`macos/Runner/SuperScreenChannel.swift`） |
 | Linux | 每块显示器一个 GTK 全屏窗口，关闭时只隐藏，下次继续用（`linux/runner/super_screen.cc`） |
 | Android 外接屏 | `Presentation`（`superscreen/SuperScreenMirror.kt`） |
@@ -61,24 +61,24 @@
 `<meta-data android:name="miui.rear.policy" android:value="1" />` 的 Activity 用 `setLaunchDisplayId` 启动到背屏；没有这条声明时启动会被取消。
 
 - 要在锁屏前打开。锁屏后从后台启动会被系统拦下。
-- 系统会在背屏休眠时切回自己的时钟。Flutify 在前台时每 3 秒检查一次，不见了就重新显示，两次启动至少间隔 5 秒。
+- 系统会在背屏休眠时切回自己的时钟。Milad 在前台时每 3 秒检查一次，不见了就重新显示，两次启动至少间隔 5 秒。
 - 画面左侧约三成被摄像头挡住，默认留空 31%，可以在设置里调。
 
 ### 用 adb 打开
 
-先在 Flutify 里放歌，再执行（背屏的编号一般是 1）：
+先在 Milad 里放歌，再执行（背屏的编号一般是 1）：
 
 ```
-adb shell am start --display 1 -n com.flutify.music.flutify_app/.superscreen.RearScreenActivity
+adb shell am start --display 1 -n com.milad.music.milad_app/.superscreen.RearScreenActivity
 ```
 
 在背屏上长按即可退出，也可以执行：
 
 ```
-adb shell am force-stop com.flutify.music.flutify_app
+adb shell am force-stop com.milad.music.milad_app
 ```
 
-后一条会把 Flutify 整个关掉。两条命令都不改系统设置。背屏编号可以这样查：
+后一条会把 Milad 整个关掉。两条命令都不改系统设置。背屏编号可以这样查：
 
 ```
 adb shell dumpsys display | grep mDisplayId
@@ -90,4 +90,4 @@ adb shell dumpsys display | grep mDisplayId
 - [MiRearScreenSwitcher #26](https://github.com/AntiOblivionis/MiRearScreenSwitcher/issues/26)：系统拦截规则的分析。
 - [dsh-rear-screen 开发指南](https://github.com/littleming1025/dsh-rear-screen/blob/main/docs/开发指南.md)：Activity 的建议配置。
 
-folia-rear-lyrics、folia-android、HyperRear（AGPL-3.0）和 ZHITool（GPL-3.0）的代码没有使用：这两种许可证要求整个 Flutify 改用同样的许可证。
+folia-rear-lyrics、folia-android、HyperRear（AGPL-3.0）和 ZHITool（GPL-3.0）的代码没有使用：这两种许可证要求整个 Milad 改用同样的许可证。

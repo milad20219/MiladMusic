@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:fake_async/fake_async.dart';
-import 'package:flutify_app/services/audio/audio_rhythm.dart';
+import 'package:milad_app/services/audio/audio_rhythm.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -152,7 +152,7 @@ void main() {
   });
 
   group('AudioRhythm', () {
-    const channel = MethodChannel('com.flutify/audio_rhythm');
+    const channel = MethodChannel('com.milad/audio_rhythm');
     final calls = <String>[];
     var startResult = true;
     var sampleBeat = 0.7;

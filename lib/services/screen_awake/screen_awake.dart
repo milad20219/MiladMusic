@@ -10,7 +10,7 @@ import 'package:flutter/services.dart';
 class ScreenAwake {
   ScreenAwake._();
 
-  static const MethodChannel _channel = MethodChannel('flutify/screen_awake');
+  static const MethodChannel _channel = MethodChannel('milad/screen_awake');
 
   static final Set<Object> _holders = {};
 

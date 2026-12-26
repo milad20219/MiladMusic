@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
 
-import 'package:flutify_app/theme/flutify_tokens.dart';
-import 'package:flutify_app/ui/widgets/menu/apple_more_menu_route.dart';
-import 'package:flutify_app/ui/widgets/menu/desktop_menu.dart';
-import 'package:flutify_app/ui/widgets/menu/mobile_menu.dart';
+import 'package:milad_app/theme/milad_tokens.dart';
+import 'package:milad_app/ui/widgets/menu/apple_more_menu_route.dart';
+import 'package:milad_app/ui/widgets/menu/desktop_menu.dart';
+import 'package:milad_app/ui/widgets/menu/mobile_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hyper_glass/hyper_glass.dart' show ViewShadow;
@@ -102,7 +102,7 @@ void main() {
   ThemeData themed({bool powerSaving = false, bool hyper = false}) => ThemeData(
     colorScheme: const ColorScheme.light(surface: _surface),
     extensions: [
-      FlutifyTokens.fallback.copyWith(
+      MiladTokens.fallback.copyWith(
         powerSaving: powerSaving,
         hyperMaterial: hyper,
       ),
@@ -290,7 +290,7 @@ void main() {
         home: Scaffold(
           appBar: AppBar(
             actions: [
-              FlutifyPopupMenuButton<String>(
+              MiladPopupMenuButton<String>(
                 morph: true,
                 icon: const Icon(Icons.more_horiz),
                 onSelected: (v) => picked = v,

@@ -33,15 +33,15 @@ class FakeRunner:
 
 class InstaBoxAndroidE2ETest(unittest.TestCase):
     def test_box_exists_handles_json_list_dict_and_table(self) -> None:
-        self.assertTrue(ib.box_exists_in_listing('[{"name": "flutify-e2e-android"}]', "flutify-e2e-android"))
+        self.assertTrue(ib.box_exists_in_listing('[{"name": "milad-e2e-android"}]', "milad-e2e-android"))
         self.assertTrue(
-            ib.box_exists_in_listing('{"machines": [{"name": "flutify-e2e-android"}]}', "flutify-e2e-android")
+            ib.box_exists_in_listing('{"machines": [{"name": "milad-e2e-android"}]}', "milad-e2e-android")
         )
-        self.assertFalse(ib.box_exists_in_listing('{"machines": [{"name": "other"}]}', "flutify-e2e-android"))
+        self.assertFalse(ib.box_exists_in_listing('{"machines": [{"name": "other"}]}', "milad-e2e-android"))
         self.assertTrue(
-            ib.box_exists_in_listing("NAME  TEMPLATE  STATUS\nflutify-e2e-android  android  paused\n", "flutify-e2e-android")
+            ib.box_exists_in_listing("NAME  TEMPLATE  STATUS\nmilad-e2e-android  android  paused\n", "milad-e2e-android")
         )
-        self.assertFalse(ib.box_exists_in_listing("NAME TEMPLATE\n", "flutify-e2e-android"))
+        self.assertFalse(ib.box_exists_in_listing("NAME TEMPLATE\n", "milad-e2e-android"))
 
     def test_ensure_box_ready_creates_persistent_without_delete_after(self) -> None:
         def handle(cmd):
@@ -52,7 +52,7 @@ class InstaBoxAndroidE2ETest(unittest.TestCase):
             return subprocess.CompletedProcess(cmd, 0, "", "")
 
         runner = FakeRunner(handle)
-        state = ib.ensure_box_ready(runner, "flutify-e2e-android")
+        state = ib.ensure_box_ready(runner, "milad-e2e-android")
         self.assertEqual(state, "created")
         create_calls = [c for c in runner.calls if c[:2] == ["instabox", "create"]]
         self.assertEqual(len(create_calls), 1)
@@ -61,7 +61,7 @@ class InstaBoxAndroidE2ETest(unittest.TestCase):
     def test_ensure_box_ready_resumes_and_never_deletes_existing_box(self) -> None:
         def handle(cmd):
             if cmd[:2] == ["instabox", "ls"]:
-                return subprocess.CompletedProcess(cmd, 0, '[{"name": "flutify-e2e-android"}]', "")
+                return subprocess.CompletedProcess(cmd, 0, '[{"name": "milad-e2e-android"}]', "")
             if cmd[:2] == ["instabox", "resume"]:
                 return subprocess.CompletedProcess(cmd, 1, "", "already stopped")
             if cmd[:2] == ["instabox", "exec"]:
@@ -69,7 +69,7 @@ class InstaBoxAndroidE2ETest(unittest.TestCase):
             return subprocess.CompletedProcess(cmd, 0, "", "")
 
         runner = FakeRunner(handle)
-        state = ib.ensure_box_ready(runner, "flutify-e2e-android")
+        state = ib.ensure_box_ready(runner, "milad-e2e-android")
         self.assertEqual(state, "reused")
         self.assertTrue(any(c[:2] == ["instabox", "resume"] for c in runner.calls))
         self.assertTrue(any(c[:2] == ["instabox", "start"] for c in runner.calls))
@@ -78,20 +78,20 @@ class InstaBoxAndroidE2ETest(unittest.TestCase):
 
     def test_clean_environment_never_uninstalls_or_destroys_and_suspends(self) -> None:
         runner = FakeRunner()
-        ib.clean_environment(runner, "flutify-e2e-android", suspend=True)
+        ib.clean_environment(runner, "milad-e2e-android", suspend=True)
         joined = "\n".join(" ".join(c) for c in runner.calls)
         self.assertNotIn("uninstall", joined)
         self.assertNotIn("instabox rm", joined)
         self.assertIn("force-stop", joined)
-        self.assertIn("instabox suspend flutify-e2e-android", joined)
+        self.assertIn("instabox suspend milad-e2e-android", joined)
 
     def test_select_baseline_releases_filters_and_orders_descending(self) -> None:
         releases = [
-            {"tag_name": "v0.18.145-selftest", "draft": False, "assets": [{"name": "Flutify-v0.18.145-selftest-android-x86_64.apk"}]},
-            {"tag_name": "v0.18.144-selftest", "draft": True, "assets": [{"name": "Flutify-v0.18.144-selftest-android-x86_64.apk"}]},
-            {"tag_name": "v0.18.142-beta", "draft": False, "assets": [{"name": "Flutify-v0.18.142-beta-android-x86_64.apk"}]},
-            {"tag_name": "v0.18.138-selftest", "draft": False, "assets": [{"name": "Flutify-v0.18.138-selftest-android-x86_64.apk"}]},
-            {"tag_name": "v0.18.141-selftest", "draft": False, "assets": [{"name": "Flutify-v0.18.141-selftest-android-universal.apk"}]},
+            {"tag_name": "v0.18.145-selftest", "draft": False, "assets": [{"name": "Milad-v0.18.145-selftest-android-x86_64.apk"}]},
+            {"tag_name": "v0.18.144-selftest", "draft": True, "assets": [{"name": "Milad-v0.18.144-selftest-android-x86_64.apk"}]},
+            {"tag_name": "v0.18.142-beta", "draft": False, "assets": [{"name": "Milad-v0.18.142-beta-android-x86_64.apk"}]},
+            {"tag_name": "v0.18.138-selftest", "draft": False, "assets": [{"name": "Milad-v0.18.138-selftest-android-x86_64.apk"}]},
+            {"tag_name": "v0.18.141-selftest", "draft": False, "assets": [{"name": "Milad-v0.18.141-selftest-android-universal.apk"}]},
             {"tag_name": "v0.18.130-selftest", "draft": False, "assets": [{"name": "other.zip"}]},
         ]
         selected = ib.select_baseline_releases(releases, "v0.18.145-selftest")
@@ -159,15 +159,15 @@ class InstaBoxAndroidE2ETest(unittest.TestCase):
     def test_uiautomator_settings_and_package_installer_finders(self) -> None:
         home_xml_new = """<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
         <hierarchy rotation="0">
-          <node index="0" text="" content-desc="设置" package="com.flutify.music.flutify_app" clickable="true" enabled="true" bounds="[32,120][140,228]" />
-          <node index="1" text="全部" content-desc="" package="com.flutify.music.flutify_app" clickable="true" enabled="true" bounds="[180,140][280,210]" />
+          <node index="0" text="" content-desc="设置" package="com.milad.music.milad_app" clickable="true" enabled="true" bounds="[32,120][140,228]" />
+          <node index="1" text="全部" content-desc="" package="com.milad.music.milad_app" clickable="true" enabled="true" bounds="[180,140][280,210]" />
         </hierarchy>"""
         nodes_new = ib.parse_uiautomator_nodes(home_xml_new)
         self.assertEqual(ib.find_settings_tap_target(nodes_new), (86, 174))
 
         home_xml_legacy = """<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
         <hierarchy rotation="0">
-          <node index="1" text="" content-desc="All" package="com.flutify.music.flutify_app" clickable="true" enabled="true" bounds="[186,140][280,210]" />
+          <node index="1" text="" content-desc="All" package="com.milad.music.milad_app" clickable="true" enabled="true" bounds="[186,140][280,210]" />
         </hierarchy>"""
         nodes_legacy = ib.parse_uiautomator_nodes(home_xml_legacy)
         pt = ib.find_settings_tap_target(nodes_legacy)
@@ -191,27 +191,27 @@ class InstaBoxAndroidE2ETest(unittest.TestCase):
                 return subprocess.CompletedProcess(cmd, 0, "", "")
 
         runner = StubRunner()
-        runner.exec_box("flutify-e2e-android", "echo hi", timeout=900)
+        runner.exec_box("milad-e2e-android", "echo hi", timeout=900)
         self.assertEqual(
             recorded[0],
-            ["instabox", "exec", "flutify-e2e-android", "--timeout", "600", "--", "sh", "-c", "echo hi"],
+            ["instabox", "exec", "milad-e2e-android", "--timeout", "600", "--", "sh", "-c", "echo hi"],
         )
 
         with tempfile.TemporaryDirectory() as tmp:
             apk = Path(tmp) / "target.apk"
             apk.write_bytes(b"apk")
-            ib.push_and_install_apk(runner, "flutify-e2e-android", apk, "target.apk")
+            ib.push_and_install_apk(runner, "milad-e2e-android", apk, "target.apk")
 
         cp_calls = [c for c in recorded if c[:2] == ["instabox", "cp"]]
         self.assertEqual(len(cp_calls), 1)
         self.assertEqual(
             cp_calls[0],
-            ["instabox", "cp", "-p", str(apk), f"flutify-e2e-android:{ib.BOX_STAGE_DIR}/target.apk"],
+            ["instabox", "cp", "-p", str(apk), f"milad-e2e-android:{ib.BOX_STAGE_DIR}/target.apk"],
         )
 
     def test_parse_dumpsys_package(self) -> None:
         vc, vn = ib.parse_dumpsys_package(
-            "  Package [com.flutify.music.flutify_app] (1234):\n"
+            "  Package [com.milad.music.milad_app] (1234):\n"
             "    versionCode=2414001 minSdk=24 targetSdk=35\n"
             "    versionName=0.0.22\n"
         )
@@ -363,7 +363,7 @@ class InstaBoxAndroidE2ETest(unittest.TestCase):
         ib.push_and_install_apk(runner, "my-android", Path("/tmp/x.apk"), "x.apk")
         install = [c for c in runner.calls if c[:2] == ["instabox", "exec"]][-1][-1]
         self.assertIn("adb_heal || true", install)
-        self.assertIn("adb install -r /data/home/flutify_stage/x.apk", install)
+        self.assertIn("adb install -r /data/home/milad_stage/x.apk", install)
         self.assertIn("for attempt in 1 2 3", install)
         self.assertIn("ADB_HEAL_CONTAINER_RESTART=1", install)
         self.assertIn("not enough time left in this step for another install attempt", install)
@@ -376,12 +376,12 @@ class InstaBoxAndroidE2ETest(unittest.TestCase):
         ok = ib.apply_inapp_downloaded_apk_if_needed(runner, "my-android")
         self.assertTrue(ok)
         self.assertEqual(len(runner.calls), 1)
-        self.assertIn("cache/flutify-updates/download-*/*.apk", runner.calls[0][-1])
-        self.assertIn("pm install -r /data/local/tmp/flutify_inapp_update.apk", runner.calls[0][-1])
+        self.assertIn("cache/milad-updates/download-*/*.apk", runner.calls[0][-1])
+        self.assertIn("pm install -r /data/local/tmp/milad_inapp_update.apk", runner.calls[0][-1])
 
     def test_apply_inapp_downloaded_apk_if_needed_falls_back_to_target_apk(self) -> None:
         def handle(cmd):
-            if "cache/flutify-updates" in cmd[-1]:
+            if "cache/milad-updates" in cmd[-1]:
                 return subprocess.CompletedProcess(cmd, 1, "", "")
             return subprocess.CompletedProcess(cmd, 0, "Success\n", "")
 

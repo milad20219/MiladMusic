@@ -1,8 +1,8 @@
-import 'package:flutify_app/l10n/app_localizations.dart';
-import 'package:flutify_app/services/auth/web_token_service.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/ui/screens/auth/manual_login_screen.dart';
-import 'package:flutify_app/ui/screens/auth/web_login_screen.dart';
+import 'package:milad_app/l10n/app_localizations.dart';
+import 'package:milad_app/services/auth/web_token_service.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/ui/screens/auth/manual_login_screen.dart';
+import 'package:milad_app/ui/screens/auth/web_login_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;

@@ -29,7 +29,7 @@ int main(int argc, char** argv){
     uint64_t B=(uint64_t)h; G_BASE=B; printf("base=%llx\n",B); fflush(stdout);
     auto R=[&](uint32_t rva){ return B+rva; };
     // 1) Slot: write a hand-made blob {ptr,seed}
-    std::vector<uint8_t> blob; { FILE* f=fopen("D:\\Flutify\\SpotifyApi\\tmp\\slot_blob.bin","rb");
+    std::vector<uint8_t> blob; { FILE* f=fopen("D:\\Milad\\SpotifyApi\\tmp\\slot_blob.bin","rb");
         if(!f){ printf("no slot_blob\n"); return 4; }
         uint8_t b[64]; size_t n=fread(b,1,64,f); fclose(f); blob.assign(b,b+n); }
     uint8_t* blobmem=(uint8_t*)VirtualAlloc(NULL,4096,MEM_COMMIT|MEM_RESERVE,PAGE_READWRITE);

@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutify_app/services/connect/connect_state_client.dart';
+import 'package:milad_app/services/connect/connect_state_client.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';

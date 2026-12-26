@@ -6,11 +6,11 @@
 class AppInfo {
   AppInfo._();
 
-  static const String name = 'Flutify';
+  static const String name = 'Milad';
   static const String version = '0.0.22';
   static const int build = 22;
   static const String _buildReleaseTag = String.fromEnvironment(
-    'FLUTIFY_RELEASE_TAG',
+    'MILAD_RELEASE_TAG',
     defaultValue: 'v0.19',
   );
   static const String releaseTag = _buildReleaseTag == ''

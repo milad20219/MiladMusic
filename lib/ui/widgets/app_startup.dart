@@ -36,7 +36,7 @@ class AppStartup extends StatefulWidget {
 
   static const defaultWatchdog = Duration(seconds: 90);
 
-  static const _restartChannel = MethodChannel('flutify/app_restart');
+  static const _restartChannel = MethodChannel('milad/app_restart');
 
   /// Android: the Activity and the background media service share a cached
   /// engine, so swiping the app away and reopening reattaches to the same
@@ -136,7 +136,7 @@ class _AppStartupState extends State<AppStartup> {
     );
     await Clipboard.setData(
       ClipboardData(
-        text: 'Flutify startup: $_stage\n${_failure ?? _reason}\n$log',
+        text: 'Milad startup: $_stage\n${_failure ?? _reason}\n$log',
       ),
     );
   }
@@ -177,7 +177,7 @@ class _AppStartupState extends State<AppStartup> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Text('Flutify', style: TextStyle(fontSize: 28)),
+                        const Text('Milad', style: TextStyle(fontSize: 28)),
                         const SizedBox(height: 24),
                         Text(_l10n.startupFailed(_stage)),
                         const SizedBox(height: 12),

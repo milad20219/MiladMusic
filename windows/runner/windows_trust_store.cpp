@@ -52,7 +52,7 @@ HCERTSTORE OpenRootStore(DWORD location) {
 
 using Result = flutter::MethodResult<flutter::EncodableValue>;
 
-constexpr wchar_t kReplyClass[] = L"FlutifyTrustStoreReply";
+constexpr wchar_t kReplyClass[] = L"MiladTrustStoreReply";
 constexpr UINT kReplyMessage = WM_APP + 1;
 
 struct RootReply {
@@ -126,7 +126,7 @@ std::unique_ptr<flutter::MethodChannel<flutter::EncodableValue>>
 CreateWindowsTrustStoreChannel(flutter::BinaryMessenger* messenger) {
   auto channel =
       std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
-          messenger, "flutify/windows_trust_store",
+          messenger, "milad/windows_trust_store",
           &flutter::StandardMethodCodec::GetInstance());
   const HWND reply_window = CreateReplyWindow();
   channel->SetMethodCallHandler([reply_window](const auto& call, auto result) {

@@ -1,7 +1,7 @@
-import 'package:flutify_app/models/appearance.dart';
-import 'package:flutify_app/theme/flutify_tokens.dart';
-import 'package:flutify_app/ui/screens/settings/widgets/settings_slider_tile.dart';
-import 'package:flutify_app/ui/widgets/mini_player_frame.dart';
+import 'package:milad_app/models/appearance.dart';
+import 'package:milad_app/theme/milad_tokens.dart';
+import 'package:milad_app/ui/screens/settings/widgets/settings_slider_tile.dart';
+import 'package:milad_app/ui/widgets/mini_player_frame.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hyper_glass/hyper_ui.dart';
@@ -10,7 +10,7 @@ void main() {
   Widget host(Widget child) => MaterialApp(
     theme: ThemeData(
       extensions: [
-        FlutifyTokens.from(
+        MiladTokens.from(
           const AppearanceSettings(glassMaterial: GlassMaterial.hyper),
           const Color(0xFF1ED760),
         ),

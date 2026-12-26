@@ -5,7 +5,7 @@
 #   tool/package_linux_deb.sh --label v0.13 [--bundle build/linux/x64/release/bundle] \
 #     [--output dist] [--version 0.0.13] [--arch amd64]
 #
-# The bundled executable is expected at <bundle>/flutify (see linux/CMakeLists.txt
+# The bundled executable is expected at <bundle>/milad (see linux/CMakeLists.txt
 # BINARY_NAME). Runtime dependencies (GTK3, libmpv) are declared in the control file.
 set -euo pipefail
 
@@ -41,8 +41,8 @@ if [[ -z "$version" ]]; then
   exit 2
 fi
 
-if [[ ! -x "$bundle/flutify" ]]; then
-  echo "missing release build executable: $bundle/flutify" >&2
+if [[ ! -x "$bundle/milad" ]]; then
+  echo "missing release build executable: $bundle/milad" >&2
   exit 1
 fi
 for required in lib data; do
@@ -52,13 +52,13 @@ for required in lib data; do
   fi
 done
 
-artifact="Flutify-${label_safe}-linux-x64"
+artifact="Milad-${label_safe}-linux-x64"
 mkdir -p "$output"
 output="$(cd "$output" && pwd)"
-stage="$(mktemp -d "${TMPDIR:-/tmp}/flutify-deb.XXXXXX")"
+stage="$(mktemp -d "${TMPDIR:-/tmp}/milad-deb.XXXXXX")"
 trap 'rm -rf "$stage"' EXIT
 
-install_root="$stage/opt/flutify"
+install_root="$stage/opt/milad"
 mkdir -p "$install_root"
 cp -a "$bundle/." "$install_root/"
 
@@ -72,51 +72,51 @@ cp -f "$repo/THIRD_PARTY_NOTICES.md" "$install_root/THIRD_PARTY_NOTICES.md"
 
 # Launcher on PATH.
 mkdir -p "$stage/usr/bin"
-cat > "$stage/usr/bin/flutify" <<'LAUNCHER'
+cat > "$stage/usr/bin/milad" <<'LAUNCHER'
 #!/bin/sh
-exec /opt/flutify/flutify "$@"
+exec /opt/milad/milad "$@"
 LAUNCHER
-chmod 0755 "$stage/usr/bin/flutify"
+chmod 0755 "$stage/usr/bin/milad"
 
 # Desktop entry + icons.
 mkdir -p "$stage/usr/share/applications" \
          "$stage/usr/share/icons/hicolor/256x256/apps" \
          "$stage/usr/share/pixmaps" \
-         "$stage/usr/share/doc/flutify"
-cat > "$stage/usr/share/applications/com.flutify.music.flutify_app.desktop" <<'DESKTOP'
+         "$stage/usr/share/doc/milad"
+cat > "$stage/usr/share/applications/com.milad.music.milad_app.desktop" <<'DESKTOP'
 [Desktop Entry]
 Type=Application
-Name=Flutify
+Name=Milad
 Comment=A third-party Spotify client
-Exec=flutify %U
-Icon=flutify
+Exec=milad %U
+Icon=milad
 Terminal=false
 Categories=Audio;AudioVideo;Player;
-StartupWMClass=com.flutify.music.flutify_app
+StartupWMClass=com.milad.music.milad_app
 MimeType=x-scheme-handler/spotify;
 DESKTOP
-icon="$repo/assets/brand/flutify_logo_1024.png"
+icon="$repo/assets/brand/milad_logo_1024.png"
 if [[ -f "$icon" ]]; then
-  cp -f "$icon" "$stage/usr/share/icons/hicolor/256x256/apps/flutify.png"
-  cp -f "$icon" "$stage/usr/share/pixmaps/flutify.png"
+  cp -f "$icon" "$stage/usr/share/icons/hicolor/256x256/apps/milad.png"
+  cp -f "$icon" "$stage/usr/share/pixmaps/milad.png"
 fi
-cp -f "$repo/LICENSE" "$stage/usr/share/doc/flutify/copyright"
+cp -f "$repo/LICENSE" "$stage/usr/share/doc/milad/copyright"
 
 # Debian control metadata.
 installed_size="$(du -sk "$install_root" | cut -f1)"
 mkdir -p "$stage/DEBIAN"
 cat > "$stage/DEBIAN/control" <<CONTROL
-Package: flutify
+Package: milad
 Version: ${version}
 Section: sound
 Priority: optional
 Architecture: ${arch}
-Maintainer: Flutify <noreply@github.com>
+Maintainer: Milad <noreply@github.com>
 Installed-Size: ${installed_size}
 Depends: libc6, libstdc++6, libgtk-3-0 (>= 3.24), libmpv2 | libmpv1 | libmpv-dev, libglib2.0-0
 Recommends: google-chrome-stable | google-chrome | chromium | chromium-browser, libasound2t64 | libasound2
-Description: A third-party Spotify client (Flutify)
- Flutify is an unofficial Spotify client built with Flutter. It plays full
+Description: A third-party Spotify client (Milad)
+ Milad is an unofficial Spotify client built with Flutter. It plays full
  tracks through your own account and also supports lyrics, Spotify Connect
  and a desktop-first Material 3 Expressive interface.
  .

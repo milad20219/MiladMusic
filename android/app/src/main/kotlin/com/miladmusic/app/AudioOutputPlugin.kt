@@ -12,7 +12,7 @@ import io.flutter.plugin.common.MethodChannel
  */
 object AudioOutputPlugin {
     fun register(engine: FlutterEngine, activity: MainActivity) {
-        MethodChannel(engine.dartExecutor.binaryMessenger, "flutify/audio_output")
+        MethodChannel(engine.dartExecutor.binaryMessenger, "milad/audio_output")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
                     // Returns false: this system has no usable output switcher

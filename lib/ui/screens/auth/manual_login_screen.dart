@@ -9,7 +9,7 @@ import '../../../services/auth/manual_login_input.dart';
 import '../../../services/auth/web_token_exception.dart';
 import '../../../services/auth/web_token_service.dart';
 import '../../widgets/app_button.dart';
-import '../../widgets/flutify_progress.dart';
+import '../../widgets/milad_progress.dart';
 import 'web_login_screen.dart' show WebLoginResult;
 
 /// Manual sign-in: the user pastes the `sp_dc` cookie (and optionally the
@@ -199,7 +199,7 @@ class _ManualLoginScreenState extends State<ManualLoginScreen> {
                     key: const ValueKey('manual-login-submit'),
                     onPressed: _busy ? null : () => unawaited(_submit()),
                     child: _busy
-                        ? const FlutifySpinner(size: 18)
+                        ? const MiladSpinner(size: 18)
                         : Text(l10n.manualLoginSubmit),
                   ),
                 ],

@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutify_app/services/protocol/eme_track_audio_source.dart';
-import 'package:flutify_app/services/protocol/track_playback_media.dart';
+import 'package:milad_app/services/protocol/eme_track_audio_source.dart';
+import 'package:milad_app/services/protocol/track_playback_media.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -55,7 +55,7 @@ void main() {
   test(
     'production source streams full episode without Web DRM login or whole-file buffering',
     () async {
-      final dir = await Directory.systemTemp.createTemp('flutify-podcast-');
+      final dir = await Directory.systemTemp.createTemp('milad-podcast-');
       addTearDown(() => dir.delete(recursive: true));
       final requests = <http.Request>[];
       final source = EmeTrackAudioSource(
@@ -103,7 +103,7 @@ void main() {
 
   test('failed full download removes partial podcast cache', () async {
     final dir = await Directory.systemTemp.createTemp(
-      'flutify-podcast-failure-',
+      'milad-podcast-failure-',
     );
     addTearDown(() => dir.delete(recursive: true));
     final source = EmeTrackAudioSource(

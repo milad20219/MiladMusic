@@ -1,14 +1,14 @@
 import 'dart:async';
 
-import 'package:flutify_app/models/app_preferences.dart';
-import 'package:flutify_app/models/lyrics.dart';
-import 'package:flutify_app/models/lyrics_query.dart';
-import 'package:flutify_app/services/lyrics/lrclib_client.dart';
-import 'package:flutify_app/services/lyrics/lrclib_lyrics_source.dart';
-import 'package:flutify_app/services/lyrics/lyrics_disk_cache.dart';
-import 'package:flutify_app/services/lyrics/lyrics_resolver.dart';
-import 'package:flutify_app/services/lyrics/lyrics_translation.dart';
-import 'package:flutify_app/services/lyrics/translation_source.dart';
+import 'package:milad_app/models/app_preferences.dart';
+import 'package:milad_app/models/lyrics.dart';
+import 'package:milad_app/models/lyrics_query.dart';
+import 'package:milad_app/services/lyrics/lrclib_client.dart';
+import 'package:milad_app/services/lyrics/lrclib_lyrics_source.dart';
+import 'package:milad_app/services/lyrics/lyrics_disk_cache.dart';
+import 'package:milad_app/services/lyrics/lyrics_resolver.dart';
+import 'package:milad_app/services/lyrics/lyrics_translation.dart';
+import 'package:milad_app/services/lyrics/translation_source.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
 

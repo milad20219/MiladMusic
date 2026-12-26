@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../l10n/l10n.dart';
 import '../../../models/track.dart';
-import '../../../theme/flutify_tokens.dart';
+import '../../../theme/milad_tokens.dart';
 import '../../widgets/app_modal.dart';
 import '../../widgets/connect/now_playing_source.dart';
 import '../../widgets/cover_image.dart';

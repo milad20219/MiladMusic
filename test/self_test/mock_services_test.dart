@@ -1,9 +1,9 @@
 import 'dart:io';
 
-import 'package:flutify_app/models/lyrics.dart';
-import 'package:flutify_app/self_test/mock_audio.dart';
-import 'package:flutify_app/self_test/mock_cover_server.dart';
-import 'package:flutify_app/self_test/mock_services.dart';
+import 'package:milad_app/models/lyrics.dart';
+import 'package:milad_app/self_test/mock_audio.dart';
+import 'package:milad_app/self_test/mock_cover_server.dart';
+import 'package:milad_app/self_test/mock_services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 
@@ -47,7 +47,7 @@ void main() {
         addTearDown(client.close);
 
         final ghResp = await client.get(
-          Uri.parse('https://api.github.com/repos/example/flutify/releases'),
+          Uri.parse('https://api.github.com/repos/example/milad/releases'),
         );
         expect(ghResp.statusCode, 200);
         expect(ghResp.body, '[]');

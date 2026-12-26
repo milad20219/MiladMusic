@@ -17,7 +17,7 @@ class GlobalHotkeys {
   static ShortcutSettings? _applied;
 
   /// Not supported on Linux: see
-  /// packages/hotkey_manager_linux/FLUTIFY_PATCH.md.
+  /// packages/hotkey_manager_linux/MILAD_PATCH.md.
   static bool get supported =>
       !kIsWeb && (Platform.isWindows || Platform.isMacOS);
 
@@ -121,7 +121,7 @@ class DesktopTray with TrayListener {
         _shown = true;
         trayManager.addListener(this);
         await trayManager.setIcon(_iconAsset);
-        await trayManager.setToolTip('Flutify');
+        await trayManager.setToolTip('Milad');
         DesktopWindow.addBeforeCloseHook(trayManager.destroy);
       }
       _actions = {for (final (key, _, action) in items) key: action};

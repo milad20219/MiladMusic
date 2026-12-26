@@ -1,24 +1,24 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:flutify_app/l10n/l10n.dart';
-import 'package:flutify_app/models/lyrics.dart';
-import 'package:flutify_app/models/playback_context.dart';
-import 'package:flutify_app/models/track.dart';
-import 'package:flutify_app/providers/library_provider.dart';
-import 'package:flutify_app/providers/playback_provider.dart';
-import 'package:flutify_app/providers/preferences_provider.dart';
-import 'package:flutify_app/providers/spotify_provider.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/theme/flutify_tokens.dart';
-import 'package:flutify_app/ui/screens/player/android_player_scene.dart';
-import 'package:flutify_app/ui/screens/player/lyrics/breathing_dots.dart';
-import 'package:flutify_app/ui/screens/player/lyrics/karaoke_line_view.dart';
-import 'package:flutify_app/ui/screens/player/lyrics/lyrics_view.dart';
-import 'package:flutify_app/ui/screens/player/lyrics/lyrics_view_parts.dart';
-import 'package:flutify_app/ui/screens/player/lyrics_sheet.dart';
-import 'package:flutify_app/ui/screens/player/player_scene_view.dart';
-import 'package:flutify_app/ui/widgets/liquid_artwork_background.dart';
+import 'package:milad_app/l10n/l10n.dart';
+import 'package:milad_app/models/lyrics.dart';
+import 'package:milad_app/models/playback_context.dart';
+import 'package:milad_app/models/track.dart';
+import 'package:milad_app/providers/library_provider.dart';
+import 'package:milad_app/providers/playback_provider.dart';
+import 'package:milad_app/providers/preferences_provider.dart';
+import 'package:milad_app/providers/spotify_provider.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/theme/milad_tokens.dart';
+import 'package:milad_app/ui/screens/player/android_player_scene.dart';
+import 'package:milad_app/ui/screens/player/lyrics/breathing_dots.dart';
+import 'package:milad_app/ui/screens/player/lyrics/karaoke_line_view.dart';
+import 'package:milad_app/ui/screens/player/lyrics/lyrics_view.dart';
+import 'package:milad_app/ui/screens/player/lyrics/lyrics_view_parts.dart';
+import 'package:milad_app/ui/screens/player/lyrics_sheet.dart';
+import 'package:milad_app/ui/screens/player/player_scene_view.dart';
+import 'package:milad_app/ui/widgets/liquid_artwork_background.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -158,7 +158,7 @@ void main() {
                 supportedLocales: AppLocalizations.supportedLocales,
                 theme: ThemeData.dark().copyWith(
                   extensions: [
-                    FlutifyTokens.fallback.copyWith(
+                    MiladTokens.fallback.copyWith(
                       powerSaving: mode == 'powerSaving',
                     ),
                   ],
@@ -285,7 +285,7 @@ void main() {
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               theme: ThemeData.dark().copyWith(
-                extensions: [FlutifyTokens.fallback],
+                extensions: [MiladTokens.fallback],
               ),
               home: RepaintBoundary(
                 key: sceneKey,
@@ -394,7 +394,7 @@ void main() {
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               theme: ThemeData.dark().copyWith(
-                extensions: [FlutifyTokens.fallback],
+                extensions: [MiladTokens.fallback],
               ),
               home: const Scaffold(body: LyricsSheet()),
             ),
@@ -473,7 +473,7 @@ void main() {
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               theme: ThemeData.dark().copyWith(
-                extensions: [FlutifyTokens.fallback],
+                extensions: [MiladTokens.fallback],
               ),
               home: const Scaffold(
                 body: PlayerSceneView(
@@ -545,7 +545,7 @@ void main() {
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             theme: ThemeData.dark().copyWith(
-              extensions: [FlutifyTokens.fallback],
+              extensions: [MiladTokens.fallback],
             ),
             home: Scaffold(
               body: LyricsView(track: track, appleMusicStyle: true),
@@ -701,7 +701,7 @@ void main() {
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               theme: ThemeData.dark().copyWith(
-                extensions: [FlutifyTokens.fallback],
+                extensions: [MiladTokens.fallback],
               ),
               home: Center(
                 child: RepaintBoundary(
@@ -927,7 +927,7 @@ void main() {
         await tester.pumpWidget(
           MaterialApp(
             theme: ThemeData.dark().copyWith(
-              extensions: [FlutifyTokens.fallback],
+              extensions: [MiladTokens.fallback],
             ),
             home: Scaffold(
               body: SizedBox(

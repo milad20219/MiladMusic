@@ -28,7 +28,7 @@ import '../network/rust_route.dart';
 ///   fails after [maxAttemptsPerSegment] attempts in total, the whole
 ///   download fails.
 ///
-/// When not going through a gateway, Rust (flutify_core
+/// When not going through a gateway, Rust (milad_core
 /// `downloads::download_to_file`) does the same download and file writing
 /// (direct or through a proxy), sharing one connection across segments when
 /// the CDN supports HTTP/2; when Rust fails to connect (not a single byte

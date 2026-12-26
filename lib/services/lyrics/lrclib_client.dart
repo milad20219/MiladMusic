@@ -112,7 +112,7 @@ class LrclibClient {
             .get(
               uri,
               headers: const {
-                'User-Agent': 'Flutify (lyrics fallback)',
+                'User-Agent': 'Milad (lyrics fallback)',
                 'Accept': 'application/json',
               },
             )

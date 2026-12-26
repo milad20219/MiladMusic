@@ -5,7 +5,7 @@ import '../../../../l10n/l10n.dart';
 import '../../../../providers/preferences_provider.dart';
 import '../../../widgets/app_button.dart';
 import '../../../widgets/app_modal.dart';
-import '../../../widgets/flutify_dialog.dart';
+import '../../../widgets/milad_dialog.dart';
 import 'settings_section.dart';
 
 /// "Keep the screen on in lyrics". Off by default.
@@ -20,7 +20,7 @@ class LyricsKeepAwakeTile extends StatelessWidget {
       final l10n = context.l10n;
       final confirmed = await showAppDialog<bool>(
         context: context,
-        builder: (dialogContext) => FlutifyDialog(
+        builder: (dialogContext) => MiladDialog(
           title: l10n.settingsLyricsKeepAwakeWarningTitle,
           icon: const Icon(Icons.warning_amber_rounded),
           content: Material(

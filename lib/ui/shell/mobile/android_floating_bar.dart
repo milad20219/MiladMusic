@@ -8,7 +8,7 @@ import 'package:provider/provider.dart';
 import '../../../core/perf_flags.dart';
 import '../../../l10n/l10n.dart';
 import '../../../providers/playback_provider.dart';
-import '../../../theme/flutify_tokens.dart';
+import '../../../theme/milad_tokens.dart';
 import '../../widgets/connect/connect_actions.dart';
 import '../../widgets/hyper_surface.dart';
 import '../../widgets/mini_player.dart';

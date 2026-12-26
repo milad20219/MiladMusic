@@ -1,14 +1,14 @@
 import 'dart:convert';
 
-import 'package:flutify_app/core/utils/artwork_palette.dart';
-import 'package:flutify_app/l10n/app_locale.dart';
-import 'package:flutify_app/models/album.dart';
-import 'package:flutify_app/models/track.dart';
-import 'package:flutify_app/providers/library_provider.dart';
-import 'package:flutify_app/providers/playback_provider.dart';
-import 'package:flutify_app/services/spotify_api_service.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/ui/screens/detail/album_detail_screen.dart';
+import 'package:milad_app/core/utils/artwork_palette.dart';
+import 'package:milad_app/l10n/app_locale.dart';
+import 'package:milad_app/models/album.dart';
+import 'package:milad_app/models/track.dart';
+import 'package:milad_app/providers/library_provider.dart';
+import 'package:milad_app/providers/playback_provider.dart';
+import 'package:milad_app/services/spotify_api_service.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/ui/screens/detail/album_detail_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;

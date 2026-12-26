@@ -12,8 +12,8 @@ using Button = TaskbarLyricsPainter::Button;
 
 namespace {
 
-constexpr wchar_t kHostClass[] = L"FlutifyTaskbarLyricsHost";
-constexpr wchar_t kLyricClass[] = L"FlutifyTaskbarLyrics";
+constexpr wchar_t kHostClass[] = L"MiladTaskbarLyricsHost";
+constexpr wchar_t kLyricClass[] = L"MiladTaskbarLyrics";
 constexpr UINT_PTR kTimerId = 1;
 constexpr UINT kWakeMessage = WM_APP + 1;
 

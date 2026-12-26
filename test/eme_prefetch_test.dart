@@ -3,14 +3,14 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutify_app/models/track.dart';
-import 'package:flutify_app/providers/playback_provider.dart';
-import 'package:flutify_app/services/auth/proto_codec.dart';
-import 'package:flutify_app/services/eme/fairplay.dart';
-import 'package:flutify_app/services/eme/streaming_download.dart';
-import 'package:flutify_app/services/protocol/eme_track_audio_source.dart';
-import 'package:flutify_app/services/protocol/track_audio_loader.dart';
-import 'package:flutify_app/services/storage_service.dart';
+import 'package:milad_app/models/track.dart';
+import 'package:milad_app/providers/playback_provider.dart';
+import 'package:milad_app/services/auth/proto_codec.dart';
+import 'package:milad_app/services/eme/fairplay.dart';
+import 'package:milad_app/services/eme/streaming_download.dart';
+import 'package:milad_app/services/protocol/eme_track_audio_source.dart';
+import 'package:milad_app/services/protocol/track_audio_loader.dart';
+import 'package:milad_app/services/storage_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -177,7 +177,7 @@ void main() {
   tearDown(() => debugUseFairPlayOverride = null);
 
   Future<_Fixture> fixture({_DownloadGate? gate}) async {
-    final root = await Directory.systemTemp.createTemp('flutify-eme-prefetch-');
+    final root = await Directory.systemTemp.createTemp('milad-eme-prefetch-');
     final fixture = _Fixture(root, gate: gate);
     addTearDown(fixture.dispose);
     return fixture;

@@ -15,7 +15,7 @@ import '../../../providers/playback_provider.dart';
 import '../../../providers/preferences_provider.dart';
 import '../../../services/backup/playlist_backup_service.dart';
 import '../../../services/spotify_api_service.dart';
-import '../../../theme/flutify_tokens.dart';
+import '../../../theme/milad_tokens.dart';
 import '../../shell/shell_breakpoints.dart';
 import '../../widgets/app_button.dart';
 import '../../widgets/content_bottom_spacer.dart';
@@ -478,7 +478,7 @@ class _PlaylistDetailScreenState extends State<PlaylistDetailScreen> {
                     if (!isBackupLikedSongs)
                       ShareButton(target: ShareTarget.playlist(playlist)),
                     if (isOwn)
-                      FlutifyPopupMenuButton<String>(
+                      MiladPopupMenuButton<String>(
                         icon: const Icon(Icons.more_horiz_rounded, size: 28),
                         tooltip: l10n.commonMoreOptions,
                         morph: true,

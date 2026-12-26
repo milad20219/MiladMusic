@@ -177,7 +177,7 @@ class HyperGlassRenderer {
     return _ready = r;
   });
 
-  /// Timing lines go through [debugPrint] (Flutify mirrors it into its log file).
+  /// Timing lines go through [debugPrint] (Milad mirrors it into its log file).
   static void _log(String message) => debugPrint('[hyper_glass] $message');
 
   /// Loads the programs once per process and warms them up, so the first glass / menu frame does not
@@ -332,13 +332,13 @@ class HyperGlassRenderer {
     _gen0Images.clear();
   }
 
-  /// Offscreen passes (toImageSync) rendered so far (Flutify), for tests that check how much GPU work a frame queues.
+  /// Offscreen passes (toImageSync) rendered so far (Milad), for tests that check how much GPU work a frame queues.
   static int debugPassCount = 0;
 
-  /// Pixels written by those passes, plus backdrop captures (Flutify): the GPU cost tests compare.
+  /// Pixels written by those passes, plus backdrop captures (Milad): the GPU cost tests compare.
   static int debugPassPixels = 0;
 
-  /// Backdrop captures (layer.toImage / toImageSync of the scene's background) so far (Flutify).
+  /// Backdrop captures (layer.toImage / toImageSync of the scene's background) so far (Milad).
   static int debugCaptureCount = 0;
 
   // One fresh FragmentShader per pass: toImageSync rasterizes later, so uniforms must not be shared.
@@ -609,7 +609,7 @@ class HyperGlassRenderer {
     );
   }
 
-  /// [fusedGlassShader] rendered offscreen into a [w]x[h] image (Impeller, Flutify): one pass per surface straight
+  /// [fusedGlassShader] rendered offscreen into a [w]x[h] image (Impeller, Milad): one pass per surface straight
   /// from the plain [backdrop], with no refract texture chain. Null when [g] cannot be fused.
   ui.Image? drawFusedGlass(
     GlassFilter g,
@@ -714,11 +714,11 @@ class HyperGlassRenderer {
     s.setImageSampler(_Gl.sampler_uMaskTex, mask ?? sdf.a);
     s.setImageSampler(_Gl.sampler_fl_sdfB, sdf.b);
     // A backdrop captured below screen resolution spans several output pixels per texel: read it bilinearly,
-    // or the refracted rim (which samples it nearly unblurred) shows each texel as a block (Flutify).
+    // or the refracted rim (which samples it nearly unblurred) shows each texel as a block (Milad).
     final q = backdropScale < 1 ? ui.FilterQuality.low : ui.FilterQuality.none;
     if (kernel == null) {
       s.setFloat(_Gl.fl_fused, 0);
-      // the refract chain runs at the capture's resolution too, so it is read the same way (Flutify)
+      // the refract chain runs at the capture's resolution too, so it is read the same way (Milad)
       s.setImageSampler(_Gl.sampler_uRefractTex, refract!.rgb, filterQuality: q);
       s.setImageSampler(_Gl.sampler_fl_refractA, refract.a ?? refract.rgb, filterQuality: q);
       s.setImageSampler(_Gl.sampler_fl_backdrop, refract.rgb, filterQuality: q);
@@ -790,7 +790,7 @@ class HyperGlassRenderer {
     return s;
   }
 
-  /// Rendered bloom strokes, least recently used first (Impeller, Flutify). Bounded both by count and by pixels: a
+  /// Rendered bloom strokes, least recently used first (Impeller, Milad). Bounded both by count and by pixels: a
   /// dialog or menu stroke is a screen-sized image, and a dozen of them was over 100 MB of GPU memory held for good.
   final _bloomCache = <Object, ui.Image>{};
   int _bloomPixels = 0;
@@ -840,7 +840,7 @@ class HyperGlassRenderer {
     }
   }
 
-  /// Drops every cached bloom stroke and SDF (Flutify): on memory pressure and when the app is sent to the
+  /// Drops every cached bloom stroke and SDF (Milad): on memory pressure and when the app is sent to the
   /// background. Images a recorded frame may still read are disposed once the raster thread is done with them.
   void clearCaches() {
     for (final img in [..._bloomCache.values, ..._bloomTrial.values]) {
@@ -870,7 +870,7 @@ class HyperGlassRenderer {
     if (ui.ImageFilter.isShaderFilterSupported) {
       // Impeller's FlutterFragCoord is in device space, so it is rendered at the origin first. A surface outside a
       // scene repaints with whatever is inside it (a floating bar with its mini player), and the stroke depends only
-      // on these, so the rendered stroke is kept and drawn again (Flutify).
+      // on these, so the rendered stroke is kept and drawn again (Milad).
       final key = (b, w, h, rad, dpr, opacity);
       var img = _takeBloom(key);
       if (img == null) {
@@ -1035,7 +1035,7 @@ class HyperGlassRenderer {
 }
 
 /// Empties the process-wide renderer's caches when the system runs low on memory or the app goes to the
-/// background (Flutify); whatever is still on screen renders its strokes again on its next paint.
+/// background (Milad); whatever is still on screen renders its strokes again on its next paint.
 class _CacheTrimmer with WidgetsBindingObserver {
   @override
   void didHaveMemoryPressure() => HyperGlassRenderer._ready?.clearCaches();

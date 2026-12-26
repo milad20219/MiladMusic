@@ -1,10 +1,10 @@
 import 'dart:typed_data';
 
-import 'package:flutify_app/services/auth/auth_constants.dart';
-import 'package:flutify_app/services/auth/client_profile.dart';
-import 'package:flutify_app/services/auth/proto_codec.dart';
-import 'package:flutify_app/services/protocol/storage_resolver.dart';
-import 'package:flutify_app/services/protocol/track_metadata.dart';
+import 'package:milad_app/services/auth/auth_constants.dart';
+import 'package:milad_app/services/auth/client_profile.dart';
+import 'package:milad_app/services/auth/proto_codec.dart';
+import 'package:milad_app/services/protocol/storage_resolver.dart';
+import 'package:milad_app/services/protocol/track_metadata.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -126,6 +126,6 @@ void main() {
     });
     // Field-number anchoring for the login packet (LoginCredentials +
     // SystemInfo) has moved to Rust:
-    // `login_request_fields_are_anchored` in rust/flutify_core/src/ap_client.rs.
+    // `login_request_fields_are_anchored` in rust/milad_core/src/ap_client.rs.
   });
 }

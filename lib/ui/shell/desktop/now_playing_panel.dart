@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../l10n/l10n.dart';
-import '../../../theme/flutify_tokens.dart';
+import '../../../theme/milad_tokens.dart';
 import '../../screens/player/queue_list.dart';
 import '../../widgets/connect/now_playing_source.dart';
 import '../../widgets/empty_state.dart';

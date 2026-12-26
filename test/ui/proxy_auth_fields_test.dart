@@ -1,5 +1,5 @@
-import 'package:flutify_app/l10n/l10n.dart';
-import 'package:flutify_app/ui/screens/settings/widgets/proxy_auth_fields.dart';
+import 'package:milad_app/l10n/l10n.dart';
+import 'package:milad_app/ui/screens/settings/widgets/proxy_auth_fields.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

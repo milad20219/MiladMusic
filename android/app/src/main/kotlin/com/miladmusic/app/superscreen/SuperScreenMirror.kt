@@ -22,7 +22,7 @@ internal class SuperScreenMirror(
 ) {
     val engine = FlutterEngine(context.applicationContext, null, false)
     private val channel =
-        MethodChannel(engine.dartExecutor.binaryMessenger, "flutify/super_screen_mirror")
+        MethodChannel(engine.dartExecutor.binaryMessenger, "milad/super_screen_mirror")
 
     /** The Dart side listens. */
     var ready = false

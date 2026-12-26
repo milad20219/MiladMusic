@@ -17,7 +17,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
-import 'package:flutify_app/services/connect/connect_service.dart';
+import 'package:milad_app/services/connect/connect_service.dart';
 import 'package:http/http.dart' as http;
 
 const _ua = 'Spotify/130100234 Win32_x86_64/0 (PC desktop)';
@@ -35,7 +35,7 @@ Future<void> main(List<String> args) async {
   final prefs =
       jsonDecode(
             File(
-              '${Platform.environment['APPDATA']}\\com.flutify.music\\flutify_app\\shared_preferences.json',
+              '${Platform.environment['APPDATA']}\\com.milad.music\\milad_app\\shared_preferences.json',
             ).readAsStringSync(),
           )
           as Map<String, dynamic>;
@@ -280,7 +280,7 @@ Future<void> _runServiceMode(int seconds) async {
   final prefs =
       jsonDecode(
             File(
-              '${Platform.environment['APPDATA']}\\com.flutify.music\\flutify_app\\shared_preferences.json',
+              '${Platform.environment['APPDATA']}\\com.milad.music\\milad_app\\shared_preferences.json',
             ).readAsStringSync(),
           )
           as Map<String, dynamic>;

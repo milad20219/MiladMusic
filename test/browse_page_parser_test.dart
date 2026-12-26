@@ -1,5 +1,5 @@
-import 'package:flutify_app/models/home_feed.dart';
-import 'package:flutify_app/services/pathfinder/home_parser.dart';
+import 'package:milad_app/models/home_feed.dart';
+import 'package:milad_app/services/pathfinder/home_parser.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// HomeParser.browseSections: category page (browsePage) response → list of

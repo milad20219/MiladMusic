@@ -1,4 +1,4 @@
-"""Render Flutify self-test E2E performance curve PNG and Markdown summary.
+"""Render Milad self-test E2E performance curve PNG and Markdown summary.
 
 Reads `metrics.json` and `report.json` produced by `E2ERunner` inside an output
 directory and generates:
@@ -207,7 +207,7 @@ def render_chart(
     dur_s = float(metrics.get("totalDurationMs", 0)) / 1000.0
 
     title = (
-        f"Flutify E2E Performance Profile — {platform.upper()} "
+        f"Milad E2E Performance Profile — {platform.upper()} "
         f"({app_ver} / {rel_tag or 'self-test'}) — {status_text} "
         f"[{passed}/{total_checks} checks, {dur_s:.1f}s, {shot_count} screenshots]"
     )
@@ -313,7 +313,7 @@ def render_summary_markdown(
     shots = int(metrics.get("screenshotCount", len(metrics.get("screenshots") or [])))
 
     lines = [
-        f"# Flutify Self-Test E2E Report — {platform.upper()}",
+        f"# Milad Self-Test E2E Report — {platform.upper()}",
         "",
         f"- **Status**: {'PASS' if all_passed else 'FAIL'} ({passed} passed, {failed} failed)",
         f"- **Version**: `{report.get('appVersion', '')}` (`{report.get('releaseTag', '')}`)",
@@ -387,7 +387,7 @@ def render_summary_markdown(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Render Flutify E2E charts and summary")
+    parser = argparse.ArgumentParser(description="Render Milad E2E charts and summary")
     parser.add_argument("output_dir", type=Path, help="Directory with metrics.json and report.json")
     parser.add_argument(
         "--fail-on-error",

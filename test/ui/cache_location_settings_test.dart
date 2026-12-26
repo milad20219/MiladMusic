@@ -1,12 +1,12 @@
 import 'dart:io';
 
 import 'package:file_selector_platform_interface/file_selector_platform_interface.dart';
-import 'package:flutify_app/l10n/app_localizations.dart';
-import 'package:flutify_app/services/cache/cache_location.dart';
-import 'package:flutify_app/services/protocol/audio_cache_store.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/theme/md3e_theme.dart';
-import 'package:flutify_app/ui/screens/settings/sections/storage_section.dart';
+import 'package:milad_app/l10n/app_localizations.dart';
+import 'package:milad_app/services/cache/cache_location.dart';
+import 'package:milad_app/services/protocol/audio_cache_store.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/theme/md3e_theme.dart';
+import 'package:milad_app/ui/screens/settings/sections/storage_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -39,12 +39,12 @@ void main() {
   setUp(() async {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
-          const MethodChannel('com.flutify/cache_directories'),
+          const MethodChannel('com.milad/cache_directories'),
           (call) async => null,
         );
     SharedPreferences.setMockInitialValues({});
     storage = await StorageService.init();
-    temp = await Directory.systemTemp.createTemp('flutify-cache-ui-');
+    temp = await Directory.systemTemp.createTemp('milad-cache-ui-');
     location = CacheLocation(
       storage.cache,
       p.join(temp.path, 'default'),
@@ -57,7 +57,7 @@ void main() {
   tearDown(() async {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
-          const MethodChannel('com.flutify/cache_directories'),
+          const MethodChannel('com.milad/cache_directories'),
           null,
         );
     FileSelectorPlatform.instance = original;

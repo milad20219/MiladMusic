@@ -10,7 +10,7 @@
 #include <memory>
 #include <string>
 
-// Super lyrics on other monitors (channel `flutify/super_screen`).
+// Super lyrics on other monitors (channel `milad/super_screen`).
 //
 // Each monitor the user turns on gets a process of its own: the same program,
 // started with an argument that makes it draw only the lyrics in a borderless

@@ -16,7 +16,7 @@ class SuperScreenDisplay {
   final int width;
   final int height;
 
-  /// Flutify's own window is on this display.
+  /// Milad's own window is on this display.
   final bool current;
 
   /// The small display on the back of a phone.
@@ -117,7 +117,7 @@ abstract class SuperScreenPlatform {
   Future<void> send(String id, SuperScreenMessage message);
 }
 
-/// MethodChannel `flutify/super_screen`; see SuperScreenPlugin.kt (Android),
+/// MethodChannel `milad/super_screen`; see SuperScreenPlugin.kt (Android),
 /// super_screen.cpp (Windows), SuperScreenChannel.swift (macOS) and
 /// super_screen.cc (Linux).
 ///
@@ -125,7 +125,7 @@ abstract class SuperScreenPlatform {
 /// [mirrorArgument]; the native side only carries the messages between the
 /// engines and never looks into them.
 class MethodChannelSuperScreen implements SuperScreenPlatform {
-  static const MethodChannel _channel = MethodChannel('flutify/super_screen');
+  static const MethodChannel _channel = MethodChannel('milad/super_screen');
 
   /// Command-line argument that makes `main` run only the super screen view.
   static const String mirrorArgument = '--super-screen-mirror';
@@ -193,7 +193,7 @@ class MethodChannelSuperScreen implements SuperScreenPlatform {
 /// The other end: used inside the engine behind another display.
 class SuperScreenMirrorChannel {
   static const MethodChannel _channel = MethodChannel(
-    'flutify/super_screen_mirror',
+    'milad/super_screen_mirror',
   );
 
   /// Starts feeding [state] and tells the app that this view is ready.

@@ -57,8 +57,8 @@ abstract class LyricBridgePlatform {
 }
 
 class MethodChannelLyricBridge implements LyricBridgePlatform {
-  static const _methods = MethodChannel('flutify/lyric_bridge');
-  static const _events = EventChannel('flutify/bluetooth_audio');
+  static const _methods = MethodChannel('milad/lyric_bridge');
+  static const _events = EventChannel('milad/bluetooth_audio');
 
   @override
   Future<bool> isFlyme() async =>

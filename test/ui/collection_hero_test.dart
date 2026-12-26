@@ -1,8 +1,8 @@
 import 'dart:async';
-import 'package:flutify_app/core/utils/artwork_palette.dart';
-import 'package:flutify_app/theme/md3e_theme.dart';
-import 'package:flutify_app/ui/screens/detail/widgets/collection_hero.dart';
-import 'package:flutify_app/ui/widgets/cover_image.dart';
+import 'package:milad_app/core/utils/artwork_palette.dart';
+import 'package:milad_app/theme/md3e_theme.dart';
+import 'package:milad_app/ui/screens/detail/widgets/collection_hero.dart';
+import 'package:milad_app/ui/widgets/cover_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -8,7 +8,7 @@ import 'system_media_controls.dart';
 ///
 /// The native side is in `macos/Runner/MediaControlsChannel.swift`, using the
 /// same channel protocol as Windows SMTC (MethodChannel
-/// `flutify/media_controls`):
+/// `milad/media_controls`):
 /// - Dart → native: `setTrack` (null clears), `setPlayback` (state, whether
 ///   skipping is allowed, progress);
 /// - native → Dart: `button` (play / pause / toggle / next / previous), `seek`
@@ -16,7 +16,7 @@ import 'system_media_controls.dart';
 /// The system extrapolates progress from rate + elapsedTime, so the timeline
 /// doesn't need periodic updates.
 class MacOSMediaControls implements SystemMediaControls {
-  static const MethodChannel _channel = MethodChannel('flutify/media_controls');
+  static const MethodChannel _channel = MethodChannel('milad/media_controls');
 
   final StreamController<MediaControlEvent> _events =
       StreamController.broadcast();

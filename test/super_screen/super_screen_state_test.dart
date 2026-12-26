@@ -1,10 +1,10 @@
 import 'dart:convert';
 
-import 'package:flutify_app/models/app_preferences.dart';
-import 'package:flutify_app/models/lyrics.dart';
-import 'package:flutify_app/models/shortcut_settings.dart';
-import 'package:flutify_app/models/super_screen_settings.dart';
-import 'package:flutify_app/services/super_screen/super_screen_state.dart';
+import 'package:milad_app/models/app_preferences.dart';
+import 'package:milad_app/models/lyrics.dart';
+import 'package:milad_app/models/shortcut_settings.dart';
+import 'package:milad_app/models/super_screen_settings.dart';
+import 'package:milad_app/services/super_screen/super_screen_state.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 

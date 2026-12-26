@@ -1,8 +1,8 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutify_app/services/protocol/track_audio_loader.dart';
-import 'package:flutify_app/services/protocol/track_metadata.dart';
+import 'package:milad_app/services/protocol/track_audio_loader.dart';
+import 'package:milad_app/services/protocol/track_metadata.dart';
 
 /// Network-free [TrackAudioSource] stand-in: returns success (a fake file)
 /// or a preset failure per track id.

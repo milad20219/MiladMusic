@@ -46,7 +46,7 @@ class HyperGlassScene extends StatefulWidget {
   /// Re-snapshot every frame (animated backgrounds). When false, only on rebuild/resize.
   final bool animate;
 
-  /// Freeze the backdrop (Flutify): while true the scene captures the whole background once and then stops
+  /// Freeze the backdrop (Milad): while true the scene captures the whole background once and then stops
   /// re-capturing, even on rebuild, so every glass surface keeps refracting that one capture.
   ///
   /// For short transitions that move or resize glass every frame (the player switching to lyrics, a popup
@@ -55,14 +55,14 @@ class HyperGlassScene extends StatefulWidget {
   /// wherever the surfaces move meanwhile. Capturing resumes as soon as it turns false.
   final bool paused;
 
-  /// Backdrop capture resolution relative to physical pixels for glass surfaces (Flutify).
+  /// Backdrop capture resolution relative to physical pixels for glass surfaces (Milad).
   ///
   /// For a background without fine detail (e.g. an already heavily blurred one) a fraction such as 0.25
   /// captures 1/16 of the pixels per frame for the same look. Refracting glass captures at no less than half
   /// resolution, on Skia and Impeller alike; a scene of frosted surfaces only may go lower.
   final double captureScale;
 
-  /// Shortest time between two backdrop captures while [animate] (Flutify).
+  /// Shortest time between two backdrop captures while [animate] (Milad).
   ///
   /// Every capture throws away and re-derives each glass filter's textures; on Impeller that is a chain of
   /// full-resolution offscreen passes per filter, at the display's refresh rate (up to 120 Hz). A background
@@ -72,7 +72,7 @@ class HyperGlassScene extends StatefulWidget {
   final Duration minCaptureInterval;
 
   /// The background has no detail (a heavily blurred cover, say), so glass rendered a few frames ago looks the
-  /// same drawn a little further along (Flutify).
+  /// same drawn a little further along (Milad).
   ///
   /// On Impeller every new position or size of a surface is one more offscreen pass; a page transition that moves
   /// or fades in the content above the scene re-rendered every surface every frame. With this set, a surface that
@@ -166,7 +166,7 @@ class _HyperGlassSceneState extends State<HyperGlassScene> with SingleTickerProv
     if (shown) {
       _scheduleSnapshot();
     } else {
-      // Hidden (Flutify): with [HyperGlassScene.minCaptureInterval] captures run off a timer, not the ticker, so
+      // Hidden (Milad): with [HyperGlassScene.minCaptureInterval] captures run off a timer, not the ticker, so
       // TickerMode would not stop them; a covered settings page kept capturing and asking for frames every 42 ms.
       // Nothing captures while hidden; whatever was asked for is taken once it is shown again.
       _throttle?.cancel();
@@ -184,7 +184,7 @@ class _HyperGlassSceneState extends State<HyperGlassScene> with SingleTickerProv
     if (_ticking && _everyFrame && !_ticker!.isActive) _ticker!.start();
     if (!(_ticking && _everyFrame) && _ticker!.isActive) _ticker!.stop();
     if (!widget.paused) _frozen = false;
-    // Turning [animate] off (Flutify) only stops capturing: the current capture still covers every surface
+    // Turning [animate] off (Milad) only stops capturing: the current capture still covers every surface
     // where it stands, so a popup opening over the scene costs no capture and no texture rebuild.
     if (old.animate && !widget.animate && old.paused == widget.paused) {
       _throttle?.cancel();
@@ -262,11 +262,11 @@ class _HyperGlassSceneState extends State<HyperGlassScene> with SingleTickerProv
   double get _captureScale {
     if (_frostedOnly) return math.min(_blendCaptureScale, widget.captureScale);
     if (_renderer == null) return 1;
-    // Impeller (Flutify): the refract chain runs at the capture's resolution (see [refractFor]), so a scene that asks
+    // Impeller (Milad): the refract chain runs at the capture's resolution (see [refractFor]), so a scene that asks
     // for a lower one gets it here too. At full resolution every capture was five or more screen-sized passes per
     // filter, 120 times a second, which no phone GPU keeps up with.
     // Refracting glass reads its capture nearly unblurred along the rim; below half resolution each texel covers
-    // four or more screen pixels there and the rim of a small chip turns blocky and noisy (Flutify).
+    // four or more screen pixels there and the rim of a small chip turns blocky and noisy (Milad).
     // Skia reads the same scaled refract texture through the same shader (see [refractFor], [_glassShader]), so a
     // filter that cannot be fused no longer forces a full-resolution capture there either: on Windows the settings
     // preview's default filter captured at full size and rebuilt its refract chain at that size every frame.
@@ -361,7 +361,7 @@ class _HyperGlassSceneState extends State<HyperGlassScene> with SingleTickerProv
       return;
     }
     if (!layer.attached) {
-      // Not on screen though its tickers run (Flutify): a page an IndexedStack hides, or one drawn from a snapshot
+      // Not on screen though its tickers run (Milad): a page an IndexedStack hides, or one drawn from a snapshot
       // (a page frozen under a popup, a route transition). Capturing it would only re-read the last frame it showed.
       _dirty = true;
       _releaseFirstFrame();
@@ -403,7 +403,7 @@ class _HyperGlassSceneState extends State<HyperGlassScene> with SingleTickerProv
   }
 
   /// Polls, without asking for frames, until the background is on screen again, then captures what was asked for
-  /// meanwhile (Flutify). A page hidden by TickerMode instead resumes from [didChangeDependencies].
+  /// meanwhile (Milad). A page hidden by TickerMode instead resumes from [didChangeDependencies].
   Timer? _onScreenCheck;
 
   void _waitOnScreen() {
@@ -444,7 +444,7 @@ class _HyperGlassSceneState extends State<HyperGlassScene> with SingleTickerProv
   /// Only the area of the surfaces using [g] is processed, plus the margin they may sample: a screen-sized texture
   /// per filter is what made a page of many materials hold half a gigabyte. [physical] is the caller's rect in
   /// physical pixels from the captured region's top-left; the texture and its crop are in backdrop pixels, which
-  /// are [_scale] physical pixels each (Flutify), and its blurs are scaled to match.
+  /// are [_scale] physical pixels each (Milad), and its blurs are scaled to match.
   _Refract? refractFor(GlassFilter g, Rect physical) {
     final b = _backdrop, r = _renderer;
     final boundary = _boundary.currentContext?.findRenderObject();
@@ -462,7 +462,7 @@ class _HyperGlassSceneState extends State<HyperGlassScene> with SingleTickerProv
       area = area.expandToInclude(((o.localToGlobal(Offset.zero, ancestor: boundary) - _region.topLeft) * _dpr * s) & (o.size * _dpr * s));
     }
     final image = Offset.zero & Size(b.width.toDouble(), b.height.toDouble());
-    // Frozen (Flutify): surfaces move every frame of the transition, and a crop that only covers where they are
+    // Frozen (Milad): surfaces move every frame of the transition, and a crop that only covers where they are
     // now is outgrown and rebuilt (the whole refract chain) frame after frame. One texture over the whole frozen
     // capture serves the transition; capturing again afterwards clears it.
     final near = _frozen ? image : area.inflate(_margin * _dpr * s).intersect(image);
@@ -840,7 +840,7 @@ class _RenderGlass extends RenderBox {
           sharpBackdrop: gradientBlur ? backdrop : null,
         );
       }
-      // On the pixel grid like the bloom stroke and press light drawn over it (see [_pixelRect], Flutify): drawn at the
+      // On the pixel grid like the bloom stroke and press light drawn over it (see [_pixelRect], Milad): drawn at the
       // laid-out offset the glass sat up to half a physical pixel off its own stroke on Windows / Linux.
       final dest = _pixelRect(offset, dpr, w, h) ?? offset & size;
       canvas
@@ -856,12 +856,12 @@ class _RenderGlass extends RenderBox {
     }
     // Impeller: every surface is an offscreen pass of its own. Anything else repainting in the same layer (an ink
     // splash, a button fading, lyrics scrolling, a popup's source button) repaints the surface too; when nothing it
-    // is drawn from changed, the last pass is drawn again instead of queuing a new one (Flutify).
+    // is drawn from changed, the last pass is drawn again instead of queuing a new one (Milad).
     final Object key, look;
     final ui.Image Function() render;
     if (m is GlassFilter && r.canFuse(m)) {
       // A filter whose blurs fit in the glass shader (the default one, on the player) reads the plain capture in
-      // its own pass, as Skia does on the canvas: no refract chain per capture at all (Flutify).
+      // its own pass, as Skia does on the canvas: no refract chain per capture at all (Milad).
       final scale = _scene._scale;
       look = (m, backdrop, scale, opacity, fx, dpr, mask);
       key = (look, origin, w, h, radius * dpr);
@@ -924,7 +924,7 @@ class _RenderGlass extends RenderBox {
     var img = _lastImage;
     final now = SchedulerBinding.instance.currentFrameTimeStamp;
     if (img == null || _lastKey != key) {
-      // Frozen (Flutify): during a transition every surface moves and scales frame after frame, and each new
+      // Frozen (Milad): during a transition every surface moves and scales frame after frame, and each new
       // position or size was one more full-resolution pass per surface per frame (7 to 9 a frame on the player).
       // The backdrop under a moving card is the blurred, frozen capture, so the glass rendered a few frames ago
       // looks the same when drawn where the card is now; it is refreshed every [_frozenRefresh], at once when
@@ -946,7 +946,7 @@ class _RenderGlass extends RenderBox {
         _lastRenderedAt = now;
       }
     }
-    // Pixel-snapped (Flutify): the surface rarely starts on a whole screen pixel (a 40 dp chip at x = 233.3 on a
+    // Pixel-snapped (Milad): the surface rarely starts on a whole screen pixel (a 40 dp chip at x = 233.3 on a
     // 3x screen, or any position on a 2.75x one). Drawn into [size] as laid out, every texel of the glass straddles
     // two screen pixels, and where the rounded pixel size differs from size * dpr a column is dropped or doubled
     // every few pixels: the one-pixel bright rim of a small round chip breaks into dashes and grit (the lyrics
@@ -1001,7 +1001,7 @@ class _RenderGlass extends RenderBox {
     final fw = w.toDouble(), fh = h.toDouble();
     final rad = math.min(radius * k * dpr, math.min(fw, fh) / 2);
     final pressing = press != null && pressOpacity > 0.001;
-    // The overlays are drawn at the surface's origin and depend only on these, not on where it stands (Flutify).
+    // The overlays are drawn at the surface's origin and depend only on these, not on where it stands (Milad).
     final look = (
       bloom,
       pressing ? press : null,
@@ -1059,7 +1059,7 @@ class _RenderGlass extends RenderBox {
       ..translate(dest.left, dest.top)
       ..scale(dest.width / _overlayW, dest.height / _overlayH);
     for (var i = 0; i < _overlayImages.length; i++) {
-      // Bilinear (Flutify): the stroke is rendered at the rounded pixel size and drawn back into [size] (and stretched
+      // Bilinear (Milad): the stroke is rendered at the rounded pixel size and drawn back into [size] (and stretched
       // a few percent while a moved surface reuses it). Nearest sampling drops or doubles a pixel column there, which
       // shows on a thin ring as jagged edges on small round chips (the lyrics translate button).
       canvas.drawImage(

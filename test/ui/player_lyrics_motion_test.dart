@@ -1,4 +1,4 @@
-import 'package:flutify_app/ui/screens/player/player_lyrics_motion.dart';
+import 'package:milad_app/ui/screens/player/player_lyrics_motion.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 

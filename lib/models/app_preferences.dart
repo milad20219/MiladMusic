@@ -75,7 +75,7 @@ class AppPreferences {
   final bool connectEnabled;
 
   /// Sync this device's current track (paused) to Connect after startup even
-  /// when nothing is playing, so other devices can see Flutify's state.
+  /// when nothing is playing, so other devices can see Milad's state.
   final bool connectReportOnLaunch;
 
   /// Name this device shows in other devices' device lists; empty means the

@@ -9,11 +9,11 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../l10n/l10n.dart';
 import '../../models/update_release.dart';
 import '../../services/updates/update_service.dart';
-import '../../theme/flutify_tokens.dart';
+import '../../theme/milad_tokens.dart';
 import 'app_button.dart';
 import 'app_modal.dart';
-import 'flutify_dialog.dart';
-import 'flutify_progress.dart';
+import 'milad_dialog.dart';
+import 'milad_progress.dart';
 import 'release_notes_view.dart';
 import 'toast/app_toast.dart';
 
@@ -29,7 +29,7 @@ Future<void> showUpdateDialog(
       final release = service.release;
       final ready = service.status == UpdateStatus.ready;
       final android = service.target?.platform == UpdatePlatform.android;
-      return FlutifyDialog(
+      return MiladDialog(
         icon: Icon(
           ready ? Icons.download_done_rounded : Icons.system_update_rounded,
         ),
@@ -156,7 +156,7 @@ class UpdateProgress extends StatelessWidget {
                 : context.l10n.updatesInstalling,
           ),
           const SizedBox(height: 8),
-          FlutifyLinearProgress(value: downloading ? service.progress : null),
+          MiladLinearProgress(value: downloading ? service.progress : null),
           if (downloading)
             Text(
               '${(service.received / 1048576).toStringAsFixed(1)} / ${(service.total / 1048576).toStringAsFixed(1)} MB',

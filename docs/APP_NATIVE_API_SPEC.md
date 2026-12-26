@@ -1,8 +1,8 @@
-# Flutify 移动端原生 API 替换与对齐设计规范
+# Milad 移动端原生 API 替换与对齐设计规范
 ## （基于 Spotify Android APK 9.1.98.621 最新版本）
 
 > **生效版本**：Spotify Android **`9.1.98.621`**（最新发布版，17 个 DEX 分包，全新 Jam v3 与 Sneaktables 流媒体架构）。  
-> **核心目标**：将 `D:\Flutify\app` 原有依赖的 **Web API (api.spotify.com)** 与部分 **桌面端 GraphQL (Pathfinder)**，全量升级替换为 **Spotify 官方移动端原生协议（SpClient WebGate + Login5 + Protobuf）**。  
+> **核心目标**：将 `D:\Milad\app` 原有依赖的 **Web API (api.spotify.com)** 与部分 **桌面端 GraphQL (Pathfinder)**，全量升级替换为 **Spotify 官方移动端原生协议（SpClient WebGate + Login5 + Protobuf）**。  
 > **核心收益**：
 > 1. **彻底解除 Web API 限制**：不再受 429 Too Many Requests 限流，免除对 Spotify 开发者应用的依赖；
 > 2. **原生无缝登录**：实现原生表单帐密登录，支持 `StoredCredentials` 凭据持久化，实现冷启动 **0ms 无感秒登**；

@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:flutify_app/l10n/app_localizations.dart';
-import 'package:flutify_app/ui/widgets/app_startup.dart';
-import 'package:flutify_app/ui/widgets/flutify_progress.dart';
+import 'package:milad_app/l10n/app_localizations.dart';
+import 'package:milad_app/ui/widgets/app_startup.dart';
+import 'package:milad_app/ui/widgets/milad_progress.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -24,7 +24,7 @@ void main() {
         ),
       );
       await tester.pump();
-      expect(find.text('Flutify'), findsNothing);
+      expect(find.text('Milad'), findsNothing);
       expect(find.text('准备缓存目录'), findsNothing);
       expect(_anySpinner, findsNothing);
       pending.complete(const MaterialApp(home: Text('Ready')));
@@ -184,6 +184,6 @@ void main() {
 final Finder _anySpinner = find.byWidgetPredicate(
   (w) =>
       w is CircularProgressIndicator ||
-      w is FlutifySpinner ||
-      w is FlutifyLoadingIndicator,
+      w is MiladSpinner ||
+      w is MiladLoadingIndicator,
 );

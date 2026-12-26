@@ -63,7 +63,7 @@ struct Style {
 
 // Context menu and placeholder text (in the app's UI language).
 struct Labels {
-  std::wstring open = L"Open Flutify";
+  std::wstring open = L"Open Milad";
   std::wstring refetch = L"Reload lyrics";
   std::wstring disable = L"Turn off taskbar lyrics";
 };

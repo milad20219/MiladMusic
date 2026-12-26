@@ -6,7 +6,7 @@ import '../../../l10n/l10n.dart';
 import '../../../models/playback_context.dart';
 import '../../../models/track.dart';
 import '../../../providers/connect_provider.dart';
-import '../../../theme/flutify_tokens.dart';
+import '../../../theme/milad_tokens.dart';
 import '../../widgets/cover_image.dart';
 import '../../widgets/lyrics_keep_awake.dart';
 import '../../widgets/menu/desktop_menu.dart';

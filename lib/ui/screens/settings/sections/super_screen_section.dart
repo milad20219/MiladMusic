@@ -5,7 +5,7 @@ import '../../../../l10n/l10n.dart';
 import '../../../../services/super_screen/super_screen_controls.dart';
 import '../../../widgets/app_button.dart';
 import '../../../widgets/app_modal.dart';
-import '../../../widgets/flutify_dialog.dart';
+import '../../../widgets/milad_dialog.dart';
 import '../../../widgets/super_screen/super_screen_settings_list.dart';
 import '../../player/super_screen_page.dart';
 import '../widgets/settings_section.dart';
@@ -60,7 +60,7 @@ class SuperScreenSection extends StatelessWidget {
 
   static Future<void> _adjust(BuildContext context) => showAppDialog<void>(
     context: context,
-    builder: (context) => FlutifyDialog(
+    builder: (context) => MiladDialog(
       title: context.l10n.superScreenTitle,
       content: const SizedBox(
         width: 460,

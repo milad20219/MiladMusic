@@ -124,7 +124,7 @@ MpvApi& GetMpvApi() {
   return api;
 }
 
-constexpr wchar_t kMotionReplyWindowClass[] = L"FlutifyMotionVideoReply";
+constexpr wchar_t kMotionReplyWindowClass[] = L"MiladMotionVideoReply";
 constexpr UINT kMsgVideoEvent = WM_APP + 42;
 
 enum class EventType { kSize, kReady, kError };
@@ -550,14 +550,14 @@ MotionVideoPlugin::MotionVideoPlugin(
 
   wchar_t temp_path[MAX_PATH]{};
   if (GetTempPathW(MAX_PATH, temp_path) > 0) {
-    impl_->cache_dir = std::filesystem::path(temp_path) / L"flutify_motion_video";
+    impl_->cache_dir = std::filesystem::path(temp_path) / L"milad_motion_video";
     std::error_code ec;
     std::filesystem::remove_all(impl_->cache_dir, ec);
   }
 
   impl_->channel =
       std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
-          messenger, "com.flutify/motion_video",
+          messenger, "com.milad/motion_video",
           &flutter::StandardMethodCodec::GetInstance());
 
   impl_->channel->SetMethodCallHandler(

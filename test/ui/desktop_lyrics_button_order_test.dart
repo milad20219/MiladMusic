@@ -1,14 +1,14 @@
-import 'package:flutify_app/core/utils/artwork_palette.dart';
-import 'package:flutify_app/main.dart';
-import 'package:flutify_app/models/lyrics.dart';
-import 'package:flutify_app/providers/playback_provider.dart';
-import 'package:flutify_app/services/eme/eme_player.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/services/super_screen/super_screen_controls.dart';
-import 'package:flutify_app/ui/screens/main_shell.dart';
-import 'package:flutify_app/ui/screens/player/full_player_sheet.dart';
-import 'package:flutify_app/ui/screens/player/lyrics/glass_icon_button.dart';
-import 'package:flutify_app/ui/shell/desktop/panel_lyrics_card.dart';
+import 'package:milad_app/core/utils/artwork_palette.dart';
+import 'package:milad_app/main.dart';
+import 'package:milad_app/models/lyrics.dart';
+import 'package:milad_app/providers/playback_provider.dart';
+import 'package:milad_app/services/eme/eme_player.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/services/super_screen/super_screen_controls.dart';
+import 'package:milad_app/ui/screens/main_shell.dart';
+import 'package:milad_app/ui/screens/player/full_player_sheet.dart';
+import 'package:milad_app/ui/screens/player/lyrics/glass_icon_button.dart';
+import 'package:milad_app/ui/shell/desktop/panel_lyrics_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -46,7 +46,7 @@ void main() {
       client: MockClient((_) async => http.Response('', 404)),
     );
     await tester.pumpWidget(
-      FlutifyApp(
+      MiladApp(
         storageService: storage,
         audioEngine: FakeAudioPlayerService(),
         emePlayer: EmePlayer(),

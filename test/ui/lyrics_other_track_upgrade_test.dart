@@ -1,20 +1,20 @@
 import 'dart:async';
 
-import 'package:flutify_app/l10n/l10n.dart';
-import 'package:flutify_app/models/lyrics.dart';
-import 'package:flutify_app/models/lyrics_query.dart';
-import 'package:flutify_app/models/lyrics_source.dart';
-import 'package:flutify_app/models/track.dart';
-import 'package:flutify_app/providers/playback_provider.dart';
-import 'package:flutify_app/providers/preferences_provider.dart';
-import 'package:flutify_app/providers/spotify_provider.dart';
-import 'package:flutify_app/services/lyrics/amll_ttml_source.dart';
-import 'package:flutify_app/services/lyrics/lyrics_resolver.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/theme/flutify_tokens.dart';
-import 'package:flutify_app/ui/screens/player/lyrics/lyric_line_view.dart';
-import 'package:flutify_app/ui/screens/player/lyrics/lyrics_view.dart';
-import 'package:flutify_app/ui/screens/player/lyrics/lyrics_view_parts.dart';
+import 'package:milad_app/l10n/l10n.dart';
+import 'package:milad_app/models/lyrics.dart';
+import 'package:milad_app/models/lyrics_query.dart';
+import 'package:milad_app/models/lyrics_source.dart';
+import 'package:milad_app/models/track.dart';
+import 'package:milad_app/providers/playback_provider.dart';
+import 'package:milad_app/providers/preferences_provider.dart';
+import 'package:milad_app/providers/spotify_provider.dart';
+import 'package:milad_app/services/lyrics/amll_ttml_source.dart';
+import 'package:milad_app/services/lyrics/lyrics_resolver.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/theme/milad_tokens.dart';
+import 'package:milad_app/ui/screens/player/lyrics/lyric_line_view.dart';
+import 'package:milad_app/ui/screens/player/lyrics/lyrics_view.dart';
+import 'package:milad_app/ui/screens/player/lyrics/lyrics_view_parts.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -131,7 +131,7 @@ void main() {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           theme: ThemeData.dark().copyWith(
-            extensions: [FlutifyTokens.fallback],
+            extensions: [MiladTokens.fallback],
           ),
           home: const Scaffold(
             body: LyricsView(track: trackB, appleMusicStyle: true),

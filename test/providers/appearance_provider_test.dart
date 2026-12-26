@@ -1,6 +1,6 @@
-import 'package:flutify_app/models/appearance.dart';
-import 'package:flutify_app/providers/appearance_provider.dart';
-import 'package:flutify_app/services/storage_service.dart';
+import 'package:milad_app/models/appearance.dart';
+import 'package:milad_app/providers/appearance_provider.dart';
+import 'package:milad_app/services/storage_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';

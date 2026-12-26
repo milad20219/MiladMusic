@@ -1,18 +1,18 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutify_app/core/utils/artwork_palette.dart';
-import 'package:flutify_app/main.dart';
-import 'package:flutify_app/models/playlist.dart';
-import 'package:flutify_app/models/track.dart';
-import 'package:flutify_app/services/eme/eme_player.dart';
-import 'package:flutify_app/services/input/mouse_navigation_channel.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/ui/navigation/app_routes.dart';
-import 'package:flutify_app/ui/screens/detail/playlist_detail_screen.dart';
-import 'package:flutify_app/ui/screens/main_shell.dart';
-import 'package:flutify_app/ui/screens/player/full_player_sheet.dart';
-import 'package:flutify_app/ui/screens/player/immersive_lyrics_screen.dart';
+import 'package:milad_app/core/utils/artwork_palette.dart';
+import 'package:milad_app/main.dart';
+import 'package:milad_app/models/playlist.dart';
+import 'package:milad_app/models/track.dart';
+import 'package:milad_app/services/eme/eme_player.dart';
+import 'package:milad_app/services/input/mouse_navigation_channel.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/ui/navigation/app_routes.dart';
+import 'package:milad_app/ui/screens/detail/playlist_detail_screen.dart';
+import 'package:milad_app/ui/screens/main_shell.dart';
+import 'package:milad_app/ui/screens/player/full_player_sheet.dart';
+import 'package:milad_app/ui/screens/player/immersive_lyrics_screen.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -25,7 +25,7 @@ import '../fakes/fake_spotify_api_service.dart';
 
 enum _Overlay { dialog, fullPlayer, immersive, stacked }
 
-const _channel = MethodChannel('flutify/mouse_navigation');
+const _channel = MethodChannel('milad/mouse_navigation');
 
 Future<void> _settle(WidgetTester tester) async {
   // The player and lyrics have continuous animations.
@@ -58,7 +58,7 @@ Future<void> _pumpApp(WidgetTester tester, TargetPlatform platform) async {
   SharedPreferences.setMockInitialValues({});
   final storage = await StorageService.init();
   await tester.pumpWidget(
-    FlutifyApp(
+    MiladApp(
       storageService: storage,
       audioEngine: FakeAudioPlayerService(),
       emePlayer: EmePlayer(),

@@ -9,7 +9,7 @@ import '../../models/track.dart';
 import '../../providers/connect_provider.dart';
 import '../../providers/library_provider.dart';
 import '../../providers/playback_provider.dart';
-import '../../theme/flutify_tokens.dart';
+import '../../theme/milad_tokens.dart';
 import '../../theme/md3e_shapes.dart';
 import '../shell/shell_breakpoints.dart';
 import 'connect/connect_actions.dart';

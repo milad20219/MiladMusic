@@ -1,21 +1,21 @@
 import 'dart:io';
 
-import 'package:flutify_app/core/utils/artwork_palette.dart';
-import 'package:flutify_app/main.dart';
-import 'package:flutify_app/providers/playback_provider.dart';
-import 'package:flutify_app/providers/preferences_provider.dart';
-import 'package:flutify_app/services/eme/eme_player.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/ui/screens/main_shell.dart';
-import 'package:flutify_app/ui/screens/settings/sections/appearance_section.dart';
-import 'package:flutify_app/ui/screens/settings/sections/connect_section.dart';
-import 'package:flutify_app/ui/screens/settings/sections/network_section.dart';
-import 'package:flutify_app/ui/screens/settings/sections/playback_section.dart';
-import 'package:flutify_app/ui/screens/settings/settings_category.dart';
-import 'package:flutify_app/ui/screens/settings/settings_screen.dart';
-import 'package:flutify_app/ui/screens/settings/widgets/account_card.dart';
-import 'package:flutify_app/ui/screens/settings/widgets/device_name_field.dart';
-import 'package:flutify_app/ui/widgets/filter_pill.dart';
+import 'package:milad_app/core/utils/artwork_palette.dart';
+import 'package:milad_app/main.dart';
+import 'package:milad_app/providers/playback_provider.dart';
+import 'package:milad_app/providers/preferences_provider.dart';
+import 'package:milad_app/services/eme/eme_player.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/ui/screens/main_shell.dart';
+import 'package:milad_app/ui/screens/settings/sections/appearance_section.dart';
+import 'package:milad_app/ui/screens/settings/sections/connect_section.dart';
+import 'package:milad_app/ui/screens/settings/sections/network_section.dart';
+import 'package:milad_app/ui/screens/settings/sections/playback_section.dart';
+import 'package:milad_app/ui/screens/settings/settings_category.dart';
+import 'package:milad_app/ui/screens/settings/settings_screen.dart';
+import 'package:milad_app/ui/screens/settings/widgets/account_card.dart';
+import 'package:milad_app/ui/screens/settings/widgets/device_name_field.dart';
+import 'package:milad_app/ui/widgets/filter_pill.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -50,7 +50,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final storage = await StorageService.init();
     await tester.pumpWidget(
-      FlutifyApp(
+      MiladApp(
         storageService: storage,
         audioEngine: audio,
         emePlayer: EmePlayer(),

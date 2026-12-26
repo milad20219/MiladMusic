@@ -27,9 +27,9 @@ class MockCatalog {
   MockCatalog(this.coverServer);
 
   late final SpotifyUser currentUser = SpotifyUser(
-    id: 'flutify_mock_user',
-    displayName: 'Flutify Self-Test',
-    email: 'selftest@flutify.local',
+    id: 'milad_mock_user',
+    displayName: 'Milad Self-Test',
+    email: 'selftest@milad.local',
     product: 'premium',
     country: 'JP',
     images: [_img('avatar_main')],
@@ -302,7 +302,7 @@ class MockCatalog {
       name: 'Daily Discovery Mix',
       uri: 'spotify:playlist:mock_pl_curated',
       description: '精选推荐电台歌单，含全曲目列表',
-      ownerName: 'Flutify Editorial',
+      ownerName: 'Milad Editorial',
       images: [_img('pl_daily')],
       tracks: coreTracks,
       totalTracks: coreTracks.length,
@@ -343,7 +343,7 @@ class MockCatalog {
     id: 'mock_show_01',
     uri: 'spotify:show:mock_show_01',
     name: 'Design & Acoustic Talk',
-    publisher: 'Flutify Studio',
+    publisher: 'Milad Studio',
     description: '围绕音乐工程、界面动效与声音体验的深度对谈播客。',
     images: [_img('pod_show')],
     episodes: episodes,
@@ -623,7 +623,7 @@ class MockCatalog {
         ],
       ),
     ],
-    sources: const ['Flutify Mock Records (Self-Test Catalog)'],
+    sources: const ['Milad Mock Records (Self-Test Catalog)'],
   );
 
   List<ConnectDevice> connectDevices() => const [

@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:flutify_app/services/input/mouse_navigation_channel.dart';
-import 'package:flutify_app/ui/navigation/app_routes.dart';
+import 'package:milad_app/services/input/mouse_navigation_channel.dart';
+import 'package:milad_app/ui/navigation/app_routes.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -10,7 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// which the native side turns into `back` / `forward`, driving the same
 /// content history bridge as the top bar's ‹ ›.
 void main() {
-  const channel = MethodChannel('flutify/mouse_navigation');
+  const channel = MethodChannel('milad/mouse_navigation');
 
   testWidgets('原生 back / forward 驱动内容历史桥', (tester) async {
     if (!Platform.isMacOS) return; // The channel is only registered on macOS

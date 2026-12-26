@@ -16,7 +16,7 @@ import io.flutter.plugin.common.MethodChannel
 import java.lang.ref.WeakReference
 
 /**
- * Super lyrics on other displays (channel `flutify/super_screen`): lists the
+ * Super lyrics on other displays (channel `milad/super_screen`): lists the
  * displays and shows a [SuperScreenMirror] on each one the user turned on.
  *
  * An external display gets a Presentation, the rear display of a Xiaomi phone
@@ -50,7 +50,7 @@ object SuperScreenPlugin {
     fun register(engine: FlutterEngine, activity: MainActivity) {
         this.activity = WeakReference(activity)
         val context = activity.applicationContext
-        val channel = MethodChannel(engine.dartExecutor.binaryMessenger, "flutify/super_screen")
+        val channel = MethodChannel(engine.dartExecutor.binaryMessenger, "milad/super_screen")
         this.channel = channel
         channel.setMethodCallHandler { call, result ->
             when (call.method) {
@@ -196,7 +196,7 @@ object SuperScreenPlugin {
 
     /**
      * HyperOS puts its clock back on the rear display when it dozes. Bring the
-     * lyrics back while Flutify is in front; from the background the system
+     * lyrics back while Milad is in front; from the background the system
      * would refuse the launch anyway.
      */
     private fun watchRear(context: Context) {
@@ -278,7 +278,7 @@ object SuperScreenPlugin {
                 if (channel != null) {
                     channel?.invokeMethod("command", argument)
                 } else if (argument == "exit" && key == RearDisplays.REAR_KEY) {
-                    // Started with adb while Flutify itself isn't running.
+                    // Started with adb while Milad itself isn't running.
                     RearScreenActivity.finishRunning()
                 }
         }

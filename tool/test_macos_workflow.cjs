@@ -26,8 +26,8 @@ test('macOS builds using the validated build label; its tests run as a parallel 
   assert.match(tests, /flutter test --total-shards 2 --shard-index/);
   assert.match(tests, /if: needs\.prepare\.outputs\.run_tests == 'true'/);
   assert.match(macos, /flutter build macos --release/);
-  assert.match(macos, /Flutify-\$\{BUILD_LABEL\}-macos\.zip/);
-  assert.match(macos, /--keepParent build\/macos\/Build\/Products\/Release\/Flutify\.app/);
+  assert.match(macos, /Milad-\$\{BUILD_LABEL\}-macos\.zip/);
+  assert.match(macos, /--keepParent build\/macos\/Build\/Products\/Release\/Milad\.app/);
   assert.match(macos, /name: macos/);
 });
 
@@ -49,5 +49,5 @@ test('release waits for all platforms and includes their packages in checksums',
   assert.match(release, /merge-multiple: true/);
   assert.match(release, /android-universal\.apk macos\.zip linux-x64\.deb linux-x64\.tar\.gz; do/);
   assert.match(release, /-eq 11/);
-  assert.match(release, /sha256sum Flutify-\*/);
+  assert.match(release, /sha256sum Milad-\*/);
 });

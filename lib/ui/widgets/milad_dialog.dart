@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:hyper_glass/hyper_ui.dart' show Pressable;
 import 'package:material_3_expressive/material_3_expressive.dart';
 
-import '../../theme/flutify_tokens.dart';
+import '../../theme/milad_tokens.dart';
 import 'app_button.dart';
 import 'hyper_surface.dart';
 
@@ -21,8 +21,8 @@ import 'hyper_surface.dart';
 /// can't scroll, and whatever exceeds the window (buttons included) gets
 /// clipped. As with [AlertDialog], the title and buttons stay fixed while the
 /// content area shrinks and scrolls when it doesn't fit.
-class FlutifyDialog extends StatelessWidget {
-  const FlutifyDialog({
+class MiladDialog extends StatelessWidget {
+  const MiladDialog({
     super.key,
     required this.title,
     this.icon,

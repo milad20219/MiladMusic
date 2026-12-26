@@ -1,8 +1,8 @@
-import 'package:flutify_app/models/album.dart';
-import 'package:flutify_app/models/artist.dart';
-import 'package:flutify_app/models/image.dart';
-import 'package:flutify_app/models/playlist.dart';
-import 'package:flutify_app/models/track.dart';
+import 'package:milad_app/models/album.dart';
+import 'package:milad_app/models/artist.dart';
+import 'package:milad_app/models/image.dart';
+import 'package:milad_app/models/playlist.dart';
+import 'package:milad_app/models/track.dart';
 
 /// Synthetic catalog for tests only: all data is made up, with no real
 /// account data or probe output.

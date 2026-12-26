@@ -1,4 +1,4 @@
-import 'package:flutify_app/ui/widgets/release_notes_view.dart';
+import 'package:milad_app/ui/widgets/release_notes_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -13,9 +13,9 @@ void main() {
       '> v0.16 已撤回。\r\n'
       '\r\n'
       '## ⚠️ 未实机测试，需测试\r\n'
-      '* v0.16 by @x in https://github.com/is-hp-is-mad/Flutify/pull/38\r\n'
+      '* v0.16 by @x in https://github.com/is-hp-is-mad/Milad/pull/38\r\n'
       '\r\n'
-      '**Full Changelog**: https://github.com/is-hp-is-mad/Flutify/compare/v0.15...v0.16.1';
+      '**Full Changelog**: https://github.com/is-hp-is-mad/Milad/compare/v0.15...v0.16.1';
 
   test('拆分块：段落、标题、列表（含续行与缩进）、引用', () {
     const h = ReleaseNotesBlockKind.heading;
@@ -32,11 +32,11 @@ void main() {
       const ReleaseNotesBlock(h, '⚠️ 未实机测试，需测试', level: 2),
       const ReleaseNotesBlock(
         b,
-        'v0.16 by @x in https://github.com/is-hp-is-mad/Flutify/pull/38',
+        'v0.16 by @x in https://github.com/is-hp-is-mad/Milad/pull/38',
       ),
       const ReleaseNotesBlock(
         ReleaseNotesBlockKind.paragraph,
-        '**Full Changelog**: https://github.com/is-hp-is-mad/Flutify/compare/v0.15...v0.16.1',
+        '**Full Changelog**: https://github.com/is-hp-is-mad/Milad/compare/v0.15...v0.16.1',
       ),
     ]);
   });
@@ -74,7 +74,7 @@ void main() {
       isTrue,
     );
     final link = spans.firstWhere(
-      (s) => s.text == 'https://github.com/is-hp-is-mad/Flutify/pull/38',
+      (s) => s.text == 'https://github.com/is-hp-is-mad/Milad/pull/38',
     );
     expect(link.recognizer, isNotNull);
     // Sentence-ending punctuation is not part of the link
@@ -82,7 +82,7 @@ void main() {
       spans.any(
         (s) =>
             s.text ==
-                'https://github.com/is-hp-is-mad/Flutify/compare/v0.15...v0.16.1' &&
+                'https://github.com/is-hp-is-mad/Milad/compare/v0.15...v0.16.1' &&
             s.recognizer != null,
       ),
       isTrue,

@@ -4,7 +4,7 @@
 const String emePageHtml = r'''
 <!DOCTYPE html>
 <html>
-<head><meta charset="utf-8"><title>Flutify</title></head>
+<head><meta charset="utf-8"><title>Milad</title></head>
 <body>
 <script src="/hls.js"></script>
 <script>

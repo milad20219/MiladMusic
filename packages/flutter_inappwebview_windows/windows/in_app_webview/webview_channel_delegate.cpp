@@ -87,11 +87,11 @@ namespace flutter_inappwebview_plugin
     auto& arguments = std::get<flutter::EncodableMap>(*method_call.arguments());
     auto& methodName = method_call.method_name();
 
-    // Flutify patch: let our own loopback EME page enumerate audio output devices and use
+    // Milad patch: let our own loopback EME page enumerate audio output devices and use
     // HTMLMediaElement.setSinkId. Chromium only exposes output devices once the origin holds the
     // microphone permission; setting the permission *state* does not open any capture device.
     // Restricted to http://127.0.0.1 / http://localhost origins so remote pages never get it.
-    if (string_equals(methodName, "flutifyAllowAudioOutputSelection")) {
+    if (string_equals(methodName, "miladAllowAudioOutputSelection")) {
       auto origin = get_fl_map_value<std::string>(arguments, "origin");
       const bool loopback = origin.rfind("http://127.0.0.1:", 0) == 0 || origin.rfind("http://localhost:", 0) == 0;
       wil::com_ptr<ICoreWebView2_13> webView13;

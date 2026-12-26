@@ -11,7 +11,7 @@ import '../../../../providers/preferences_provider.dart';
 import '../../../../providers/spotify_provider.dart';
 import '../../../../services/lyrics/community_lyrics.dart';
 import '../../../../services/lyrics/lyrics_translation.dart';
-import '../../../../theme/flutify_tokens.dart';
+import '../../../../theme/milad_tokens.dart';
 import '../../../widgets/liquid_glass.dart';
 import '../android_player_scene.dart';
 import 'glass_icon_button.dart';

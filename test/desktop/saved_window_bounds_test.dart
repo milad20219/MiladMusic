@@ -1,4 +1,4 @@
-import 'package:flutify_app/ui/shell/desktop/saved_window_bounds.dart';
+import 'package:milad_app/ui/shell/desktop/saved_window_bounds.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 

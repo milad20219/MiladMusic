@@ -6,7 +6,7 @@ m3u8_path = sys.argv[1] if len(sys.argv) > 1 else r'D:\tmp\hls3.m3u8'
 out_path = sys.argv[2] if len(sys.argv) > 2 else r'D:\tmp\full_audio.mp4'
 text = open(m3u8_path, encoding='utf-8').read()
 
-prefs = json.load(open(os.environ['APPDATA'] + r'\com.flutify.music\flutify_app\shared_preferences.json', encoding='utf-8'))
+prefs = json.load(open(os.environ['APPDATA'] + r'\com.milad.music\milad_app\shared_preferences.json', encoding='utf-8'))
 
 # Parse the EXT-X-MAP and EXT-X-BYTERANGE sequence
 entries = []

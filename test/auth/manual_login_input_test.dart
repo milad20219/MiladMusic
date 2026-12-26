@@ -1,4 +1,4 @@
-import 'package:flutify_app/services/auth/manual_login_input.dart';
+import 'package:milad_app/services/auth/manual_login_input.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

@@ -52,7 +52,7 @@ class TaskbarLyricsPainter {
 
   // Areas of the control bar (client coordinates), for hit testing.
   struct ControlLayout {
-    Gdiplus::Rect info;  // cover + text: tap to open Flutify
+    Gdiplus::Rect info;  // cover + text: tap to open Milad
     Gdiplus::Rect previous;
     Gdiplus::Rect play;
     Gdiplus::Rect next;

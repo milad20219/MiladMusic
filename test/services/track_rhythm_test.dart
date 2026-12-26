@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:flutify_app/services/audio/audio_rhythm.dart';
-import 'package:flutify_app/services/audio/track_rhythm.dart';
+import 'package:milad_app/services/audio/audio_rhythm.dart';
+import 'package:milad_app/services/audio/track_rhythm.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// A 120 bpm track: a beat every 0.5 s, a bar every 2 s, loud from 4 s on.

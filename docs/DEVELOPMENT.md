@@ -1,15 +1,15 @@
-# Flutify 🎵 - Spotify-Style Music Player (Google Material 3 Expressive)
+# Milad 🎵 - Spotify-Style Music Player (Google Material 3 Expressive)
 
-> **当前版本：[最新发布（含 Beta）](https://github.com/is-hp-is-mad/Flutify/releases)** · 支持 Windows x64、Windows ARM64 与 Android；macOS 源码自测见 [MACOS.md](MACOS.md)；Linux 桌面（实验性）见 [LINUX.md](LINUX.md)
+> **当前版本：[最新发布（含 Beta）](https://github.com/is-hp-is-mad/Milad/releases)** · 支持 Windows x64、Windows ARM64 与 Android；macOS 源码自测见 [MACOS.md](MACOS.md)；Linux 桌面（实验性）见 [LINUX.md](LINUX.md)
 >
-> 下载：[Releases](../../releases) 页面。Windows 解压后运行 `Flutify.exe`（需要 WebView2 运行时，Win11 自带）；
+> 下载：[Releases](../../releases) 页面。Windows 解压后运行 `Milad.exe`（需要 WebView2 运行时，Win11 自带）；
 > Android 一般选 `arm64-v8a`，不确定时选 `universal`。
 > 安装包由 GitHub Actions 自动构建（`.github/workflows/build.yml`），支持标签发布与手动指定版本发布。
 >
 > Android 使用 Media3 / 系统 Widevine 原生播放，Windows 播放使用 WebView2；
 > 全曲播放可能遇到 Spotify 的许可证限流（HTTP 429），播放器会自己等一会儿再试，不用重启。
 
-Flutify 是一个采用 **Google Material 3 Expressive (MD3E)** 设计语言打造的高保真 Spotify 风格在线音乐播放器。专为**逆向 Spotify 移动端/桌面端协议与 API** 而设计，提供完整解耦的 API 数据层、真实曲目播放、账号媒体库、歌词同步与播放队列管理。
+Milad 是一个采用 **Google Material 3 Expressive (MD3E)** 设计语言打造的高保真 Spotify 风格在线音乐播放器。专为**逆向 Spotify 移动端/桌面端协议与 API** 而设计，提供完整解耦的 API 数据层、真实曲目播放、账号媒体库、歌词同步与播放队列管理。
 
 ---
 
@@ -85,10 +85,10 @@ Flutify 是一个采用 **Google Material 3 Expressive (MD3E)** 设计语言打�
   - **任务栏歌词（Windows）**：原「任务栏歌词」项目的原生 C++ 重写，嵌在 Win11 任务栏天气小组件右侧（`windows/runner/taskbar_lyrics*.cpp`），
     不需要单独的 exe。当前句大字、下一句小字，切句时上滚（300ms）；放不下时缩小或折成两行；无同步歌词时显示封面 + 歌名 + 播放控制。
     没取到歌词（网络抖动 / 限流）时 10 秒、30 秒、90 秒后各重试一次；App 内歌词页先取到时立即同步到任务栏（`SpotifyProvider.lyricsCached`）。
-    悬停显示上一首 / 播放暂停 / 下一首，点击打开 Flutify，右键菜单「打开 Flutify / 重新获取歌词 / 关闭任务栏歌词」。
+    悬停显示上一首 / 播放暂停 / 下一首，点击打开 Milad，右键菜单「打开 Milad / 重新获取歌词 / 关闭任务栏歌词」。
     它作为第二个系统媒体控制端挂在 `MediaControlsSync` 上（`MultiMediaControls`），因此和 SMTC 一样自动跟随本机 / Connect 远程播放，按键路由也相同。
     窗口跑在独立线程（跨进程子窗口会与 explorer 共享输入队列，不能占用 Flutter 主线程），UIA 定位小组件按钮，explorer 重启后自动重新嵌入。
-    设置 → 播放与歌词 → 任务栏歌词：开关（默认关闭）、文字颜色（自动按任务栏背景取黑 / 白、白、黑、跟随 Flutify 强调色、自定义）、不透明度，顶部带实时预览。
+    设置 → 播放与歌词 → 任务栏歌词：开关（默认关闭）、文字颜色（自动按任务栏背景取黑 / 白、白、黑、跟随 Milad 强调色、自定义）、不透明度，顶部带实时预览。
   - **超级歌词**（电脑与安卓横屏）：全屏大字歌词，参数可调，可以同时显示到其他显示器和小米手机背屏，见 [SUPER_LYRICS.md](SUPER_LYRICS.md)。
   - **播放队列管理器 (Queue)**：与 Spotify 一致的双层队列——"Next in queue"（用户手动添加，优先播放）+ "Next from: 上下文"，两段均支持拖拽排序、滑动删除、点击跳播、一键清空。
   - **播放上下文 (Playback Context)**：记录"正在从哪个歌单 / 专辑 / 艺人 / 搜索播放"，全屏播放器顶部显示「正在播放歌单」等，详情页播放键可在"播放整个上下文 / 暂停 / 继续"间切换。
@@ -122,7 +122,7 @@ Flutify 是一个采用 **Google Material 3 Expressive (MD3E)** 设计语言打�
   - 主题模式（跟随系统 / 浅色 / 深色）、纯黑背景（OLED）；
   - 强调色：7 个预设 + HSV 自定义（十六进制输入），或「跟随封面取色」——强调色随正在播放的封面变化，并自动保证与背景的对比度（WCAG ≥ 3:1）；
   - 液态玻璃模糊强度 / 不透明度（带实时预览）、字号（85% – 130%）、圆角风格（圆润 / 标准 / 方正）、减弱动效（同时尊重系统设置）。
-  - 实现：`AppearanceProvider` 生成主题，主题之外的参数通过 ThemeExtension `FlutifyTokens` 下发（`context.tokens`、`context.motion()`）。
+  - 实现：`AppearanceProvider` 生成主题，主题之外的参数通过 ThemeExtension `MiladTokens` 下发（`context.tokens`、`context.motion()`）。
 * **其他设置项**（全部免费账号可用；非外观偏好统一存在 `AppPreferences`，由 `PreferencesProvider` 持久化，播放类偏好由 `PlaybackProvider` 持有）：
   - 语言：跟随系统 / 简体中文 / 繁體中文 / English / 日本語，切换后同时用新语言重新拉取主页等 Spotify 文案；窄屏或大字号时语言选项可横向滚动；
   - 歌词：字号（80% – 140%）、左对齐 / 居中、其他行模糊强度（可关）、LRCLIB 补全歌词、自动显示源译文及排除语言、全屏歌词默认铺满屏幕还是窗口；
@@ -142,7 +142,7 @@ Flutify 是一个采用 **Google Material 3 Expressive (MD3E)** 设计语言打�
 * **桌面端快捷键**：Space 播放/暂停、Ctrl+←/→ 切歌、Ctrl+↑/↓ 音量、Ctrl+S 随机、Ctrl+R 循环、Ctrl+K / Ctrl+L 聚焦搜索、Alt+←/→ 后退 / 前进、F11 沉浸式歌词、Esc 关闭浮层右栏 / 退出沉浸式歌词。
 * **桌面鼠标交互**：鼠标侧键（后退 / 前进）与顶栏 ‹ ›、Alt+←/→、⌘[ / ⌘] 共用当前 Tab 的内容历史（`main.dart` 根部 `Listener` 捕获 `kBackMouseButton` / `kForwardMouseButton`，经 `AppRoutes.navigateBack / navigateForward` 派发）。
   根级弹窗、全屏播放器或沉浸歌词覆盖主界面时，历史导航回调不执行后退 / 前进；关闭覆盖页面后恢复，保留原内容页和前进栈。
-  macOS 上 Logi Options+ 等驱动会把 MX 系列侧键作为「页面滑动」(swipe) 事件发送，Flutter 引擎不处理：由 `macos/Runner/MainFlutterWindow.swift` 的 `MouseNavigationChannel` 原生监听并消费 swipe，经 `flutify/mouse_navigation` 通道（`services/input/mouse_navigation_channel.dart`）接入同一历史桥；触控板双指左右滑同样生效。
+  macOS 上 Logi Options+ 等驱动会把 MX 系列侧键作为「页面滑动」(swipe) 事件发送，Flutter 引擎不处理：由 `macos/Runner/MainFlutterWindow.swift` 的 `MouseNavigationChannel` 原生监听并消费 swipe，经 `milad/mouse_navigation` 通道（`services/input/mouse_navigation_channel.dart`）接入同一历史桥；触控板双指左右滑同样生效。
   **鼠标指针约定**：可点击控件必须显示手型——自绘 `GestureDetector` 需包 `MouseRegion(cursor: SystemMouseCursors.click)`；`InkWell` / `InkResponse` 需显式传 `mouseCursor`（Material 3 桌面默认 `adaptiveClickable` 是箭头，仅 Web 为手型）；
   Material 按钮 / 菜单 / 弹出菜单 / 分段按钮由 `md3e_theme.dart` 主题统一覆盖为 `WidgetStateMouseCursor.clickable`；禁用态、拖拽把手（grab）、resize 把手与窗口标题栏按钮保持系统惯例。
 
@@ -209,10 +209,10 @@ Flutify 是一个采用 **Google Material 3 Expressive (MD3E)** 设计语言打�
 分层规则、依赖方向和注释 / 格式规范见 [CODE_STANDARDS.md](CODE_STANDARDS.md)。
 
 ```
-d:/Flutify/app/
+d:/Milad/app/
 ├── lib/
-│   ├── app/                              # 组合根：FlutifyApp 创建全部 Provider
-│   │   ├── flutify_app.dart
+│   ├── app/                              # 组合根：MiladApp 创建全部 Provider
+│   │   ├── milad_app.dart
 │   │   └── wiring/                       # 跨功能接线（Connect 远程播放、歌词偏好、代理同步、播放记录、更新后续播）
 │   ├── bootstrap/                        # 启动：构建真实 / 自测服务后启动应用
 │   ├── self_test/                        # 自测版的模拟服务与 E2E 运行器
@@ -266,8 +266,8 @@ d:/Flutify/app/
 │   │   ├── media_controls/               # 系统媒体控制：Windows SMTC（原生通道）/ audio_service（Android、iOS）+ 播放状态同步
 │   │   │                                 #   multi_media_controls.dart：多个控制端合一（SMTC + 任务栏歌词）
 │   │   ├── lyrics/                       # LRCLIB 歌词补全：LRC 解析、文种识别、简繁对照、翻译版过滤、选词、磁盘缓存、合并器
-│   │   ├── super_screen/                 # 超级歌词：显示状态、消息、其他屏幕的原生通道（flutify/super_screen）
-│   │   ├── taskbar_lyrics/               # 任务栏歌词：原生通道（flutify/taskbar_lyrics）与作为媒体控制端的推送逻辑
+│   │   ├── super_screen/                 # 超级歌词：显示状态、消息、其他屏幕的原生通道（milad/super_screen）
+│   │   ├── taskbar_lyrics/               # 任务栏歌词：原生通道（milad/taskbar_lyrics）与作为媒体控制端的推送逻辑
 │   │   ├── downloading_audio_source.dart # 把下载中的音频接到 just_audio（StreamAudioSource）
 │   │   ├── playback_session_store.dart   # 上次播放会话（曲目 / 队列 / 进度）的文件存储
 │   │   ├── library/                      # 媒体库来源：collection 编解码、rootlist 解析、桌面 / Web API 实现
@@ -334,11 +334,11 @@ d:/Flutify/app/
 白色均衡器声波：三条全圆角竖波，中条最高、左右起伏。`tool/brand/generate_logo.py` 是唯一母版，运行 `python tool/brand/generate_logo.py`
 （需要 Pillow）生成：
 
-* `assets/brand/flutify_logo.svg`（矢量母版）、`flutify_glyph.svg`（单色字形）、`flutify_logo_1024.png`
+* `assets/brand/milad_logo.svg`（矢量母版）、`milad_glyph.svg`（单色字形）、`milad_logo_1024.png`
 * `windows/runner/resources/app_icon.ico`（16 – 256 px 共 10 个尺寸）
 * Android 旧版启动图标 `mipmap-*/ic_launcher.png`，以及自适应图标（渐变背景 + 字形前景 + 单色主题图标）
 
-App 内的 `FlutifyMark`（登录页、账号卡片）按同一组比例用 Canvas 绘制，修改几何时两处一起改。
+App 内的 `MiladMark`（登录页、账号卡片）按同一组比例用 Canvas 绘制，修改几何时两处一起改。
 
 ---
 
@@ -346,7 +346,7 @@ App 内的 `FlutifyMark`（登录页、账号卡片）按同一组比例用 Canv
 
 ### 简体、繁体、英文与日语界面（gen-l10n）
 * `MaterialApp` 按偏好选择 `zh-Hans`、`zh-Hant`、`en`、`ja` 或跟随系统（`lib/l10n/app_locale.dart`），注册 Flutter 系统组件本地化代理；系统日语自动匹配 `ja`，系统 `zh-TW` / `zh-HK` / `zh-MO` 解析为繁体，其他不支持的语言回退简体。旧偏好值 `zh` 继续代表简体。
-* 组件内统一使用 `context.l10n.xxx`（`import 'package:flutify_app/l10n/l10n.dart'` 或相对路径）；模型字段到文案的映射（专辑 / 单曲 / 合辑、「正在播放歌单」）放在 `l10n/model_labels.dart`，模型层不含界面语言。
+* 组件内统一使用 `context.l10n.xxx`（`import 'package:milad_app/l10n/l10n.dart'` 或相对路径）；模型字段到文案的映射（专辑 / 单曲 / 合辑、「正在播放歌单」）放在 `l10n/model_labels.dart`，模型层不含界面语言。
 * 服务层 / Provider 不依赖 `BuildContext`，其错误信息在 UI 层转换后再展示。登录页（`ui/screens/auth/`）与账号卡片的文案为直接书写的中文，尚未迁入 ARB。
 * 用词参照 Spotify 中文版：主页 / 搜索 / 音乐库 / 已点赞的歌曲 / 正在播放 / 播放队列 / 歌词 / 随机播放 / 单曲循环 / 添加到歌单 / 关注。
 
@@ -370,7 +370,7 @@ App 内的 `FlutifyMark`（登录页、账号卡片）按同一组比例用 Canv
 
 ### 1. 运行 Windows 桌面端
 ```powershell
-cd d:\Flutify\app
+cd d:\Milad\app
 & "D:\flutter-sdk\3.44.0\flutter\bin\flutter.bat" run -d windows
 ```
 
@@ -381,7 +381,7 @@ sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-
 sudo apt-get install -y libmpv2
 flutter run -d linux
 flutter build linux --release
-tool/package_linux_deb.sh --label v0.13        # 产出 dist/Flutify-<label>-linux-x64.deb
+tool/package_linux_deb.sh --label v0.13        # 产出 dist/Milad-<label>-linux-x64.deb
 ```
 Linux 没有内嵌 WebView：账号登录走系统浏览器 OAuth，全曲播放用一个后台运行的系统 Chrome/Chromium（含 Widevine）通过 CDP 完成，
 一次性「Web 登录」抓取 sp_dc。Canvas 视频封面、分享嵌入、系统媒体控制不可用。细节与已知问题见 [LINUX.md](LINUX.md)。
@@ -422,7 +422,7 @@ Web 播放和桌面数据认证仍是两套身份参数，平台回退、版本�
 离屏渲染审查（不打开任何窗口，在测试环境里按 390×844 手机竖屏深浅色各渲染一遍主要页面，外加桌面右栏歌词与沉浸式歌词；
 图片写入 `build/audit/`，用于人工检查布局）：
 ```powershell
-$env:FLUTIFY_AUDIT='1'; & "D:\flutter-sdk\3.44.0\flutter\bin\flutter.bat" test --update-goldens test/audit; $env:FLUTIFY_AUDIT=$null
+$env:MILAD_AUDIT='1'; & "D:\flutter-sdk\3.44.0\flutter\bin\flutter.bat" test --update-goldens test/audit; $env:MILAD_AUDIT=$null
 ```
 > 测试环境下阴影不做模糊（`debugDisableShadows`），封面下方的实色"台阶"是测试渲染特有的，实机为柔和投影。
 

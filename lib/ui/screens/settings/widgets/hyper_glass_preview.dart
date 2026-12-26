@@ -13,7 +13,7 @@ import 'package:hyper_glass/hyper_ui.dart'
         menuRectFor;
 
 import '../../../../l10n/l10n.dart';
-import '../../../../theme/flutify_tokens.dart';
+import '../../../../theme/milad_tokens.dart';
 
 /// Live preview of Soft glass (Beta) (matching the latest
 /// `render_mode_card.dart` style in `D:\miuiweather`):

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart' show SpringSimulation;
 import 'package:hyper_glass/hyper_ui.dart' show Decelerate, hyperSpring;
 
-import '../../theme/flutify_tokens.dart';
+import '../../theme/milad_tokens.dart';
 import 'hyper_surface.dart';
 
 /// App-wide entry point for dialogs and bottom sheets.
@@ -171,7 +171,7 @@ class _HyperSheetSurface extends StatelessWidget {
   }
 }
 
-/// A [Dialog] with its own content that doesn't go through [FlutifyDialog]:
+/// A [Dialog] with its own content that doesn't go through [MiladDialog]:
 /// with soft glass its background becomes the dialog's color-blended blur.
 class AppDialog extends StatelessWidget {
   final BorderRadius borderRadius;

@@ -30,7 +30,7 @@ import com.miladmusic.app.widget.ui.UpNextLayout
  *   WidgetBridgePlugin decodes it before writing state, and the composition
  *   only peeks.
  */
-abstract class FlutifyGlanceWidget : GlanceAppWidget() {
+abstract class MiladGlanceWidget : GlanceAppWidget() {
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val store = WidgetStateStore.flow(context)
@@ -53,7 +53,7 @@ abstract class FlutifyGlanceWidget : GlanceAppWidget() {
  * default). The class name is kept from phase one so existing instances keep
  * working.
  */
-class NowPlayingWidget : FlutifyGlanceWidget() {
+class NowPlayingWidget : MiladGlanceWidget() {
     override val sizeMode = SizeMode.Responsive(
         setOf(
             DpSize(110.dp, 48.dp), DpSize(180.dp, 48.dp), DpSize(250.dp, 48.dp),
@@ -69,7 +69,7 @@ class NowPlayingWidget : FlutifyGlanceWidget() {
  * Album card (like Spotify's NPV: blurred dominant-color background + large
  * cover + three buttons, 4x2 by default).
  */
-class AlbumCardWidget : FlutifyGlanceWidget() {
+class AlbumCardWidget : MiladGlanceWidget() {
     override val sizeMode = SizeMode.Responsive(
         setOf(DpSize(110.dp, 110.dp), DpSize(250.dp, 110.dp), DpSize(250.dp, 140.dp), DpSize(250.dp, 180.dp)),
     )
@@ -82,7 +82,7 @@ class AlbumCardWidget : FlutifyGlanceWidget() {
  * Square cover (full-bleed cover + gradient-backed text + play button, 2x2 by
  * default).
  */
-class CoverWidget : FlutifyGlanceWidget() {
+class CoverWidget : MiladGlanceWidget() {
     override val sizeMode = SizeMode.Responsive(
         setOf(DpSize(48.dp, 48.dp), DpSize(110.dp, 110.dp), DpSize(180.dp, 180.dp)),
     )
@@ -94,7 +94,7 @@ class CoverWidget : FlutifyGlanceWidget() {
 /**
  * Up next (current track + the next few, tap to play, 4x3 by default).
  */
-class UpNextWidget : FlutifyGlanceWidget() {
+class UpNextWidget : MiladGlanceWidget() {
     override val sizeMode = SizeMode.Responsive(
         // Finer height steps: the list sizes its row count by the step
         // height, so the closer the step is to the real height, the less blank
@@ -122,7 +122,7 @@ class UpNextWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = UpNextWidget()
 }
 
-object FlutifyWidgets {
+object MiladWidgets {
     private val all: List<GlanceAppWidget> by lazy {
         listOf(NowPlayingWidget(), AlbumCardWidget(), CoverWidget(), UpNextWidget())
     }

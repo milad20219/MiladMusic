@@ -2,28 +2,28 @@ import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutify_app/core/utils/artwork_palette.dart';
-import 'package:flutify_app/main.dart';
-import 'package:flutify_app/models/album.dart';
-import 'package:flutify_app/models/appearance.dart';
-import 'package:flutify_app/models/image.dart';
-import 'package:flutify_app/models/playback_context.dart';
-import 'package:flutify_app/models/track.dart';
-import 'package:flutify_app/providers/appearance_provider.dart';
-import 'package:flutify_app/providers/playback_provider.dart';
-import 'package:flutify_app/services/eme/eme_player.dart';
-import 'package:flutify_app/services/spotify_api_service.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/ui/screens/main_shell.dart';
-import 'package:flutify_app/ui/screens/player/full_player_sheet.dart';
-import 'package:flutify_app/ui/screens/player/lyrics/lyrics_view.dart';
-import 'package:flutify_app/ui/screens/player/player_expansion.dart';
-import 'package:flutify_app/ui/screens/player/player_lyrics_motion.dart';
-import 'package:flutify_app/ui/screens/player/queue_list.dart';
-import 'package:flutify_app/ui/screens/player/widgets/swipeable_artwork.dart';
-import 'package:flutify_app/ui/shell/mobile/mobile_bottom_bar.dart';
-import 'package:flutify_app/ui/widgets/marquee_text.dart';
-import 'package:flutify_app/ui/widgets/mini_player.dart';
+import 'package:milad_app/core/utils/artwork_palette.dart';
+import 'package:milad_app/main.dart';
+import 'package:milad_app/models/album.dart';
+import 'package:milad_app/models/appearance.dart';
+import 'package:milad_app/models/image.dart';
+import 'package:milad_app/models/playback_context.dart';
+import 'package:milad_app/models/track.dart';
+import 'package:milad_app/providers/appearance_provider.dart';
+import 'package:milad_app/providers/playback_provider.dart';
+import 'package:milad_app/services/eme/eme_player.dart';
+import 'package:milad_app/services/spotify_api_service.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/ui/screens/main_shell.dart';
+import 'package:milad_app/ui/screens/player/full_player_sheet.dart';
+import 'package:milad_app/ui/screens/player/lyrics/lyrics_view.dart';
+import 'package:milad_app/ui/screens/player/player_expansion.dart';
+import 'package:milad_app/ui/screens/player/player_lyrics_motion.dart';
+import 'package:milad_app/ui/screens/player/queue_list.dart';
+import 'package:milad_app/ui/screens/player/widgets/swipeable_artwork.dart';
+import 'package:milad_app/ui/shell/mobile/mobile_bottom_bar.dart';
+import 'package:milad_app/ui/widgets/marquee_text.dart';
+import 'package:milad_app/ui/widgets/mini_player.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -61,7 +61,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final storage = await StorageService.init();
     await tester.pumpWidget(
-      FlutifyApp(
+      MiladApp(
         storageService: storage,
         audioEngine: FakeAudioPlayerService(),
         emePlayer: EmePlayer(),

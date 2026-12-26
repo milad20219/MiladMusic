@@ -13,7 +13,7 @@ import io.flutter.plugin.common.MethodChannel
  */
 object ScreenAwakePlugin {
     fun register(engine: FlutterEngine, activity: MainActivity) {
-        MethodChannel(engine.dartExecutor.binaryMessenger, "flutify/screen_awake")
+        MethodChannel(engine.dartExecutor.binaryMessenger, "milad/screen_awake")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
                     "setKeepScreenOn" -> {

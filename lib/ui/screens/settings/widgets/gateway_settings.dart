@@ -8,8 +8,8 @@ import '../../../../services/network/network_proxy.dart';
 import '../../../widgets/app_button.dart';
 import '../../../widgets/app_modal.dart';
 import '../../../widgets/app_switch.dart';
-import '../../../widgets/flutify_dialog.dart';
-import '../../../widgets/flutify_progress.dart';
+import '../../../widgets/milad_dialog.dart';
+import '../../../widgets/milad_progress.dart';
 import 'settings_section.dart';
 
 class GatewaySettings extends StatelessWidget {
@@ -71,7 +71,7 @@ class GatewaySettings extends StatelessWidget {
               trailing: proxy?.gatewayChecking == true
                   ? const SizedBox.square(
                       dimension: 20,
-                      child: FlutifySpinner(size: 20),
+                      child: MiladSpinner(size: 20),
                     )
                   : IconButton(
                       tooltip: l10n.settingsGatewayRecheck,
@@ -128,7 +128,7 @@ class _GatewayDialogState extends State<_GatewayDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return FlutifyDialog(
+    return MiladDialog(
       title: l10n.settingsGateway,
       content: Material(
         type: MaterialType.transparency,

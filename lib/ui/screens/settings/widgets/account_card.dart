@@ -4,10 +4,10 @@ import 'package:provider/provider.dart';
 
 import '../../../../l10n/l10n.dart';
 import '../../../../providers/auth_provider.dart';
-import '../../../../theme/flutify_tokens.dart';
+import '../../../../theme/milad_tokens.dart';
 import '../../../widgets/app_button.dart';
 import '../../../widgets/app_modal.dart';
-import '../../../widgets/flutify_dialog.dart';
+import '../../../widgets/milad_dialog.dart';
 import '../../../widgets/user_avatar.dart';
 import '../../auth/login_screen.dart';
 import '../../auth/widgets/milad_mark.dart';
@@ -91,7 +91,7 @@ class _SignedIn extends StatelessWidget {
     final l10n = context.l10n;
     final confirmed = await showAppDialog<bool>(
       context: context,
-      builder: (ctx) => FlutifyDialog(
+      builder: (ctx) => MiladDialog(
         title: l10n.accountSignOutTitle,
         content: Material(
           type: MaterialType.transparency,

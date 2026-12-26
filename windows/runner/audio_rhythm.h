@@ -16,12 +16,12 @@
 //
 // DRM tracks play inside WebView2, and protected media routed through WebAudio
 // comes out silent, so the page itself cannot measure the music. Instead this
-// captures what Flutify itself renders, after decryption and mixing, with
+// captures what Milad itself renders, after decryption and mixing, with
 // process loopback (WASAPI, the "application audio capture" API, Windows 10
 // 2004 or later): only this process and its children (the WebView2 audio
 // service, just_audio) are recorded, never other apps or the microphone.
 //
-// MethodChannel `com.flutify/audio_rhythm` (Dart side:
+// MethodChannel `com.milad/audio_rhythm` (Dart side:
 // lib/services/audio/audio_rhythm.dart):
 //   start() -> bool   starts the capture thread; false when the API is
 //                     missing (older Windows), so Dart keeps the random flow

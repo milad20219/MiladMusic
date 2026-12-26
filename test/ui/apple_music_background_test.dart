@@ -1,13 +1,13 @@
 import 'dart:async';
 
-import 'package:flutify_app/theme/flutify_tokens.dart';
-import 'package:flutify_app/ui/widgets/apple_music_background.dart';
+import 'package:milad_app/theme/milad_tokens.dart';
+import 'package:milad_app/ui/widgets/apple_music_background.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  const channel = MethodChannel('com.flutify/apple_music_background');
+  const channel = MethodChannel('com.milad/apple_music_background');
   final calls = <MethodCall>[];
   setUp(() {
     calls.clear();
@@ -30,7 +30,7 @@ void main() {
     bool dark = true,
   }) => MaterialApp(
     theme: ThemeData(
-      extensions: [FlutifyTokens.fallback.copyWith(powerSaving: powerSaving)],
+      extensions: [MiladTokens.fallback.copyWith(powerSaving: powerSaving)],
     ),
     home: Builder(
       builder: (context) => MediaQuery(

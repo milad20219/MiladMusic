@@ -11,8 +11,8 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutify_app/services/auth/proto_codec.dart';
-import 'package:flutify_app/services/protocol/track_metadata.dart';
+import 'package:milad_app/services/auth/proto_codec.dart';
+import 'package:milad_app/services/protocol/track_metadata.dart';
 import 'package:http/http.dart' as http;
 
 const _ua = 'Spotify/130100234 Win32_x86_64/0 (PC desktop)';
@@ -37,7 +37,7 @@ Future<void> main(List<String> args) async {
   final prefs =
       jsonDecode(
             File(
-              '${Platform.environment['APPDATA']}\\com.flutify.music\\flutify_app\\shared_preferences.json',
+              '${Platform.environment['APPDATA']}\\com.milad.music\\milad_app\\shared_preferences.json',
             ).readAsStringSync(),
           )
           as Map<String, dynamic>;

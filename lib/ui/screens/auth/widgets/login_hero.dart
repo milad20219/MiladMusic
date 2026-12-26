@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
 
-import '../../../../theme/flutify_tokens.dart';
+import '../../../../theme/milad_tokens.dart';
 import 'milad_mark.dart';
 
 /// Sign-in page hero: the brand mark sits on a slowly spinning MD3E

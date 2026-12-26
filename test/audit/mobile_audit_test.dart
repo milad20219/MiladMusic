@@ -2,19 +2,19 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutify_app/core/utils/artwork_palette.dart';
-import 'package:flutify_app/main.dart';
-import 'package:flutify_app/models/lyrics.dart';
-import 'package:flutify_app/models/playback_context.dart';
-import 'package:flutify_app/providers/playback_provider.dart';
-import 'package:flutify_app/services/eme/eme_player.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/ui/navigation/app_routes.dart';
-import 'package:flutify_app/ui/screens/auth/login_screen.dart';
-import 'package:flutify_app/ui/screens/home/home_screen.dart';
-import 'package:flutify_app/ui/screens/main_shell.dart';
-import 'package:flutify_app/ui/screens/settings/settings_screen.dart';
-import 'package:flutify_app/ui/widgets/mini_player.dart';
+import 'package:milad_app/core/utils/artwork_palette.dart';
+import 'package:milad_app/main.dart';
+import 'package:milad_app/models/lyrics.dart';
+import 'package:milad_app/models/playback_context.dart';
+import 'package:milad_app/providers/playback_provider.dart';
+import 'package:milad_app/services/eme/eme_player.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/ui/navigation/app_routes.dart';
+import 'package:milad_app/ui/screens/auth/login_screen.dart';
+import 'package:milad_app/ui/screens/home/home_screen.dart';
+import 'package:milad_app/ui/screens/main_shell.dart';
+import 'package:milad_app/ui/screens/settings/settings_screen.dart';
+import 'package:milad_app/ui/widgets/mini_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -31,11 +31,11 @@ import '../fixtures/sample_catalog.dart';
 /// screen).
 ///
 /// Skipped by default; run when needed:
-///   $env:FLUTIFY_AUDIT='1'; flutter test --update-goldens test/audit
+///   $env:MILAD_AUDIT='1'; flutter test --update-goldens test/audit
 /// Screenshots go to build/audit/ (390×844, iPhone 14 size, one set each
 /// for light and dark) for manual layout review.
 void main() {
-  final enabled = Platform.environment['FLUTIFY_AUDIT'] == '1';
+  final enabled = Platform.environment['MILAD_AUDIT'] == '1';
   const size = Size(390, 844);
   const tracks = [
     SampleCatalog.track1,
@@ -107,7 +107,7 @@ void main() {
         artists: const [SampleCatalog.artistA, SampleCatalog.artistB],
       );
       await tester.pumpWidget(
-        FlutifyApp(
+        MiladApp(
           storageService: storage,
           audioEngine: FakeAudioPlayerService(),
           emePlayer: EmePlayer(),
@@ -230,7 +230,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final storage = await StorageService.init();
     await tester.pumpWidget(
-      FlutifyApp(
+      MiladApp(
         storageService: storage,
         audioEngine: FakeAudioPlayerService(),
         emePlayer: EmePlayer(),
@@ -300,7 +300,7 @@ void main() {
       SharedPreferences.setMockInitialValues({});
       final storage = await StorageService.init();
       await tester.pumpWidget(
-        FlutifyApp(
+        MiladApp(
           storageService: storage,
           audioEngine: FakeAudioPlayerService(),
           emePlayer: EmePlayer(),

@@ -3,11 +3,11 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
-import 'package:flutify_app/models/update_release.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/services/updates/update_downloader.dart';
-import 'package:flutify_app/services/updates/update_installer.dart';
-import 'package:flutify_app/services/updates/update_service.dart';
+import 'package:milad_app/models/update_release.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/services/updates/update_downloader.dart';
+import 'package:milad_app/services/updates/update_installer.dart';
+import 'package:milad_app/services/updates/update_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -38,9 +38,9 @@ void main() {
   late _Installer installer;
   final bytes = utf8.encode('verified update package');
   final digest = sha256.convert(bytes).toString();
-  const name = 'Flutify-v0.07-beta-windows-x64.zip';
+  const name = 'Milad-v0.07-beta-windows-x64.zip';
   const base =
-      'https://github.com/is-hp-is-mad/Flutify/releases/download/v0.07-beta';
+      'https://github.com/is-hp-is-mad/Milad/releases/download/v0.07-beta';
   final release = {
     'tag_name': 'v0.07-beta',
     'body': 'Release changes',
@@ -62,7 +62,7 @@ void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
     storage = await StorageService.init();
-    temporary = await Directory.systemTemp.createTemp('flutify-update-test-');
+    temporary = await Directory.systemTemp.createTemp('milad-update-test-');
     installer = _Installer(
       Directory(p.join(temporary.path, 'missing', 'updates')),
     );
@@ -78,7 +78,7 @@ void main() {
 
   Future<http.Response> respond(http.Request request) async {
     if (request.url.host == 'api.github.com') {
-      expect(request.url.path, '/repos/is-hp-is-mad/Flutify/releases');
+      expect(request.url.path, '/repos/is-hp-is-mad/Milad/releases');
       return http.Response(jsonEncode([release]), 200);
     }
     if (request.url.path.endsWith('/SHA256SUMS.txt')) {

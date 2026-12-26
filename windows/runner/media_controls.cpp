@@ -93,7 +93,7 @@ struct MediaControls::Impl {
 
   Impl(HWND hwnd, flutter::BinaryMessenger* messenger) : window(hwnd) {
     channel = std::make_unique<flutter::MethodChannel<EncodableValue>>(
-        messenger, "flutify/media_controls", &flutter::StandardMethodCodec::GetInstance());
+        messenger, "milad/media_controls", &flutter::StandardMethodCodec::GetInstance());
     channel->SetMethodCallHandler([this](const auto& call, auto result) { OnMethodCall(call, std::move(result)); });
     thumbnail = std::make_unique<TaskbarThumbnail>(window, [this](const char* name) {
       channel->InvokeMethod("button", std::make_unique<EncodableValue>(std::string(name)));

@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/debug_toggles.dart';
 import '../../../../models/lyrics.dart';
-import '../../../../theme/flutify_tokens.dart';
+import '../../../../theme/milad_tokens.dart';
 import 'apple_music_motion.dart';
 
 /// A single lyric line (Apple Music 7.0 `S0` line-by-line mode and the classic

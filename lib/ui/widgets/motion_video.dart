@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../core/platform/flutify_platform.dart';
+import '../../core/platform/milad_platform.dart';
 
 /// Resets the first `baseMediaDecodeTime` of an fMP4
 /// (`moof` -> `traf` -> `tfdt`) to zero.
@@ -74,7 +74,7 @@ Uint8List normalizeFmp4Tfdt(Uint8List bytes) {
 }
 
 /// Plays an MP4 muted and looped (filling the box, center-cropped); all four
-/// platforms use a native texture (`com.flutify/motion_video`):
+/// platforms use a native texture (`com.milad/motion_video`):
 ///
 /// - Android: ExoPlayer hardware-decodes into a Flutter `SurfaceProducer`
 ///   texture;
@@ -105,7 +105,7 @@ class MotionVideo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (FlutifyPlatform.isTest || !active) return placeholder;
+    if (MiladPlatform.isTest || !active) return placeholder;
     final hasBytes = bytes != null && bytes!.isNotEmpty;
     final hasUrl = url != null && url!.startsWith('https://');
     if (!hasBytes && !hasUrl) return placeholder;
@@ -140,7 +140,7 @@ class _TextureMotionVideo extends StatefulWidget {
 class _TextureMotionVideoState extends State<_TextureMotionVideo>
     with WidgetsBindingObserver {
   static const MethodChannel _channel = MethodChannel(
-    'com.flutify/motion_video',
+    'com.milad/motion_video',
   );
   static final Map<int, _TextureMotionVideoState> _live = {};
   static bool _handlerSet = false;

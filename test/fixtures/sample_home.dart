@@ -1,7 +1,7 @@
-import 'package:flutify_app/models/album.dart';
-import 'package:flutify_app/models/artist.dart';
-import 'package:flutify_app/models/home_feed.dart';
-import 'package:flutify_app/models/playlist.dart';
+import 'package:milad_app/models/album.dart';
+import 'package:milad_app/models/artist.dart';
+import 'package:milad_app/models/home_feed.dart';
+import 'package:milad_app/models/playlist.dart';
 
 /// Synthetic home data (all names are made up, no image URLs, no network
 /// requests).

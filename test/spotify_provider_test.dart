@@ -2,22 +2,22 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutify_app/models/lyrics.dart';
-import 'package:flutify_app/models/lyrics_query.dart';
-import 'package:flutify_app/models/lyrics_source.dart';
-import 'package:flutify_app/providers/spotify_provider.dart';
-import 'package:flutify_app/services/lyrics/amll_ttml_source.dart';
-import 'package:flutify_app/services/lyrics/lrclib_client.dart';
-import 'package:flutify_app/services/lyrics/lrclib_lyrics_source.dart';
-import 'package:flutify_app/services/lyrics/lyrics_disk_cache.dart';
-import 'package:flutify_app/services/lyrics/lyrics_resolver.dart';
-import 'package:flutify_app/services/lyrics/netease_client.dart';
-import 'package:flutify_app/services/lyrics/netease_translation_source.dart';
-import 'package:flutify_app/services/lyrics/qq_music_client.dart';
-import 'package:flutify_app/services/lyrics/qq_translation_source.dart';
-import 'package:flutify_app/services/lyrics/smart_lyrics_cache.dart';
-import 'package:flutify_app/services/spotify_api_service.dart';
-import 'package:flutify_app/services/storage_service.dart';
+import 'package:milad_app/models/lyrics.dart';
+import 'package:milad_app/models/lyrics_query.dart';
+import 'package:milad_app/models/lyrics_source.dart';
+import 'package:milad_app/providers/spotify_provider.dart';
+import 'package:milad_app/services/lyrics/amll_ttml_source.dart';
+import 'package:milad_app/services/lyrics/lrclib_client.dart';
+import 'package:milad_app/services/lyrics/lrclib_lyrics_source.dart';
+import 'package:milad_app/services/lyrics/lyrics_disk_cache.dart';
+import 'package:milad_app/services/lyrics/lyrics_resolver.dart';
+import 'package:milad_app/services/lyrics/netease_client.dart';
+import 'package:milad_app/services/lyrics/netease_translation_source.dart';
+import 'package:milad_app/services/lyrics/qq_music_client.dart';
+import 'package:milad_app/services/lyrics/qq_translation_source.dart';
+import 'package:milad_app/services/lyrics/smart_lyrics_cache.dart';
+import 'package:milad_app/services/spotify_api_service.dart';
+import 'package:milad_app/services/storage_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -303,7 +303,7 @@ void main() {
     }
 
     setUp(() {
-      dir = Directory.systemTemp.createTempSync('flutify_bilingual_test');
+      dir = Directory.systemTemp.createTempSync('milad_bilingual_test');
       lrclibCache = LyricsDiskCache(
         Directory('${dir.path}${Platform.pathSeparator}lrc'),
       );
@@ -464,7 +464,7 @@ void main() {
     late Directory dir;
 
     setUp(() {
-      dir = Directory.systemTemp.createTempSync('flutify_provider_smart_');
+      dir = Directory.systemTemp.createTempSync('milad_provider_smart_');
     });
 
     tearDown(() {

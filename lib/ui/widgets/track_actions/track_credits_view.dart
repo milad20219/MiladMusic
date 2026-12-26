@@ -11,7 +11,7 @@ import '../../shell/shell_breakpoints.dart';
 import '../app_button.dart';
 import '../app_modal.dart';
 import '../cover_image.dart';
-import '../flutify_progress.dart';
+import '../milad_progress.dart';
 
 /// `查看制作人员` (show credits): lists contributors grouped by role
 /// (performers, composition and lyrics, production and engineering...) along
@@ -180,7 +180,7 @@ class _TrackCreditsViewState extends State<TrackCreditsView> {
               if (snapshot.connectionState != ConnectionState.done) {
                 return const Padding(
                   padding: EdgeInsets.symmetric(vertical: 48),
-                  child: Center(child: FlutifyLoadingIndicator()),
+                  child: Center(child: MiladLoadingIndicator()),
                 );
               }
               if (snapshot.hasError) {

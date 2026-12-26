@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
-import 'package:flutify_app/services/audio/audio_rhythm.dart';
-import 'package:flutify_app/ui/widgets/rhythm_palette.dart';
+import 'package:milad_app/services/audio/audio_rhythm.dart';
+import 'package:milad_app/ui/widgets/rhythm_palette.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 

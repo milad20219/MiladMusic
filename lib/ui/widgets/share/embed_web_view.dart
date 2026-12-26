@@ -11,7 +11,7 @@ import '../../../models/share_target.dart';
 import '../../../services/auth/auth_constants.dart';
 import '../../../services/eme/eme_player.dart';
 import '../app_button.dart';
-import '../flutify_progress.dart';
+import '../milad_progress.dart';
 import '../route_settled.dart';
 
 /// Loads the official embed page in the system WebView. When unavailable,
@@ -211,7 +211,7 @@ class _EmbedWebViewState extends State<EmbedWebView> {
                   if (!_loaded)
                     const Align(
                       alignment: Alignment.topCenter,
-                      child: FlutifyLinearProgress(),
+                      child: MiladLinearProgress(),
                     ),
                 ],
               ),

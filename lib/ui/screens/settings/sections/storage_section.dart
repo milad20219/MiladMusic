@@ -14,11 +14,11 @@ import '../../../../services/cache/cache_location.dart';
 import '../../../../services/eme/eme_player.dart';
 import '../../../../services/protocol/audio_cache_store.dart';
 import '../../../../services/storage/cache_prefs_store.dart';
-import '../../../../theme/flutify_tokens.dart';
+import '../../../../theme/milad_tokens.dart';
 import '../../../widgets/app_button.dart';
 import '../../../widgets/app_modal.dart';
-import '../../../widgets/flutify_dialog.dart';
-import '../../../widgets/flutify_progress.dart';
+import '../../../widgets/milad_dialog.dart';
+import '../../../widgets/milad_progress.dart';
 import '../../../widgets/toast/app_toast.dart';
 import '../widgets/settings_menu_field.dart';
 import '../widgets/settings_section.dart';
@@ -93,7 +93,7 @@ class _StorageSectionState extends State<StorageSection> {
     final l10n = context.l10n;
     final confirmed = await showAppDialog<bool>(
       context: context,
-      builder: (dialogContext) => FlutifyDialog(
+      builder: (dialogContext) => MiladDialog(
         title: l10n.settingsClearAllCache,
         content: Material(
           type: MaterialType.transparency,
@@ -188,7 +188,7 @@ class _StorageSectionState extends State<StorageSection> {
     final l10n = context.l10n;
     final confirmed = await showAppDialog<bool>(
       context: context,
-      builder: (dialogContext) => FlutifyDialog(
+      builder: (dialogContext) => MiladDialog(
         title: l10n.settingsClearAudioCacheTitle,
         content: Material(
           type: MaterialType.transparency,
@@ -278,7 +278,7 @@ class _StorageSectionState extends State<StorageSection> {
             trailing: _clearing
                 ? const SizedBox.square(
                     dimension: 20,
-                    child: FlutifySpinner(size: 20),
+                    child: MiladSpinner(size: 20),
                   )
                 : const Icon(Icons.cleaning_services_rounded),
             onTap: _clearing ? null : () => _clearAll(location),
@@ -313,7 +313,7 @@ class _StorageSectionState extends State<StorageSection> {
             trailing: _clearing
                 ? const SizedBox.square(
                     dimension: 20,
-                    child: FlutifySpinner(size: 20),
+                    child: MiladSpinner(size: 20),
                   )
                 : Icon(
                     Icons.delete_sweep_rounded,
@@ -371,7 +371,7 @@ class _LocationDialogState extends State<_LocationDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return FlutifyDialog(
+    return MiladDialog(
       title: l10n.settingsCacheLocation,
       content: Material(
         type: MaterialType.transparency,
@@ -535,7 +535,7 @@ class _UsageBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    return FlutifyLinearProgress(
+    return MiladLinearProgress(
       value: fraction,
       thickness: 6,
       trackColor: colorScheme.surfaceContainerHighest,

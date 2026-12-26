@@ -92,7 +92,7 @@ class RenderE2EReportTest(unittest.TestCase):
             metrics, report = sut.load_e2e_data(out_dir)
             md = sut.render_summary_markdown(out_dir, metrics, report)
             text = md.read_text(encoding="utf-8")
-            self.assertIn("Flutify Self-Test E2E Report — WINDOWS", text)
+            self.assertIn("Milad Self-Test E2E Report — WINDOWS", text)
             self.assertIn("PASS", text)
             self.assertIn("`home_feed`", text)
             self.assertIn("`themes_matrix`", text)
@@ -135,7 +135,7 @@ class RenderE2EReportTest(unittest.TestCase):
             self.assertEqual(png.read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
 
             text = md.read_text(encoding="utf-8")
-            self.assertIn("Flutify Self-Test E2E Report — WINDOWS", text)
+            self.assertIn("Milad Self-Test E2E Report — WINDOWS", text)
             self.assertIn("PASS", text)
 
     @unittest.skipUnless(sut.HAS_MATPLOTLIB, "Requires matplotlib")

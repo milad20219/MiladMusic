@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hyper_glass/hyper_ui.dart' show HySegmented;
 
-import '../../../../theme/flutify_tokens.dart';
+import '../../../../theme/milad_tokens.dart';
 
 /// iOS-style segmented control: a recessed track + a raised sliding thumb.
 ///

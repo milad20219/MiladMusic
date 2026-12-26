@@ -10,7 +10,7 @@ import 'package:hyper_glass/hyper_glass.dart' show ViewShadow;
 import '../../../core/debug_toggles.dart';
 import '../../../core/perf_flags.dart';
 import '../../../core/utils/frame_stats.dart';
-import '../../../theme/flutify_tokens.dart';
+import '../../../theme/milad_tokens.dart';
 import '../../shell/desktop/desktop_window.dart';
 import '../freeze_when_covered.dart';
 

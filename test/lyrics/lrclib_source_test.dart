@@ -1,12 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutify_app/models/lyrics.dart';
-import 'package:flutify_app/models/lyrics_query.dart';
-import 'package:flutify_app/services/lyrics/lrclib_client.dart';
-import 'package:flutify_app/services/lyrics/lrclib_lyrics_source.dart';
-import 'package:flutify_app/services/lyrics/lyrics_disk_cache.dart';
-import 'package:flutify_app/services/lyrics/lyrics_resolver.dart';
+import 'package:milad_app/models/lyrics.dart';
+import 'package:milad_app/models/lyrics_query.dart';
+import 'package:milad_app/services/lyrics/lrclib_client.dart';
+import 'package:milad_app/services/lyrics/lrclib_lyrics_source.dart';
+import 'package:milad_app/services/lyrics/lyrics_disk_cache.dart';
+import 'package:milad_app/services/lyrics/lyrics_resolver.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -103,7 +103,7 @@ void main() {
 
   group('LrclibLyricsSource', () {
     late Directory dir;
-    setUp(() => dir = Directory.systemTemp.createTempSync('flutify_lrc_test'));
+    setUp(() => dir = Directory.systemTemp.createTempSync('milad_lrc_test'));
     tearDown(() => dir.deleteSync(recursive: true));
 
     test('命中后写入磁盘缓存，下次不再请求', () async {

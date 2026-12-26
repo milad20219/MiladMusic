@@ -1,14 +1,14 @@
 import 'dart:async';
 
-import 'package:flutify_app/l10n/app_localizations.dart';
-import 'package:flutify_app/models/artist.dart';
-import 'package:flutify_app/models/connect_cluster.dart';
-import 'package:flutify_app/models/playback_context.dart';
-import 'package:flutify_app/models/track.dart';
-import 'package:flutify_app/providers/connect_provider.dart';
-import 'package:flutify_app/services/connect/connect_service.dart';
-import 'package:flutify_app/ui/screens/player/player_scene_chrome.dart';
-import 'package:flutify_app/ui/widgets/marquee_text.dart';
+import 'package:milad_app/l10n/app_localizations.dart';
+import 'package:milad_app/models/artist.dart';
+import 'package:milad_app/models/connect_cluster.dart';
+import 'package:milad_app/models/playback_context.dart';
+import 'package:milad_app/models/track.dart';
+import 'package:milad_app/providers/connect_provider.dart';
+import 'package:milad_app/services/connect/connect_service.dart';
+import 'package:milad_app/ui/screens/player/player_scene_chrome.dart';
+import 'package:milad_app/ui/widgets/marquee_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

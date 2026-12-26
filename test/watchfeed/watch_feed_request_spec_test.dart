@@ -1,13 +1,13 @@
 import 'dart:typed_data';
 
-import 'package:flutify_app/services/watchfeed/watch_feed_request_spec.dart';
-import 'package:flutify_app/services/watchfeed/watch_feed_service.dart';
+import 'package:milad_app/services/watchfeed/watch_feed_request_spec.dart';
+import 'package:milad_app/services/watchfeed/watch_feed_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/proto_tree.dart';
 
 /// The feed response parsing cases have moved to Rust:
-/// `rust/flutify_core/src/watchfeed_backend_tests.rs`.
+/// `rust/milad_core/src/watchfeed_backend_tests.rs`.
 void main() {
   group('feed URI → 请求', () {
     test('discovery-feed：id 为 entity，query 进 parameters，/ 还原为 :', () {

@@ -382,7 +382,7 @@ class _SearchSortRow extends StatelessWidget {
             ),
             const Spacer(),
           ],
-          FlutifyPopupMenuButton<LibrarySort>(
+          MiladPopupMenuButton<LibrarySort>(
             tooltip: '',
             initialValue: sort,
             onSelected: onSortChanged,

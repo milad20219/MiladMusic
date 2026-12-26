@@ -13,9 +13,9 @@
 class TaskbarLyricsWindow;
 
 // Taskbar lyrics (the native part of the former `任务栏歌词` project, merged
-// into Flutify).
+// into Milad).
 //
-// MethodChannel `flutify/taskbar_lyrics` (Dart side: lib/services/taskbar_lyrics/taskbar_lyrics_channel.dart):
+// MethodChannel `milad/taskbar_lyrics` (Dart side: lib/services/taskbar_lyrics/taskbar_lyrics_channel.dart):
 //   Dart → native: setEnabled(bool),
 //               setStyle({mode, custom, accentOnDark, accentOnLight, opacity, labels{open, refetch, disable}}),
 //               setTrack({title, artist} | null), setArt(Uint8List | null),

@@ -3,8 +3,8 @@
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:flutify_app/theme/flutify_tokens.dart';
-import 'package:flutify_app/ui/widgets/liquid_glass.dart';
+import 'package:milad_app/theme/milad_tokens.dart';
+import 'package:milad_app/ui/widgets/liquid_glass.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -27,7 +27,7 @@ Future<Uint8List> _chip(WidgetTester tester, double x) async {
       theme: ThemeData(
         brightness: Brightness.dark,
         extensions: const [
-          FlutifyTokens(
+          MiladTokens(
             accent: Color(0xff277af7),
             onAccent: Colors.white,
             glassSigma: 20,

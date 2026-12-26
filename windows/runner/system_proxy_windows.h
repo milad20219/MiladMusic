@@ -8,7 +8,7 @@
 #include <memory>
 
 /// Channel that resolves the Windows system proxy auto-config (PAC /
-/// auto-detect) (MethodChannel `flutify/system_proxy`, same name as the macOS
+/// auto-detect) (MethodChannel `milad/system_proxy`, same name as the macOS
 /// channel).
 ///
 /// The static proxy (registry ProxyEnable / ProxyServer) is read on the Dart

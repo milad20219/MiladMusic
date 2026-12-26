@@ -3,30 +3,30 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutify_app/core/rust_core.dart';
-import 'package:flutify_app/models/app_preferences.dart';
-import 'package:flutify_app/models/lyrics.dart';
-import 'package:flutify_app/models/lyrics_query.dart';
-import 'package:flutify_app/models/track.dart';
-import 'package:flutify_app/providers/spotify_provider.dart';
-import 'package:flutify_app/services/lyric_bridge/lyric_bridge_channel.dart';
-import 'package:flutify_app/services/lyric_bridge/lyric_metadata_controls.dart';
-import 'package:flutify_app/services/lyrics/amll_ttml_source.dart';
-import 'package:flutify_app/services/lyrics/lrc_parser.dart';
-import 'package:flutify_app/services/lyrics/lrclib_client.dart';
-import 'package:flutify_app/services/lyrics/lrclib_lyrics_source.dart';
-import 'package:flutify_app/services/lyrics/lyrics_disk_cache.dart';
-import 'package:flutify_app/services/lyrics/lyrics_resolver.dart';
-import 'package:flutify_app/services/lyrics/netease_client.dart';
-import 'package:flutify_app/services/lyrics/netease_translation_source.dart';
-import 'package:flutify_app/services/lyrics/qq_music_client.dart';
-import 'package:flutify_app/services/lyrics/qq_translation_source.dart';
-import 'package:flutify_app/services/media_controls/system_media_controls.dart';
-import 'package:flutify_app/services/spotify_api_service.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/services/taskbar_lyrics/taskbar_lyrics_channel.dart';
-import 'package:flutify_app/services/taskbar_lyrics/taskbar_lyrics_controls.dart';
-import 'package:flutify_app/src/rust/api/lyrics.dart' as rust;
+import 'package:milad_app/core/rust_core.dart';
+import 'package:milad_app/models/app_preferences.dart';
+import 'package:milad_app/models/lyrics.dart';
+import 'package:milad_app/models/lyrics_query.dart';
+import 'package:milad_app/models/track.dart';
+import 'package:milad_app/providers/spotify_provider.dart';
+import 'package:milad_app/services/lyric_bridge/lyric_bridge_channel.dart';
+import 'package:milad_app/services/lyric_bridge/lyric_metadata_controls.dart';
+import 'package:milad_app/services/lyrics/amll_ttml_source.dart';
+import 'package:milad_app/services/lyrics/lrc_parser.dart';
+import 'package:milad_app/services/lyrics/lrclib_client.dart';
+import 'package:milad_app/services/lyrics/lrclib_lyrics_source.dart';
+import 'package:milad_app/services/lyrics/lyrics_disk_cache.dart';
+import 'package:milad_app/services/lyrics/lyrics_resolver.dart';
+import 'package:milad_app/services/lyrics/netease_client.dart';
+import 'package:milad_app/services/lyrics/netease_translation_source.dart';
+import 'package:milad_app/services/lyrics/qq_music_client.dart';
+import 'package:milad_app/services/lyrics/qq_translation_source.dart';
+import 'package:milad_app/services/media_controls/system_media_controls.dart';
+import 'package:milad_app/services/spotify_api_service.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/services/taskbar_lyrics/taskbar_lyrics_channel.dart';
+import 'package:milad_app/services/taskbar_lyrics/taskbar_lyrics_controls.dart';
+import 'package:milad_app/src/rust/api/lyrics.dart' as rust;
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
     show ExternalLibrary;
 import 'package:flutter_test/flutter_test.dart';
@@ -242,7 +242,7 @@ void main() {
   late LyricsDiskCache cache;
 
   setUp(() {
-    dir = Directory.systemTemp.createTempSync('flutify_rich_sources_test');
+    dir = Directory.systemTemp.createTempSync('milad_rich_sources_test');
     cache = LyricsDiskCache(dir);
   });
   tearDown(() => dir.deleteSync(recursive: true));
@@ -426,10 +426,10 @@ void main() {
       () async {
         final dylib = File(
           Platform.isMacOS
-              ? 'rust/flutify_core/target/release/librust_lib_flutify.dylib'
+              ? 'rust/milad_core/target/release/librust_lib_milad.dylib'
               : Platform.isWindows
-              ? 'rust/flutify_core/target/release/rust_lib_flutify.dll'
-              : 'rust/flutify_core/target/release/librust_lib_flutify.so',
+              ? 'rust/milad_core/target/release/rust_lib_milad.dll'
+              : 'rust/milad_core/target/release/librust_lib_milad.so',
         );
         if (!dylib.existsSync()) return;
         await RustCore.initialize(
@@ -439,7 +439,7 @@ void main() {
         final fixture =
             jsonDecode(
                   File(
-                    'rust/flutify_core/tests/fixtures/qq_qrc_lemon.json',
+                    'rust/milad_core/tests/fixtures/qq_qrc_lemon.json',
                   ).readAsStringSync(),
                 )
                 as Map<String, dynamic>;

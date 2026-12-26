@@ -1,4 +1,4 @@
-# hyper_glass（Flutify 内置）
+# hyper_glass（Milad 内置）
 
 来源：`D:\miuiweather\flutter\hyper_showcase\packages\hyper_glass`（2026-11-01 初次同步，2026-11-08 对齐 2026-11-07 Debug 编译版）。旧来源 `flutter/hyper_glass` 已停止更新。上游规则看它旁边的 `PORTING.md`（第 4 节使用规则、第 7 节内存规则）。
 
@@ -46,9 +46,9 @@
 ### `lib/src/hyper_glass_renderer.dart`
 
 8. `shared()` / `ready`：全进程一个渲染器（上游的 `ready` 每次新建）。
-9. `_loadPrograms` 逐个加载并写耗时日志（`debugPrint`，Flutify 转存到日志文件）。
+9. `_loadPrograms` 逐个加载并写耗时日志（`debugPrint`，Milad 转存到日志文件）。
 10. `_warmUp`（Skia）：滤镜可融合时不预热 LM 下采样 / 模糊 / 上采样，这条路径用不到。
-11. `warmOnscreen` 不预热按压光：Flutify 没用它。
+11. `warmOnscreen` 不预热按压光：Milad 没用它。
 12. `canFuse(filter)`、`paintBloom(...)`：后者给场景外的 `HyperBlendSurface` 画 Bloom（Impeller 走离屏，与 `_paintOverlays` 同样的原因）。
 12.1 `paintBloom` 的缓存（Impeller）：新画的描边先进最多 3 张的候选，再被要一次才进缓存，尺寸 / 不透明度动画只在候选里轮换；缓存按 12 张和约 600 万像素双重封顶，从最久没用的淘汰。`clearCaches()` 清空描边与 SDF 缓存，`shared()` 装上的观察者在系统内存吃紧和应用退到后台（`paused`）时调用。淘汰和清空都经 `deferDispose`。
 
@@ -59,7 +59,7 @@
 
 ### `lib/src/ui/bottom_bar.dart`
 
-- `HyperBottomBar.surface`：由宿主画胶囊表面（`HyperBlendSurface`），此时不再自己定位到父组件底部。Flutify 的底栏不在场景里。
+- `HyperBottomBar.surface`：由宿主画胶囊表面（`HyperBlendSurface`），此时不再自己定位到父组件底部。Milad 的底栏不在场景里。
 - 胶囊可拖动：跟手移动，松手落到最近一项。上游的 PORTING 记着这项未做。
 
 ### shader
@@ -73,4 +73,4 @@
 - `ArcMenu` 收起时内容模糊到 30dp：动画里 sigma 连续变化，Skia 每种强度都要现编译程序。`HyperMenuRoute` 不做；设置页预览用的是 `ArcMenu` 本身，保留。
 - `lib/src/morph_menu.dart` 已删。上游查明按钮变形只对应 `TransformAnimation`，下拉菜单是 `ArcAnimation`。
 
-`hyper_ui.dart` 的控件（`HyperBottomBar`、`HyperDialogButton`、`FloatSurface` 等）随包同步，Flutify 目前只用到 `Hy`、`ArcMotion`、`ArcMenu`、`menuRectFor`、`HyperTheme`。
+`hyper_ui.dart` 的控件（`HyperBottomBar`、`HyperDialogButton`、`FloatSurface` 等）随包同步，Milad 目前只用到 `Hy`、`ArcMotion`、`ArcMenu`、`menuRectFor`、`HyperTheme`。

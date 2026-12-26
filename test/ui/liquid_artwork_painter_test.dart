@@ -1,8 +1,8 @@
 import 'dart:ui' as ui;
 
-import 'package:flutify_app/services/audio/audio_rhythm.dart';
-import 'package:flutify_app/ui/widgets/liquid_artwork_painter.dart';
-import 'package:flutify_app/ui/widgets/rhythm_palette.dart';
+import 'package:milad_app/services/audio/audio_rhythm.dart';
+import 'package:milad_app/ui/widgets/liquid_artwork_painter.dart';
+import 'package:milad_app/ui/widgets/rhythm_palette.dart';
 import 'package:flutter/animation.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';

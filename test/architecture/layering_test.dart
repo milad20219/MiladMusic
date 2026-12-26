@@ -55,7 +55,7 @@ final _directive = RegExp(
   multiLine: true,
 );
 
-const _package = 'package:flutify_app/';
+const _package = 'package:milad_app/';
 
 /// The lib/ layer a lib-relative path belongs to, or null for lib/main.dart.
 String? _layerOf(String libPath) {

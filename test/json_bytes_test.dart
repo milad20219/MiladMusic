@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:flutify_app/core/utils/json_bytes.dart';
+import 'package:milad_app/core/utils/json_bytes.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

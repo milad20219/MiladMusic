@@ -409,7 +409,7 @@ mod tests {
     fn segmented_file_download_matches_and_reports_contiguous_progress() {
         let data = body(10_000);
         let url = serve(data.clone(), true, Arc::new(AtomicUsize::new(0)));
-        let path = std::env::temp_dir().join(format!("flutify_seg_{}.bin", std::process::id()));
+        let path = std::env::temp_dir().join(format!("milad_seg_{}.bin", std::process::id()));
         let (emit, events) = collect();
         block(download_to_file(
             FileDownloadOptions {
@@ -439,7 +439,7 @@ mod tests {
     fn file_download_without_range_support_falls_back_to_single_stream() {
         let data = body(5000);
         let url = serve(data.clone(), false, Arc::new(AtomicUsize::new(0)));
-        let path = std::env::temp_dir().join(format!("flutify_full_{}.bin", std::process::id()));
+        let path = std::env::temp_dir().join(format!("milad_full_{}.bin", std::process::id()));
         let (emit, events) = collect();
         block(download_to_file(
             FileDownloadOptions {

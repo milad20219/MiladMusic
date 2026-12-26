@@ -47,27 +47,27 @@ void _onMouseNavigation(PointerDownEvent event) {
 
 /// The themed [MaterialApp] at the root of the widget tree.
 ///
-/// It reads appearance and language from the providers that [FlutifyApp]
+/// It reads appearance and language from the providers that [MiladApp]
 /// installs above it, and hosts the app-wide bindings (taskbar lyrics, lyric
 /// bridge, window frame, update and playlist-sync prompts).
-class FlutifyMaterialApp extends StatefulWidget {
+class MiladMaterialApp extends StatefulWidget {
   /// Optional external driver, such as the self-test E2E runner.
   final AppAutomation? automation;
 
   /// Whether to open the onboarding flow after sign-in (when not done yet).
   final bool showOnboarding;
 
-  const FlutifyMaterialApp({
+  const MiladMaterialApp({
     super.key,
     this.automation,
     this.showOnboarding = false,
   });
 
   @override
-  State<FlutifyMaterialApp> createState() => _FlutifyMaterialAppState();
+  State<MiladMaterialApp> createState() => _MiladMaterialAppState();
 }
 
-class _FlutifyMaterialAppState extends State<FlutifyMaterialApp> {
+class _MiladMaterialAppState extends State<MiladMaterialApp> {
   /// Watches pop transitions on the root navigator: pages frozen while covered
   /// by a modal ([FreezeWhenCovered]) stay frozen only during the modal's exit
   /// animation and resume live painting as soon as it ends.
@@ -95,7 +95,7 @@ class _FlutifyMaterialAppState extends State<FlutifyMaterialApp> {
     );
 
     return MaterialApp(
-      title: 'Flutify',
+      title: 'Milad',
       debugShowCheckedModeBanner: false,
       showPerformanceOverlay: PerfFlags.overlay,
       scrollBehavior: settings.glassMaterial == GlassMaterial.hyper

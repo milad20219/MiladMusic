@@ -52,7 +52,7 @@ migrate_working_dir/
 /coverage/
 
 # Runtime caches and browser profiles beside a locally launched executable
-FlutifyCache/
+MiladCache/
 *.WebView2/
 
 # Symbolication related

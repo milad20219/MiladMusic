@@ -1,9 +1,9 @@
-import 'package:flutify_app/models/album.dart';
-import 'package:flutify_app/models/artist.dart';
-import 'package:flutify_app/models/editable_playlist.dart';
-import 'package:flutify_app/models/playlist.dart';
-import 'package:flutify_app/models/track.dart';
-import 'package:flutify_app/services/library/library_source.dart';
+import 'package:milad_app/models/album.dart';
+import 'package:milad_app/models/artist.dart';
+import 'package:milad_app/models/editable_playlist.dart';
+import 'package:milad_app/models/playlist.dart';
+import 'package:milad_app/models/track.dart';
+import 'package:milad_app/services/library/library_source.dart';
 
 /// In-memory [LibrarySource]: simulates the account library, records write
 /// calls, and can inject read / write failures.

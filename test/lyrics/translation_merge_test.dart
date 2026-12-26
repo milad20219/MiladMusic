@@ -1,5 +1,5 @@
-import 'package:flutify_app/services/lyrics/lrc_parser.dart';
-import 'package:flutify_app/services/lyrics/translation_merge.dart';
+import 'package:milad_app/services/lyrics/lrc_parser.dart';
+import 'package:milad_app/services/lyrics/translation_merge.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Splitting bilingual LRC: original + translation at the same timestamp

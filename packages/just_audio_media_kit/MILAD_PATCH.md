@@ -1,4 +1,4 @@
-# Flutify 本地补丁
+# Milad 本地补丁
 
 基于 just_audio_media_kit 2.1.0（public domain）。只增加了输出设备选择，其余保持上游原样：
 

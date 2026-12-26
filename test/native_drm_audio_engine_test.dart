@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutify_app/services/audio/audio_engine.dart';
-import 'package:flutify_app/services/eme/eme_player.dart';
-import 'package:flutify_app/services/eme/native_drm_audio_engine.dart';
-import 'package:flutify_app/services/eme/native_drm_player.dart';
+import 'package:milad_app/services/audio/audio_engine.dart';
+import 'package:milad_app/services/eme/eme_player.dart';
+import 'package:milad_app/services/eme/native_drm_audio_engine.dart';
+import 'package:milad_app/services/eme/native_drm_player.dart';
 import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -39,8 +39,8 @@ class _Server implements EmePlayer {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const methods = MethodChannel('flutify/native_drm');
-  const events = MethodChannel('flutify/native_drm/events');
+  const methods = MethodChannel('milad/native_drm');
+  const events = MethodChannel('milad/native_drm/events');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   late _Server server;

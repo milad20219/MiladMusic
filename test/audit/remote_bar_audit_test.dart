@@ -1,14 +1,14 @@
 import 'dart:io';
 
-import 'package:flutify_app/l10n/app_localizations.dart';
-import 'package:flutify_app/providers/connect_provider.dart';
-import 'package:flutify_app/providers/library_provider.dart';
-import 'package:flutify_app/providers/playback_provider.dart';
-import 'package:flutify_app/providers/spotify_provider.dart';
-import 'package:flutify_app/services/connect/connect_service.dart';
-import 'package:flutify_app/services/spotify_api_service.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/ui/widgets/desktop_player_bar.dart';
+import 'package:milad_app/l10n/app_localizations.dart';
+import 'package:milad_app/providers/connect_provider.dart';
+import 'package:milad_app/providers/library_provider.dart';
+import 'package:milad_app/providers/playback_provider.dart';
+import 'package:milad_app/providers/spotify_provider.dart';
+import 'package:milad_app/services/connect/connect_service.dart';
+import 'package:milad_app/services/spotify_api_service.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/ui/widgets/desktop_player_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
@@ -21,11 +21,11 @@ import '../ui/connect_ui_test.dart' show FakeConnectService, syntheticCluster;
 /// attached strip).
 ///
 /// Skipped by default; run when needed:
-///   $env:FLUTIFY_AUDIT='1'; flutter test --update-goldens test/audit/remote_bar_audit_test.dart
+///   $env:MILAD_AUDIT='1'; flutter test --update-goldens test/audit/remote_bar_audit_test.dart
 /// Screenshot goes to build/audit/remote_bar.png for manual review of the
 /// corner radii where they join.
 void main() {
-  final enabled = Platform.environment['FLUTIFY_AUDIT'] == '1';
+  final enabled = Platform.environment['MILAD_AUDIT'] == '1';
 
   testWidgets('remote bar audit', skip: !enabled, (tester) async {
     tester.view.physicalSize = const Size(1280, 400);

@@ -1,13 +1,13 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:flutify_app/models/proxy_mode.dart';
-import 'package:flutify_app/models/spotify_gateway.dart';
-import 'package:flutify_app/services/network/http2_client.dart';
-import 'package:flutify_app/services/network/network_proxy.dart';
-import 'package:flutify_app/services/network/proxy_endpoint.dart';
-import 'package:flutify_app/services/network/system_proxy.dart';
-import 'package:flutify_app/src/rust/api/protocol.dart' as rust;
+import 'package:milad_app/models/proxy_mode.dart';
+import 'package:milad_app/models/spotify_gateway.dart';
+import 'package:milad_app/services/network/http2_client.dart';
+import 'package:milad_app/services/network/network_proxy.dart';
+import 'package:milad_app/services/network/proxy_endpoint.dart';
+import 'package:milad_app/services/network/system_proxy.dart';
+import 'package:milad_app/src/rust/api/protocol.dart' as rust;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';

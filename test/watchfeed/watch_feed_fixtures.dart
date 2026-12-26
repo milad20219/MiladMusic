@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:flutify_app/services/auth/proto_codec.dart';
+import 'package:milad_app/services/auth/proto_codec.dart';
 
 /// Watch Feed responses assembled by hand from the official field numbers
 /// (same structure as observed live, with synthetic content).

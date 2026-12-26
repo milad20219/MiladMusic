@@ -19,7 +19,7 @@ import '../../../../providers/playback_provider.dart';
 import '../../../../providers/preferences_provider.dart';
 import '../../../../providers/spotify_provider.dart';
 import '../../../../services/lyrics/lyrics_translation.dart';
-import '../../../../theme/flutify_tokens.dart';
+import '../../../../theme/milad_tokens.dart';
 import '../../../widgets/connect/connect_actions.dart';
 import '../../../widgets/empty_state.dart';
 import '../../../widgets/liquid_artwork_background.dart';

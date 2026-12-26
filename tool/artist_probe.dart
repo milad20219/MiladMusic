@@ -2,8 +2,8 @@
 // matched.
 import 'dart:io';
 
-import 'package:flutify_app/services/lyrics/artist_match.dart';
-import 'package:flutify_app/services/lyrics/lyric_script.dart';
+import 'package:milad_app/services/lyrics/artist_match.dart';
+import 'package:milad_app/services/lyrics/lyric_script.dart';
 
 void main() {
   stdout.writeln("detectLang('OAO') = ${detectLang('OAO')}");

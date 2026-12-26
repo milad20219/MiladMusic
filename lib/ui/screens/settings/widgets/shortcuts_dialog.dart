@@ -5,13 +5,13 @@ import 'package:provider/provider.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../models/shortcut_settings.dart';
 import '../../../../providers/preferences_provider.dart';
-import '../../../../theme/flutify_tokens.dart';
+import '../../../../theme/milad_tokens.dart';
 import '../../../shell/desktop/desktop_integration.dart';
 import '../../../shell/desktop/desktop_window.dart';
 import '../../../widgets/app_button.dart';
 import '../../../widgets/app_modal.dart';
 import '../../../widgets/app_switch.dart';
-import '../../../widgets/flutify_dialog.dart';
+import '../../../widgets/milad_dialog.dart';
 import '../../../widgets/keyboard_shortcuts.dart';
 import '../../../widgets/track_menu.dart';
 
@@ -200,7 +200,7 @@ class _ShortcutsDialogState extends State<ShortcutsDialog> {
     final muted = theme.textTheme.bodySmall?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
-    return FlutifyDialog(
+    return MiladDialog(
       title: l10n.settingsShortcuts,
       content: Material(
         type: MaterialType.transparency,

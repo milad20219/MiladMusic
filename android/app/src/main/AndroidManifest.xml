@@ -44,7 +44,7 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
-            <!-- Spotify links opened from a browser / other apps (Flutify
+            <!-- Spotify links opened from a browser / other apps (Milad
                  shows up in the "open with" chooser) -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
@@ -134,7 +134,7 @@
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/flutify_now_playing_widget_info" />
+                android:resource="@xml/milad_now_playing_widget_info" />
         </receiver>
         <receiver
             android:name=".widget.AlbumCardWidgetReceiver"
@@ -146,7 +146,7 @@
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/flutify_album_card_widget_info" />
+                android:resource="@xml/milad_album_card_widget_info" />
         </receiver>
         <receiver
             android:name=".widget.CoverWidgetReceiver"
@@ -158,7 +158,7 @@
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/flutify_cover_widget_info" />
+                android:resource="@xml/milad_cover_widget_info" />
         </receiver>
         <receiver
             android:name=".widget.UpNextWidgetReceiver"
@@ -170,7 +170,7 @@
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/flutify_up_next_widget_info" />
+                android:resource="@xml/milad_up_next_widget_info" />
         </receiver>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->

@@ -17,8 +17,8 @@ import 'eme_player.dart' show EmePlayerState;
 /// license proxy URL"; downloading, auth and playlist localization all stay
 /// in Dart for reuse. The API has the same shape as [EmePlayer].
 class NativeDrmPlayer {
-  static const MethodChannel _method = MethodChannel('flutify/native_drm');
-  static const EventChannel _events = EventChannel('flutify/native_drm/events');
+  static const MethodChannel _method = MethodChannel('milad/native_drm');
+  static const EventChannel _events = EventChannel('milad/native_drm/events');
 
   final _positionController = StreamController<Duration>.broadcast();
   final _durationController = StreamController<Duration>.broadcast();

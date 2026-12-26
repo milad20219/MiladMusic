@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
-import '../../core/platform/flutify_platform.dart';
+import '../../core/platform/milad_platform.dart';
 import '../network/network_proxy.dart';
 
 /// Result of the network egress region check before sign-in.
@@ -95,7 +95,7 @@ class LoginRegionCheck {
     List<String> urls = endpoints,
     Duration perEndpoint = const Duration(seconds: 8),
   }) async {
-    if (FlutifyPlatform.isTest) {
+    if (MiladPlatform.isTest) {
       return const LoginRegion.unknown();
     }
     // The user already chose "Skip for this launch": spare the cost of a
@@ -110,7 +110,7 @@ class LoginRegionCheck {
       if (code != null) return LoginRegion(code);
     } catch (_) {}
 
-    if (!FlutifyPlatform.supportsInAppWebView) {
+    if (!MiladPlatform.supportsInAppWebView) {
       return const LoginRegion.unknown();
     }
     for (final url in urls) {

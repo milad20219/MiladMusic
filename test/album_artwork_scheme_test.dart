@@ -1,8 +1,8 @@
 import 'dart:typed_data';
 
-import 'package:flutify_app/core/utils/artwork_palette.dart';
-import 'package:flutify_app/models/appearance.dart';
-import 'package:flutify_app/theme/album_artwork_scheme.dart';
+import 'package:milad_app/core/utils/artwork_palette.dart';
+import 'package:milad_app/models/appearance.dart';
+import 'package:milad_app/theme/album_artwork_scheme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

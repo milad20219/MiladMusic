@@ -2,12 +2,12 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:audio_service/audio_service.dart' as service;
-import 'package:flutify_app/models/track.dart';
-import 'package:flutify_app/providers/playback_provider.dart';
-import 'package:flutify_app/services/media_controls/audio_service_media_controls.dart';
-import 'package:flutify_app/services/media_controls/media_controls_sync.dart';
-import 'package:flutify_app/services/media_controls/system_media_controls.dart';
-import 'package:flutify_app/services/storage_service.dart';
+import 'package:milad_app/models/track.dart';
+import 'package:milad_app/providers/playback_provider.dart';
+import 'package:milad_app/services/media_controls/audio_service_media_controls.dart';
+import 'package:milad_app/services/media_controls/media_controls_sync.dart';
+import 'package:milad_app/services/media_controls/system_media_controls.dart';
+import 'package:milad_app/services/storage_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -21,7 +21,7 @@ void main() {
 
   late FakeAudioPlayerService audio;
   late PlaybackProvider playback;
-  late FlutifyAudioHandler handler;
+  late MiladAudioHandler handler;
   late MediaControlsSync sync;
 
   setUp(() async {
@@ -33,7 +33,7 @@ void main() {
       random: Random(1),
       audioLoader: FakeTrackAudioSource(),
     );
-    handler = FlutifyAudioHandler();
+    handler = MiladAudioHandler();
     sync = MediaControlsSync(
       playback,
       AudioServiceMediaControls.withHandler(handler),
@@ -141,10 +141,10 @@ void main() {
       url,
     ) async {
       expect(url, 'https://i.scdn.co/image/abc');
-      return '/tmp/flutify-cover.jpg';
+      return '/tmp/milad-cover.jpg';
     });
     await controls.setTrack(info(artUrl: 'https://i.scdn.co/image/abc'));
-    expect(handler.mediaItem.value!.artUri, Uri.file('/tmp/flutify-cover.jpg'));
+    expect(handler.mediaItem.value!.artUri, Uri.file('/tmp/milad-cover.jpg'));
     controls.dispose();
   });
 

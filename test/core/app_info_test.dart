@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutify_app/core/constants/app_info.dart';
+import 'package:milad_app/core/constants/app_info.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The version shown in Settings' "About" must match pubspec.yaml (guards

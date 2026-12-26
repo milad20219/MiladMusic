@@ -33,7 +33,7 @@ import 'taskbar_lyrics_channel.dart';
 /// - Downloads cover bytes for native to decode (only the latest is kept);
 /// - While disabled, pushes no track data to native; when enabled, pushes the
 ///   current state.
-/// "Open Flutify" and "Close taskbar lyrics" are handled by the UI layer
+/// "Open Milad" and "Close taskbar lyrics" are handled by the UI layer
 /// (TaskbarLyricsBinding) through callbacks.
 class TaskbarLyricsControls implements SystemMediaControls {
   final TaskbarLyricsPlatform _platform;

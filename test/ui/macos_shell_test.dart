@@ -1,10 +1,10 @@
-import 'package:flutify_app/l10n/l10n.dart';
-import 'package:flutify_app/services/media_controls/macos_media_controls.dart';
-import 'package:flutify_app/services/media_controls/system_media_controls.dart';
-import 'package:flutify_app/ui/shell/desktop/desktop_window.dart';
-import 'package:flutify_app/ui/shell/desktop/mac_menu_bar.dart';
-import 'package:flutify_app/ui/widgets/connect/playback_shortcuts.dart';
-import 'package:flutify_app/ui/widgets/keyboard_shortcuts.dart';
+import 'package:milad_app/l10n/l10n.dart';
+import 'package:milad_app/services/media_controls/macos_media_controls.dart';
+import 'package:milad_app/services/media_controls/system_media_controls.dart';
+import 'package:milad_app/ui/shell/desktop/desktop_window.dart';
+import 'package:milad_app/ui/shell/desktop/mac_menu_bar.dart';
+import 'package:milad_app/ui/widgets/connect/playback_shortcuts.dart';
+import 'package:milad_app/ui/widgets/keyboard_shortcuts.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -40,7 +40,7 @@ void main() {
   });
 
   group('MacOSMediaControls', () {
-    const channel = MethodChannel('flutify/media_controls');
+    const channel = MethodChannel('milad/media_controls');
 
     testWidgets('曲目与播放状态按 Swift 端约定的键名下发', (tester) async {
       final calls = <MethodCall>[];
@@ -187,7 +187,7 @@ void main() {
           findMenu(menus.last, l10n.menuWindow)!['children'],
           label,
         )!;
-        final mainWindow = windowItem('Flutify');
+        final mainWindow = windowItem('Milad');
         expect(mainWindow['enabled'], isTrue);
         expect(mainWindow['shortcutTrigger'], LogicalKeyboardKey.digit0.keyId);
         final immersive = windowItem(l10n.shortcutImmersive);

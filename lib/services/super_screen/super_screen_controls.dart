@@ -110,7 +110,7 @@ class SuperScreenControls extends ChangeNotifier
   bool _karaoke = false;
   String _artUrl = '';
 
-  /// Displays besides the one Flutify's window is on.
+  /// Displays besides the one Milad's window is on.
   List<SuperScreenDisplay> get otherDisplays => [
     for (final display in _displays)
       if (!display.current) display,

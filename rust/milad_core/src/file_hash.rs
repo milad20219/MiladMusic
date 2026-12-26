@@ -29,7 +29,7 @@ mod tests {
 
     #[test]
     fn matches_dart_sha256() {
-        let path = std::env::temp_dir().join(format!("flutify_sha_{}.bin", std::process::id()));
+        let path = std::env::temp_dir().join(format!("milad_sha_{}.bin", std::process::id()));
         std::fs::write(&path, hex(&vector("packets"))).unwrap();
         let digest = sha256_file(path.to_str().unwrap()).unwrap();
         std::fs::remove_file(&path).ok();

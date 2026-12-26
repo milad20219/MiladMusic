@@ -8,7 +8,7 @@ namespace {
 using flutter::EncodableMap;
 using flutter::EncodableValue;
 
-constexpr wchar_t kInstanceProp[] = L"FlutifySnapLayout";
+constexpr wchar_t kInstanceProp[] = L"MiladSnapLayout";
 
 double GetDouble(const EncodableMap& map, const char* key) {
   auto it = map.find(EncodableValue(key));
@@ -24,7 +24,7 @@ double GetDouble(const EncodableMap& map, const char* key) {
 SnapLayout::SnapLayout(HWND top_level, HWND flutter_view, flutter::BinaryMessenger* messenger)
     : top_level_(top_level), view_(flutter_view) {
   channel_ = std::make_unique<flutter::MethodChannel<EncodableValue>>(
-      messenger, "flutify/window", &flutter::StandardMethodCodec::GetInstance());
+      messenger, "milad/window", &flutter::StandardMethodCodec::GetInstance());
   channel_->SetMethodCallHandler([this](const auto& call, auto result) {
     if (call.method_name() != "setMaximizeButton") {
       result->NotImplemented();

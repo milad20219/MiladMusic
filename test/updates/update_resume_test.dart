@@ -1,6 +1,6 @@
-import 'package:flutify_app/services/storage/key_value_store.dart';
-import 'package:flutify_app/services/storage/update_state_store.dart';
-import 'package:flutify_app/services/updates/update_resume.dart';
+import 'package:milad_app/services/storage/key_value_store.dart';
+import 'package:milad_app/services/storage/update_state_store.dart';
+import 'package:milad_app/services/updates/update_resume.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _MemoryStore implements KeyValueStore {

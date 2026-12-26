@@ -62,7 +62,7 @@ class DesktopDataSource {
   /// times as long).
   final Duration retryDelay;
 
-  /// Whether to prefer the concurrent `flutify_core` Rust backend (off when
+  /// Whether to prefer the concurrent `milad_core` Rust backend (off when
   /// tests inject a MockClient).
   final bool useRustBackend;
 

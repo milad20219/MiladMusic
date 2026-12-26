@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 /// Keep macOS sandbox permission for user-selected cache folders across launches.
 class CacheDirectoryAccess {
-  static const _channel = MethodChannel('com.flutify/cache_directories');
+  static const _channel = MethodChannel('com.milad/cache_directories');
 
   static Future<void> restore() async {
     if (Platform.isMacOS) await _channel.invokeMethod<void>('restore');

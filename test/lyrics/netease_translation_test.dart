@@ -2,15 +2,15 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutify_app/models/app_preferences.dart';
-import 'package:flutify_app/models/lyrics.dart';
-import 'package:flutify_app/models/lyrics_query.dart';
-import 'package:flutify_app/services/lyrics/community_lyrics.dart';
-import 'package:flutify_app/services/lyrics/lyrics_disk_cache.dart';
-import 'package:flutify_app/services/lyrics/lyrics_resolver.dart';
-import 'package:flutify_app/services/lyrics/lyrics_translation.dart';
-import 'package:flutify_app/services/lyrics/netease_client.dart';
-import 'package:flutify_app/services/lyrics/netease_translation_source.dart';
+import 'package:milad_app/models/app_preferences.dart';
+import 'package:milad_app/models/lyrics.dart';
+import 'package:milad_app/models/lyrics_query.dart';
+import 'package:milad_app/services/lyrics/community_lyrics.dart';
+import 'package:milad_app/services/lyrics/lyrics_disk_cache.dart';
+import 'package:milad_app/services/lyrics/lyrics_resolver.dart';
+import 'package:milad_app/services/lyrics/lyrics_translation.dart';
+import 'package:milad_app/services/lyrics/netease_client.dart';
+import 'package:milad_app/services/lyrics/netease_translation_source.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -113,7 +113,7 @@ void main() {
 
   group('NeteaseTranslationSource', () {
     late Directory dir;
-    setUp(() => dir = Directory.systemTemp.createTempSync('flutify_ne_test'));
+    setUp(() => dir = Directory.systemTemp.createTempSync('milad_ne_test'));
     tearDown(() => dir.deleteSync(recursive: true));
 
     test('Suzume source title with an unbracketed featured artist matches', () {

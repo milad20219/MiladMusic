@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../../models/album.dart';
-import '../../../../theme/flutify_tokens.dart';
+import '../../../../theme/milad_tokens.dart';
 import '../../../navigation/app_routes.dart';
 import '../../../widgets/cover_image.dart';
 import '../../../widgets/text_metrics.dart';

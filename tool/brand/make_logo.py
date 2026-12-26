@@ -81,7 +81,7 @@ print('saved', OUT)
 
 # Build app icon set
 import os
-PROJ = r'C:/Users/milad/.config/freebuff-desktop/local-projects/608f1167-9d1d-4888-8133-8c75ce14feae/Flutify'
+PROJ = r'C:/Users/milad/.config/freebuff-desktop/local-projects/608f1167-9d1d-4888-8133-8c75ce14feae/Milad'
 
 def square(size):
     return out.resize((size, size), Image.LANCZOS)
@@ -89,7 +89,7 @@ def square(size):
 # full 1024 brand logo
 square(1024).convert('RGBA').save(os.path.join(PROJ, 'assets/brand/milad_logo.png'))
 square(1024).save(os.path.join(PROJ, 'assets/brand/milad_logo_1024.png'))
-square(1024).save(os.path.join(PROJ, 'assets/brand/flutify_logo_1024.png'))
+square(1024).save(os.path.join(PROJ, 'assets/brand/milad_logo_1024.png'))
 
 # white-to-alpha version for adaptive foreground / tray
 src_sq = square(1024).convert('RGB')

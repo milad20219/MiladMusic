@@ -9,14 +9,14 @@ import '../../../../models/track.dart';
 import '../../../../providers/library_provider.dart';
 import '../../../../providers/preferences_provider.dart';
 import '../../../../services/backup/playlist_backup_service.dart';
-import '../../../../theme/flutify_tokens.dart';
+import '../../../../theme/milad_tokens.dart';
 import '../../../navigation/app_routes.dart';
 import '../../../widgets/app_button.dart';
 import '../../../widgets/app_modal.dart';
 import '../../../widgets/app_switch.dart';
 import '../../../widgets/cover_image.dart';
-import '../../../widgets/flutify_dialog.dart';
-import '../../../widgets/flutify_progress.dart';
+import '../../../widgets/milad_dialog.dart';
+import '../../../widgets/milad_progress.dart';
 import '../../../widgets/toast/app_toast.dart';
 import '../../auth/backup_account_login_screen.dart';
 import '../../library/playlist_sync_screen.dart';
@@ -316,7 +316,7 @@ class _BackupSectionState extends State<BackupSection> {
                   ? const SizedBox(
                       width: 20,
                       height: 20,
-                      child: FlutifySpinner(size: 20),
+                      child: MiladSpinner(size: 20),
                     )
                   : const Icon(Icons.person_add_alt_1_rounded),
               onTap: backingUp
@@ -634,7 +634,7 @@ class _TrackImportDialogState extends State<_TrackImportDialog> {
         .isExternalBackupLikedPlaylist(widget.playlist.id);
     final selected = _selectedTracks;
 
-    return FlutifyDialog(
+    return MiladDialog(
       title: isExternalBackupLiked
           ? l10n.backupDialogImportTitle(widget.playlist.name)
           : l10n.backupDialogPickTitle(widget.playlist.name),

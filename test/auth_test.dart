@@ -3,12 +3,12 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutify_app/providers/auth_provider.dart';
-import 'package:flutify_app/services/auth/auth_constants.dart';
-import 'package:flutify_app/services/auth/proto_codec.dart';
-import 'package:flutify_app/services/auth/session_expired_exception.dart';
-import 'package:flutify_app/services/auth/spotify_auth_service.dart';
-import 'package:flutify_app/services/storage_service.dart';
+import 'package:milad_app/providers/auth_provider.dart';
+import 'package:milad_app/services/auth/auth_constants.dart';
+import 'package:milad_app/services/auth/proto_codec.dart';
+import 'package:milad_app/services/auth/session_expired_exception.dart';
+import 'package:milad_app/services/auth/spotify_auth_service.dart';
+import 'package:milad_app/services/storage_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';

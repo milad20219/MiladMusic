@@ -99,10 +99,10 @@ class CacheLocation extends ChangeNotifier {
   String _root(CacheSelection choice) =>
       _canonicalPlatformPath(switch (choice.preset) {
         CachePreset.appData => defaultRoot,
-        CachePreset.application => p.join(applicationRoot, 'FlutifyCache'),
+        CachePreset.application => p.join(applicationRoot, 'MiladCache'),
         CachePreset.custom => p.join(
           p.normalize(choice.customPath.trim()),
-          'FlutifyCache',
+          'MiladCache',
         ),
       });
 
@@ -153,7 +153,7 @@ class CacheLocation extends ChangeNotifier {
           _selections[category] = CacheSelection(CachePreset.custom, legacy);
         }
         _old[CacheCategory.audio] = {
-          p.join(legacy, 'FlutifyAudioCache', 'eme_audio'),
+          p.join(legacy, 'MiladAudioCache', 'eme_audio'),
         };
       }
     }
@@ -169,7 +169,7 @@ class CacheLocation extends ChangeNotifier {
       }
       for (final root in storage.previousCacheRoots) {
         if (_valid(root) &&
-            {'FlutifyCache', 'FlutifyAudioCache'}.contains(p.basename(root))) {
+            {'MiladCache', 'MiladAudioCache'}.contains(p.basename(root))) {
           final old = p.join(root, folder(category));
           if (!p.equals(current, old)) (_old[category] ??= {}).add(old);
         }

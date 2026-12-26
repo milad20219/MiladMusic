@@ -12,13 +12,13 @@ import '../../../providers/playback_provider.dart';
 import '../../../services/audio/audio_engine.dart';
 import '../../../services/audio/audio_output_service.dart';
 import '../../../services/connect/connect_service.dart' show ConnectStatus;
-import '../../../theme/flutify_tokens.dart';
+import '../../../theme/milad_tokens.dart';
 import '../../shell/shell_breakpoints.dart';
 import '../../widgets/app_modal.dart';
 import '../../widgets/connect/connect_actions.dart';
 import '../../widgets/connect/connect_device_icon.dart';
 import '../../widgets/connect/equalizer_bars.dart';
-import '../../widgets/flutify_progress.dart';
+import '../../widgets/milad_progress.dart';
 import '../../widgets/toast/app_toast.dart';
 
 /// "Connect to a device" panel (Spotify Connect remote control).
@@ -426,7 +426,7 @@ class _StatusLine extends StatelessWidget {
         SizedBox.square(
           dimension: 14,
           child: busy
-              ? const FlutifySpinner(size: 14)
+              ? const MiladSpinner(size: 14)
               : Icon(
                   Icons.cloud_off_rounded,
                   size: 14,
@@ -678,7 +678,7 @@ class _LocalOutputSection extends StatefulWidget {
 }
 
 class _LocalOutputSectionState extends State<_LocalOutputSection> {
-  static const _android = MethodChannel('flutify/audio_output');
+  static const _android = MethodChannel('milad/audio_output');
 
   @override
   void initState() {
@@ -779,7 +779,7 @@ class _LocalOutputSectionState extends State<_LocalOutputSection> {
                     padding: EdgeInsets.only(top: 14),
                     child: SizedBox.square(
                       dimension: 16,
-                      child: FlutifySpinner(size: 16),
+                      child: MiladSpinner(size: 16),
                     ),
                   ),
               ],

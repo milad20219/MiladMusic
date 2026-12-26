@@ -16,7 +16,7 @@
 // WM_NCHITTEST, but this app's maximize button is drawn by Flutter:
 // 1. Dart sends the position of the custom maximize button (logical pixels,
 //    relative to the Flutter view) through setMaximizeButton on
-//    `flutify/window` (null when the button is hidden);
+//    `milad/window` (null when the button is hidden);
 // 2. In that area the Flutter child window returns HTTRANSPARENT for
 //    WM_NCHITTEST, so hit testing falls through to the top-level window,
 //    which returns HTMAXBUTTON → the system shows the snap picker;

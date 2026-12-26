@@ -1,6 +1,6 @@
 # 代码规范
 
-这份文档说明 Flutify 的代码怎么分层、怎么写、怎么检查。规则大多有自动检查兜底，
+这份文档说明 Milad 的代码怎么分层、怎么写、怎么检查。规则大多有自动检查兜底，
 本地跑一遍下面「检查方式」里的命令，CI 就不会因为规范问题挂掉。
 
 ## 分层与依赖方向
@@ -18,14 +18,14 @@
 | 服务 | `lib/services/` | 网络、存储、音频、平台通道、协议 | l10n、models、core、src |
 | 状态 | `lib/providers/` | ChangeNotifier 状态，基于服务 | services 及以下 |
 | 界面 | `lib/ui/` | 页面与组件 | providers 及以下 |
-| 装配 | `lib/app/` | 组合根：创建 Provider、把各功能接起来（`FlutifyApp` + `wiring/`） | ui 及以下 |
+| 装配 | `lib/app/` | 组合根：创建 Provider、把各功能接起来（`MiladApp` + `wiring/`） | ui 及以下 |
 | 自测 | `lib/self_test/` | 自测版的模拟服务与 E2E 运行器 | app 及以下 |
 | 启动 | `lib/bootstrap/` | 构建真实或模拟服务并启动应用 | self_test 及以下 |
 
 几条约定：
 
 * 跨功能的接线（A 的状态变化要通知 B）放在 `lib/app/wiring/`，每个文件只管一件事，
-  写成普通函数或小类，`FlutifyApp` 只负责按顺序调用。不要把接线逻辑塞回 Provider 或界面。
+  写成普通函数或小类，`MiladApp` 只负责按顺序调用。不要把接线逻辑塞回 Provider 或界面。
 * 界面层不知道自测的存在。自测需要挂到界面上的能力通过 `lib/ui/app_automation.dart` 的
   `AppAutomation` 接口注入，`E2ERunner` 实现它。
 * 需要跨层共用的工具，先想清楚它属于哪一层：和界面语言有关的放 `l10n`，和主题有关的放 `theme`，
@@ -68,7 +68,7 @@
 dart format --output=none --set-exit-if-changed lib test   # 格式
 flutter analyze lib test                                   # 静态分析，必须零问题
 flutter test                                               # 全部测试，含分层与注释语言检查
-cd rust/flutify_core && cargo test                         # Rust 核心
+cd rust/milad_core && cargo test                         # Rust 核心
 ```
 
 只想单独跑架构检查：

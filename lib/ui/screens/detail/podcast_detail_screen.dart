@@ -8,7 +8,7 @@ import '../../../models/podcast.dart';
 import '../../../models/track.dart';
 import '../../../providers/playback_provider.dart';
 import '../../../services/spotify_api_service.dart';
-import '../../../theme/flutify_tokens.dart';
+import '../../../theme/milad_tokens.dart';
 import '../../widgets/content_bottom_spacer.dart';
 import '../../widgets/hover_builder.dart';
 import 'widgets/collection_hero.dart';

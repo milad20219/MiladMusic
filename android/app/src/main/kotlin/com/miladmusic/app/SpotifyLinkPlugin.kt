@@ -6,7 +6,7 @@ import io.flutter.plugin.common.MethodChannel
 
 /**
  * `spotify:` / `open.spotify.com` links opened from the system (same channel
- * name as on Windows, `flutify/protocol`).
+ * name as on Windows, `milad/protocol`).
  *
  * - `initialLink`: the link in the launch Intent; once Dart has fetched it,
  *   Dart counts as ready;
@@ -31,7 +31,7 @@ object SpotifyLinkPlugin {
             this.engine = engine
             dartReady = false
         }
-        channel = MethodChannel(engine.dartExecutor.binaryMessenger, "flutify/protocol").apply {
+        channel = MethodChannel(engine.dartExecutor.binaryMessenger, "milad/protocol").apply {
             setMethodCallHandler { call, result ->
                 when (call.method) {
                     "initialLink" -> {

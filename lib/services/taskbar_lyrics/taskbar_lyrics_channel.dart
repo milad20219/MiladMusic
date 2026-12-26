@@ -119,13 +119,13 @@ abstract interface class TaskbarLyricsPlatform {
 }
 
 /// Native Windows implementation: `windows/runner/taskbar_lyrics.cpp`,
-/// MethodChannel `flutify/taskbar_lyrics`.
+/// MethodChannel `milad/taskbar_lyrics`.
 ///
 /// When the native side is unavailable (tests, older runner) calls are
 /// silently ignored: taskbar lyrics are just a nice extra and must not affect
 /// the app.
 class MethodChannelTaskbarLyrics implements TaskbarLyricsPlatform {
-  static const MethodChannel _channel = MethodChannel('flutify/taskbar_lyrics');
+  static const MethodChannel _channel = MethodChannel('milad/taskbar_lyrics');
 
   final StreamController<TaskbarLyricsEvent> _events =
       StreamController.broadcast();

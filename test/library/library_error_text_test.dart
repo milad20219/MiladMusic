@@ -1,7 +1,7 @@
-import 'package:flutify_app/l10n/app_localizations.dart';
-import 'package:flutify_app/services/library/http_error_detail.dart';
-import 'package:flutify_app/services/library/library_source.dart';
-import 'package:flutify_app/ui/widgets/library_error_text.dart';
+import 'package:milad_app/l10n/app_localizations.dart';
+import 'package:milad_app/services/library/http_error_detail.dart';
+import 'package:milad_app/services/library/library_source.dart';
+import 'package:milad_app/ui/widgets/library_error_text.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 

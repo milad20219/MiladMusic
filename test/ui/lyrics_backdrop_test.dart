@@ -1,9 +1,9 @@
-import 'package:flutify_app/providers/appearance_provider.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/theme/flutify_tokens.dart';
-import 'package:flutify_app/ui/screens/player/lyrics/lyrics_backdrop.dart';
-import 'package:flutify_app/ui/widgets/apple_music_background.dart';
-import 'package:flutify_app/ui/widgets/liquid_artwork_background.dart';
+import 'package:milad_app/providers/appearance_provider.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/theme/milad_tokens.dart';
+import 'package:milad_app/ui/screens/player/lyrics/lyrics_backdrop.dart';
+import 'package:milad_app/ui/widgets/apple_music_background.dart';
+import 'package:milad_app/ui/widgets/liquid_artwork_background.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -45,7 +45,7 @@ void main() {
           child: Theme(
             data: ThemeData(
               brightness: Brightness.dark,
-              extensions: [FlutifyTokens.fallback],
+              extensions: [MiladTokens.fallback],
             ),
             child: const LyricsBackdrop(imageUrl: ''),
           ),

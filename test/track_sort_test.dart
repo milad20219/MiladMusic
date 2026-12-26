@@ -1,10 +1,10 @@
-import 'package:flutify_app/l10n/added_date_format.dart';
-import 'package:flutify_app/l10n/app_localizations.dart';
-import 'package:flutify_app/models/album.dart';
-import 'package:flutify_app/models/artist.dart';
-import 'package:flutify_app/models/track.dart';
-import 'package:flutify_app/ui/widgets/track_table/track_sort.dart';
-import 'package:flutify_app/ui/widgets/track_table/track_table_columns.dart';
+import 'package:milad_app/l10n/added_date_format.dart';
+import 'package:milad_app/l10n/app_localizations.dart';
+import 'package:milad_app/models/album.dart';
+import 'package:milad_app/models/artist.dart';
+import 'package:milad_app/models/track.dart';
+import 'package:milad_app/ui/widgets/track_table/track_sort.dart';
+import 'package:milad_app/ui/widgets/track_table/track_table_columns.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';

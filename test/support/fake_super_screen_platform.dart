@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutify_app/services/super_screen/super_screen_channel.dart';
-import 'package:flutify_app/services/super_screen/super_screen_state.dart';
+import 'package:milad_app/services/super_screen/super_screen_channel.dart';
+import 'package:milad_app/services/super_screen/super_screen_state.dart';
 
 /// In-memory native side of the super screen: a phone with its main display,
 /// an external one and a rear display.

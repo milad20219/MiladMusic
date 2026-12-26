@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:hyper_glass/hyper_ui.dart' show Hy;
 
 import '../models/appearance.dart';
-import 'flutify_tokens.dart';
+import 'milad_tokens.dart';
 import 'hyper_back_chevron.dart';
 import 'md3e_colors.dart';
 import 'md3e_shapes.dart';
@@ -53,7 +53,7 @@ class MD3ETheme {
     final scheme = hyper ? _hyperScheme(base) : base;
     final theme = _build(
       scheme,
-      FlutifyTokens.from(settings, accent),
+      MiladTokens.from(settings, accent),
       settings.reduceMotion,
       hyper ? MD3ETypography.hyperFontFamily : MD3ETypography.fontFamily,
     );
@@ -111,7 +111,7 @@ class MD3ETheme {
   static ThemeData _hyperTheme(ThemeData t, bool reduceMotion) {
     final s = t.colorScheme;
     final dark = s.brightness == Brightness.dark;
-    final tokens = t.extension<FlutifyTokens>()!;
+    final tokens = t.extension<MiladTokens>()!;
     final fill = dark ? const Color(0x1fffffff) : const Color(0x0f000000);
     final field = OutlineInputBorder(
       borderRadius: tokens.radius(16),
@@ -245,7 +245,7 @@ class MD3ETheme {
 
   static ThemeData _build(
     ColorScheme colorScheme,
-    FlutifyTokens tokens,
+    MiladTokens tokens,
     bool reduceMotion,
     String fontFamily,
   ) {

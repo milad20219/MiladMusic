@@ -13,7 +13,7 @@ typedef ArtworkFileResolver = Future<String?> Function(String url);
 /// The audio engine does the actual playback; this [AudioHandler] only shows
 /// state and forwards button presses.
 class AudioServiceMediaControls implements SystemMediaControls {
-  final FlutifyAudioHandler _handler;
+  final MiladAudioHandler _handler;
 
   final ArtworkFileResolver? _artworkFile;
 
@@ -28,9 +28,9 @@ class AudioServiceMediaControls implements SystemMediaControls {
     ArtworkFileResolver? artworkFile,
   }) async {
     final handler = await AudioService.init(
-      builder: FlutifyAudioHandler.new,
+      builder: MiladAudioHandler.new,
       config: const AudioServiceConfig(
-        androidNotificationChannelId: 'com.flutify.music.playback',
+        androidNotificationChannelId: 'com.milad.music.playback',
         androidNotificationChannelName: '播放',
         androidNotificationIcon: 'drawable/ic_stat_music',
         // Allow swiping the notification away and leaving the foreground
@@ -136,7 +136,7 @@ class AudioServiceMediaControls implements SystemMediaControls {
   }
 }
 
-class FlutifyAudioHandler extends BaseAudioHandler with SeekHandler {
+class MiladAudioHandler extends BaseAudioHandler with SeekHandler {
   final StreamController<MediaControlEvent> events =
       StreamController.broadcast();
 

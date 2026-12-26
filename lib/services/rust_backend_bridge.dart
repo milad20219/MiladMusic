@@ -17,7 +17,7 @@ import 'network/rust_route.dart';
 import 'storage/auth_session_store.dart';
 
 /// Bridge for session sync and DTO conversion between Dart and the
-/// `flutify_core` Rust backend.
+/// `milad_core` Rust backend.
 class RustBackendBridge {
   RustBackendBridge._();
 

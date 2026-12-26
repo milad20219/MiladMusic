@@ -10,7 +10,7 @@ import 'package:material_3_expressive/material_3_expressive.dart'
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../../core/platform/flutify_platform.dart';
+import '../../../core/platform/milad_platform.dart';
 import '../../../l10n/l10n.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../services/auth/auth_constants.dart';
@@ -23,7 +23,7 @@ import '../../../services/eme/eme_player.dart';
 import '../../shell/desktop/desktop_window.dart';
 import '../../shell/desktop/window_frame.dart';
 import '../../widgets/app_button.dart';
-import '../../widgets/flutify_progress.dart';
+import '../../widgets/milad_progress.dart';
 import 'linux_web_login_screen.dart';
 import 'manual_login_screen.dart';
 
@@ -55,8 +55,8 @@ export '../../../services/auth/web_login_flow.dart' show WebLoginStage;
 /// pinpoint the cause of 400s.
 const String _kAccountsFetchErrorLogScript = r'''
 (() => {
-  if (window.__flutifyFetchErrHooked) return;
-  window.__flutifyFetchErrHooked = true;
+  if (window.__miladFetchErrHooked) return;
+  window.__miladFetchErrHooked = true;
   if (location.hostname !== 'accounts.spotify.com' || typeof window.fetch !== 'function') return;
   const origFetch = window.fetch.bind(window);
   window.fetch = async function(input, init) {
@@ -91,7 +91,7 @@ class WebLoginScreen extends StatefulWidget {
   static Future<WebLoginResult?> open(BuildContext context) {
     // Linux has no embedded WebView: grab sp_dc with the system Chrome (see
     // LinuxWebLoginScreen).
-    if (FlutifyPlatform.isLinuxDesktop) {
+    if (MiladPlatform.isLinuxDesktop) {
       return LinuxWebLoginScreen.open(context);
     }
     return Navigator.of(context, rootNavigator: true).push<WebLoginResult?>(
@@ -597,7 +597,7 @@ class _WebLoginScreenState extends State<WebLoginScreen> {
       body: Column(
         children: [
           if (stage != WebLoginStage.done)
-            const FlutifyLinearProgress(thickness: 4),
+            const MiladLinearProgress(thickness: 4),
           if (stage == WebLoginStage.webSignIn) const _SocialAccountHint(),
           if (stage == WebLoginStage.webSignIn && _outdatedWebViewMajor != null)
             _NoticeBar(
@@ -797,7 +797,7 @@ class _ProgressOverlay extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const FlutifyLoadingIndicator(),
+            const MiladLoadingIndicator(),
             const SizedBox(height: 24),
             Text(
               text,
@@ -897,7 +897,7 @@ class _RegionBlockedView extends StatelessWidget {
                         ? const SizedBox(
                             width: 16,
                             height: 16,
-                            child: FlutifySpinner(size: 16),
+                            child: MiladSpinner(size: 16),
                           )
                         : const Icon(Icons.refresh_rounded),
                     label: Text(

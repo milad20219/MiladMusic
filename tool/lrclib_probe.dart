@@ -6,10 +6,10 @@
 // matched to Sinatra lyrics).
 import 'dart:io';
 
-import 'package:flutify_app/models/lyrics_query.dart';
-import 'package:flutify_app/services/lyrics/lrclib_candidate.dart';
-import 'package:flutify_app/services/lyrics/lrclib_client.dart';
-import 'package:flutify_app/services/lyrics/lrclib_selector.dart';
+import 'package:milad_app/models/lyrics_query.dart';
+import 'package:milad_app/services/lyrics/lrclib_candidate.dart';
+import 'package:milad_app/services/lyrics/lrclib_client.dart';
+import 'package:milad_app/services/lyrics/lrclib_selector.dart';
 import 'package:http/http.dart' as http;
 
 Future<void> main(List<String> args) async {

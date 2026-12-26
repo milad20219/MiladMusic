@@ -21,7 +21,7 @@ abstract class UpdateInstaller {
 
 class PlatformUpdateInstaller implements UpdateInstaller {
   final Future<void> Function() closeWindows;
-  static const _channel = MethodChannel('flutify/updates');
+  static const _channel = MethodChannel('milad/updates');
   PlatformUpdateInstaller({required this.closeWindows});
 
   @override
@@ -51,11 +51,11 @@ class PlatformUpdateInstaller implements UpdateInstaller {
 
   @override
   Future<Directory> downloadDirectory() async {
-    // Android's FileProvider exposes only cache/flutify-updates/.
+    // Android's FileProvider exposes only cache/milad-updates/.
     final base = Platform.isAndroid
         ? await getTemporaryDirectory()
         : await getApplicationSupportDirectory();
-    return Directory(p.join(base.path, 'flutify-updates'));
+    return Directory(p.join(base.path, 'milad-updates'));
   }
 
   @override

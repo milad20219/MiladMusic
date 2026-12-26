@@ -166,12 +166,12 @@ final Map<String, _Op> _ops = {
 };
 
 Future<void> main(List<String> args) async {
-  // Current settings live in %APPDATA%\Flutify\Flutify; older versions used
-  // com.flutify.music\flutify_app
+  // Current settings live in %APPDATA%\Milad\Milad; older versions used
+  // com.milad.music\milad_app
   final appData = Platform.environment['APPDATA'];
   final prefsFile = [
-    File('$appData\\Flutify\\Flutify\\shared_preferences.json'),
-    File('$appData\\com.flutify.music\\flutify_app\\shared_preferences.json'),
+    File('$appData\\Milad\\Milad\\shared_preferences.json'),
+    File('$appData\\com.milad.music\\milad_app\\shared_preferences.json'),
   ].firstWhere((f) => f.existsSync());
   final prefs =
       jsonDecode(prefsFile.readAsStringSync()) as Map<String, dynamic>;

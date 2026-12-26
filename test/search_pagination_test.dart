@@ -1,8 +1,8 @@
-import 'package:flutify_app/models/artist.dart';
-import 'package:flutify_app/models/catalog_page.dart';
-import 'package:flutify_app/models/playlist.dart';
-import 'package:flutify_app/providers/spotify_provider.dart';
-import 'package:flutify_app/services/storage_service.dart';
+import 'package:milad_app/models/artist.dart';
+import 'package:milad_app/models/catalog_page.dart';
+import 'package:milad_app/models/playlist.dart';
+import 'package:milad_app/providers/spotify_provider.dart';
+import 'package:milad_app/services/storage_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

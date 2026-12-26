@@ -144,7 +144,7 @@ class SystemProxyReader {
       r'HKCU\Software\Microsoft\Windows\CurrentVersion\Internet Settings';
 
   /// Source of system proxy snapshots via the macOS native channel
-  /// (MethodChannel `flutify/system_proxy`).
+  /// (MethodChannel `milad/system_proxy`).
   ///
   /// Keeps this file pure Dart (the CLI probe reuses it via network_proxy); the
   /// Flutter side injects it at startup (installMacOSSystemProxyReader in

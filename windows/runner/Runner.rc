@@ -95,13 +95,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "Flutify" "\0"
-            VALUE "FileDescription", "Flutify" "\0"
+            VALUE "CompanyName", "Milad" "\0"
+            VALUE "FileDescription", "Milad" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "Flutify" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 Flutify. All rights reserved." "\0"
-            VALUE "OriginalFilename", "Flutify.exe" "\0"
-            VALUE "ProductName", "Flutify" "\0"
+            VALUE "InternalName", "Milad" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 Milad. All rights reserved." "\0"
+            VALUE "OriginalFilename", "Milad.exe" "\0"
+            VALUE "ProductName", "Milad" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

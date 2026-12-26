@@ -1,5 +1,5 @@
-import 'package:flutify_app/services/auth/proto_codec.dart';
-import 'package:flutify_app/services/library/collection_codec.dart';
+import 'package:milad_app/services/auth/proto_codec.dart';
+import 'package:milad_app/services/library/collection_codec.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Builds a CollectionItem { 1 uri; 2 added_at; 3 is_removed }.

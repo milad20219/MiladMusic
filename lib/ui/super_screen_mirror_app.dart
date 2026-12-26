@@ -51,7 +51,7 @@ class SuperScreenMirrorApp extends StatelessWidget {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: state,
     builder: (context, _) => MaterialApp(
-      title: 'Flutify',
+      title: 'Milad',
       debugShowCheckedModeBanner: false,
       locale: _localeOf(state.locale),
       supportedLocales: AppLocale.supportedLocales,

@@ -4,7 +4,7 @@ import 'system_proxy.dart';
 /// Parses the system proxy snapshot returned by the macOS native channel.
 ///
 /// The native side (macos/Runner/SystemProxyChannel.swift, MethodChannel
-/// `flutify/system_proxy`) flattens the result of
+/// `milad/system_proxy`) flattens the result of
 /// `CFNetworkCopySystemProxySettings` into a map of simple types only
 /// (Bool / Int / String / String arrays):
 ///

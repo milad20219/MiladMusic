@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutify_app/services/eme/eme_player.dart';
-import 'package:flutify_app/services/eme/license_client.dart';
+import 'package:milad_app/services/eme/eme_player.dart';
+import 'package:milad_app/services/eme/license_client.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// When Spotify keeps rate-limiting license requests (429), the error says

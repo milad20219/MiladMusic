@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutify_app/services/eme/eme_player.dart';
+import 'package:milad_app/services/eme/eme_player.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The local loopback server only accepts its own page and this device's

@@ -1,5 +1,5 @@
 name: media_kit_libs_windows_audio
-description: Windows native audio libraries for media_kit, with Flutify ARM64 support.
+description: Windows native audio libraries for media_kit, with Milad ARM64 support.
 publish_to: none
 version: 1.0.9
 homepage: https://github.com/media-kit/media-kit.git

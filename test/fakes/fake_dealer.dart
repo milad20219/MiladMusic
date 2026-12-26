@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutify_app/services/connect/dealer_client.dart';
+import 'package:milad_app/services/connect/dealer_client.dart';
 
 /// In-memory dealer channel: tests push server messages manually and observe
 /// the frames the client sends.

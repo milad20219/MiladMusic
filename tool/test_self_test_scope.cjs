@@ -91,7 +91,7 @@ test('NUL-separated paths support spaces/newlines and do not use substring match
 });
 
 test('CLI detects changes in a real repository, including renames and deletions', (t) => {
-  const repo = mkdtempSync(join(tmpdir(), 'flutify-ci-scope-'));
+  const repo = mkdtempSync(join(tmpdir(), 'milad-ci-scope-'));
   t.after(() => rmSync(repo, { recursive: true, force: true }));
   const git = (...args) => execFileSync('git', args, { cwd: repo, encoding: 'utf8' }).trim();
   const file = (path, content) => {

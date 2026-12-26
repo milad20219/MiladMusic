@@ -9,10 +9,10 @@ const { createHash } = require('node:crypto');
 const script = join(__dirname, 'create_self_test_android_key.sh');
 
 function fixture(t) {
-  const directory = mkdtempSync(join(tmpdir(), 'flutify-self-test-key-'));
+  const directory = mkdtempSync(join(tmpdir(), 'milad-self-test-key-'));
   t.after(() => rmSync(directory, { recursive: true, force: true }));
   const envFile = join(directory, 'github-env');
-  const keyFile = join(directory, 'flutify-self-test.p12');
+  const keyFile = join(directory, 'milad-self-test.p12');
   const run = () => spawnSync('bash', [script], {
     env: { ...process.env, RUNNER_TEMP: directory, GITHUB_ENV: envFile },
     encoding: 'utf8',
@@ -29,7 +29,7 @@ test('self-test signing creates a working key and pins its actual certificate', 
     return [line.slice(0, separator), line.slice(separator + 1)];
   }));
   assert.equal(values.ANDROID_KEYSTORE_PATH, keyFile);
-  assert.equal(values.ANDROID_KEY_ALIAS, 'flutify-self-test');
+  assert.equal(values.ANDROID_KEY_ALIAS, 'milad-self-test');
   assert.ok(/^[a-f0-9]{48}$/.test(values.ANDROID_KEYSTORE_PASSWORD), 'Use a generated password');
   assert.ok(values.ANDROID_KEYSTORE_PASSWORD === values.ANDROID_KEY_PASSWORD, 'PKCS12 passwords must match');
   assert.ok(result.stdout.includes(`::add-mask::${values.ANDROID_KEYSTORE_PASSWORD}\n`), 'Mask the password before later CI steps');

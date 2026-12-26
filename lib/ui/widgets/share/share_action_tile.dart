@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../l10n/l10n.dart';
-import '../../../theme/flutify_tokens.dart';
+import '../../../theme/milad_tokens.dart';
 import 'copied_flash.dart';
 
 /// Quick action card in the share sheet (copy link / copy URI / open on web).

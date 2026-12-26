@@ -9,7 +9,7 @@ import '../../../models/playback_context.dart';
 import '../../../models/track.dart';
 import '../../../providers/appearance_provider.dart';
 import '../../../providers/connect_provider.dart';
-import '../../../theme/flutify_tokens.dart';
+import '../../../theme/milad_tokens.dart';
 import '../../widgets/artist_links.dart';
 import '../../widgets/connect/remote_progress.dart';
 import '../../widgets/connect/remote_transport_controls.dart';

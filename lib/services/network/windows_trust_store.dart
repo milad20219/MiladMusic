@@ -7,7 +7,7 @@ import 'package:flutter/services.dart';
 /// Dart uses bundled roots on Windows, while WebView2 uses Windows trust.
 /// Add system-trusted roots before creating clients; never bypass TLS checks.
 class WindowsTrustStore {
-  static const channel = MethodChannel('flutify/windows_trust_store');
+  static const channel = MethodChannel('milad/windows_trust_store');
 
   static Future<void> initialize() async {
     if (!Platform.isWindows) return;

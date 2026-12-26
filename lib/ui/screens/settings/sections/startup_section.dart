@@ -91,7 +91,7 @@ class StartupSection extends StatelessWidget {
   }
 }
 
-/// "Open Spotify links with Flutify": the state comes from the system
+/// "Open Spotify links with Milad": the state comes from the system
 /// registration (the user may also have changed it in Windows settings), not
 /// from the preferences.
 class _SpotifyLinksTile extends StatefulWidget {

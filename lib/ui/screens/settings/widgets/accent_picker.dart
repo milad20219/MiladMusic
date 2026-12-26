@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../l10n/l10n.dart';
 import '../../../../models/appearance.dart';
-import '../../../../theme/flutify_tokens.dart';
+import '../../../../theme/milad_tokens.dart';
 import 'custom_color_dialog.dart';
 
 /// Accent color palette: 7 presets + 1 rainbow "Custom" swatch.

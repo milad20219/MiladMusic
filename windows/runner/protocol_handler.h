@@ -13,11 +13,11 @@
 /// `spotify:` links (launched from a browser / other programs) and single
 /// instance.
 ///
-/// - At startup, registers Flutify as an app that can handle `spotify:` (HKCU
+/// - At startup, registers Milad as an app that can handle `spotify:` (HKCU
 ///   Capabilities, listed in Windows "Default apps"); it takes over `spotify:`
 ///   directly only when the system has no usable handler, so it never steals
 ///   it from the official client. The user can set it as default / restore it
-///   manually in settings (MethodChannel `flutify/protocol`).
+///   manually in settings (MethodChannel `milad/protocol`).
 /// - When an instance is already running, the link is forwarded to it via
 ///   WM_COPYDATA, its window is activated, and this process exits.
 namespace protocol_handler {
@@ -46,7 +46,7 @@ std::optional<std::string> ReadForwardedLink(UINT message, LPARAM lparam);
 /// Restores the window and brings it to the foreground.
 void ActivateWindow(HWND hwnd);
 
-/// `flutify/protocol`:
+/// `milad/protocol`:
 /// - `initialLink` → the link from the launch arguments (returned only once);
 /// - `status` → {isDefault, otherHandler};
 /// - `setDefault(bool)` → set as default (backing up the original handler) /

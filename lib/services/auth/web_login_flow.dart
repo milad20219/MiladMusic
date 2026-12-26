@@ -332,7 +332,7 @@ const String kConsentAutoApproveScript = r'''
     'アプリに進む', 'アプリの使用を続行', '앱으로 계속', '앱으로 이동', 'lanjutkan ke aplikasi',
     'teruskan ke aplikasi', 'tiếp tục đến ứng dụng', 'ดำเนินการต่อไปยังแอป', 'المتابعة إلى التطبيق'];
   const norm = (s) => (s || '').normalize('NFKC').replace(/\s+/g, ' ').trim().toLowerCase();
-  const state = window.__flutifyConsentState ||= { clicked: new WeakSet(), observer: null };
+  const state = window.__miladConsentState ||= { clicked: new WeakSet(), observer: null };
   const click = () => {
     if (!trusted()) return '';
     const nodes = document.querySelectorAll('button, [role="button"], input[type="submit"], a[href]');

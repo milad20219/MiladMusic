@@ -1,7 +1,7 @@
-import 'package:flutify_app/models/appearance.dart';
-import 'package:flutify_app/theme/flutify_tokens.dart';
-import 'package:flutify_app/ui/widgets/hyper_surface.dart';
-import 'package:flutify_app/ui/widgets/menu/desktop_menu.dart';
+import 'package:milad_app/models/appearance.dart';
+import 'package:milad_app/theme/milad_tokens.dart';
+import 'package:milad_app/ui/widgets/hyper_surface.dart';
+import 'package:milad_app/ui/widgets/menu/desktop_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -16,7 +16,7 @@ void main() {
   }) async {
     await tester.binding.setSurfaceSize(const Size(800, 600));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    final tokens = FlutifyTokens.from(
+    final tokens = MiladTokens.from(
       const AppearanceSettings(glassMaterial: GlassMaterial.hyper),
       const Color(0xFF1ED760),
     );

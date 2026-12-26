@@ -124,7 +124,7 @@ async fn lrclib_request(path: &str, params: &[(&str, &str)], proxy: &str) -> Bac
     for attempt in 0..3 {
         let req = client
             .get(url.clone())
-            .header("User-Agent", "Flutify (lyrics fallback)")
+            .header("User-Agent", "Milad (lyrics fallback)")
             .header("Accept", "application/json");
         if let Ok(Ok(res)) = tokio::time::timeout(Duration::from_secs(12), req.send_routed()).await {
             let code = res.status().as_u16();

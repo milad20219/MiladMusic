@@ -2,13 +2,13 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutify_app/models/lyrics.dart';
-import 'package:flutify_app/models/lyrics_query.dart';
-import 'package:flutify_app/services/cache/artwork_cache.dart';
-import 'package:flutify_app/services/cache/cache_location.dart';
-import 'package:flutify_app/services/lyrics/lyrics_disk_cache.dart';
-import 'package:flutify_app/services/lyrics/smart_lyrics_cache.dart';
-import 'package:flutify_app/services/storage_service.dart';
+import 'package:milad_app/models/lyrics.dart';
+import 'package:milad_app/models/lyrics_query.dart';
+import 'package:milad_app/services/cache/artwork_cache.dart';
+import 'package:milad_app/services/cache/cache_location.dart';
+import 'package:milad_app/services/lyrics/lyrics_disk_cache.dart';
+import 'package:milad_app/services/lyrics/smart_lyrics_cache.dart';
+import 'package:milad_app/services/storage_service.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
@@ -22,10 +22,10 @@ void main() {
   setUp(() async {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
-          const MethodChannel('com.flutify/cache_directories'),
+          const MethodChannel('com.milad/cache_directories'),
           (call) async => null,
         );
-    sandbox = await Directory.systemTemp.createTemp('flutify-cache-test-');
+    sandbox = await Directory.systemTemp.createTemp('milad-cache-test-');
     SharedPreferences.setMockInitialValues({});
     storage = await StorageService.init();
     location = CacheLocation(
@@ -38,7 +38,7 @@ void main() {
   tearDown(() async {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
-          const MethodChannel('com.flutify/cache_directories'),
+          const MethodChannel('com.milad/cache_directories'),
           null,
         );
     location.dispose();

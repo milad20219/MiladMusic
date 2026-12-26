@@ -6,8 +6,8 @@
 #   tool/package_linux_tarball.sh --label v0.13 [--bundle build/linux/x64/release/bundle] \
 #     [--output dist]
 #
-# The bundled executable is expected at <bundle>/flutify (see linux/CMakeLists.txt
-# BINARY_NAME). The archive unpacks into Flutify-<label>-linux-x64/ with the
+# The bundled executable is expected at <bundle>/milad (see linux/CMakeLists.txt
+# BINARY_NAME). The archive unpacks into Milad-<label>-linux-x64/ with the
 # bundle, LICENSE and THIRD_PARTY_NOTICES.md; GTK3 and libmpv (media_kit audio
 # backend) must be present on the target system.
 set -euo pipefail
@@ -33,8 +33,8 @@ if [[ -z "$label" ]]; then
 fi
 label_safe="$(printf '%s' "$label" | tr -c 'a-zA-Z0-9._-' '-')"
 
-if [[ ! -x "$bundle/flutify" ]]; then
-  echo "missing release build executable: $bundle/flutify" >&2
+if [[ ! -x "$bundle/milad" ]]; then
+  echo "missing release build executable: $bundle/milad" >&2
   exit 1
 fi
 for required in lib data; do
@@ -44,10 +44,10 @@ for required in lib data; do
   fi
 done
 
-artifact="Flutify-${label_safe}-linux-x64"
+artifact="Milad-${label_safe}-linux-x64"
 mkdir -p "$output"
 output="$(cd "$output" && pwd)"
-stage="$(mktemp -d "${TMPDIR:-/tmp}/flutify-tar.XXXXXX")"
+stage="$(mktemp -d "${TMPDIR:-/tmp}/milad-tar.XXXXXX")"
 trap 'rm -rf "$stage"' EXIT
 
 install_root="$stage/$artifact"

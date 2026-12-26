@@ -1,6 +1,6 @@
 # 构建与固定签名
 
-工作流：`.github/workflows/build.yml`。推送 `main` 或手动运行默认触发 `self-test` 通道：在全平台编译并通过 [action-gh-release](https://github.com/softprops/action-gh-release) 发布带 `Pre-release` 标注的 `vX.Y.<run>-selftest` 后，自动基于同批产物执行 Windows / Linux / macOS / InstaBox Android 全端 Mock E2E（0.3s 截图与性能曲线），其中复用的 InstaBox Android box 不销毁也不卸载 Flutify，先通过设置原地升级到刚发布的最新 `self-test` 版本再测试。手动提升并确认后可发 `beta` 或 `release` 正式版。
+工作流：`.github/workflows/build.yml`。推送 `main` 或手动运行默认触发 `self-test` 通道：在全平台编译并通过 [action-gh-release](https://github.com/softprops/action-gh-release) 发布带 `Pre-release` 标注的 `vX.Y.<run>-selftest` 后，自动基于同批产物执行 Windows / Linux / macOS / InstaBox Android 全端 Mock E2E（0.3s 截图与性能曲线），其中复用的 InstaBox Android box 不销毁也不卸载 Milad，先通过设置原地升级到刚发布的最新 `self-test` 版本再测试。手动提升并确认后可发 `beta` 或 `release` 正式版。
 
 ## 更新说明（发 beta 前必须写）
 
@@ -56,7 +56,7 @@ node --test tool/test_self_test_workflow.cjs tool/test_self_test_scope.cjs tool/
 f342b46d13f500863b6ed4987ae78e5e57d6f8f53690e6e79fa33f17871f2715
 ```
 
-此次创建的本机备份是仓库目录下的 `.signing/flutify-beta.jks` 和 `.signing/signing.json`。后者包含密码；两者均被 Git 忽略，必须一起保存到可靠的私密备份中。GitHub Secrets 不能导出原值。不要重新生成或轮换密钥来处理普通构建故障。
+此次创建的本机备份是仓库目录下的 `.signing/milad-beta.jks` 和 `.signing/signing.json`。后者包含密码；两者均被 Git 忽略，必须一起保存到可靠的私密备份中。GitHub Secrets 不能导出原值。不要重新生成或轮换密钥来处理普通构建故障。
 
 此前 beta 的旧密钥没有备份，因此旧签名不同的安装需要卸载后安装一次。从这把固定密钥签署的版本开始，后续版本可覆盖升级。
 
@@ -80,7 +80,7 @@ Flutter 固定为 3.44.0。官方发布清单没有该版本的整套 Windows AR
 
 `linux` job 在 `ubuntu-latest` 上构建实验性的 Linux x64 版本，并同时产出两种发行格式：
 
-- `tool/package_linux_deb.sh` → `Flutify-<label>-linux-x64.deb`：安装到 `/opt/flutify`，附带启动器、desktop 入口与图标，依赖名面向 Debian 系；
-- `tool/package_linux_tarball.sh` → `Flutify-<label>-linux-x64.tar.gz`：解压即用，供 Fedora、Arch 等不使用 `.deb` 的发行版使用。
+- `tool/package_linux_deb.sh` → `Milad-<label>-linux-x64.deb`：安装到 `/opt/milad`，附带启动器、desktop 入口与图标，依赖名面向 Debian 系；
+- `tool/package_linux_tarball.sh` → `Milad-<label>-linux-x64.tar.gz`：解压即用，供 Fedora、Arch 等不使用 `.deb` 的发行版使用。
 
-发布校验要求两份产物都存在。二进制只需 glibc 2.34+、GTK3 与运行期 `libmpv`；全曲播放使用系统 Chrome / Chromium（Widevine），不绑定发行版。各发行版的依赖包名与浏览器官网安装方式见 `docs/LINUX.md`。Arch 打包模板在 `tool/arch/PKGBUILD`（AUR `flutify-bin`），复用 Release 的 `.deb`：每次发布只更新 `_tag`、`pkgver` 和 `SHA256SUMS.txt` 里的校验和，再用 `makepkg --printsrcinfo > .SRCINFO` 重新生成 AUR 元数据。
+发布校验要求两份产物都存在。二进制只需 glibc 2.34+、GTK3 与运行期 `libmpv`；全曲播放使用系统 Chrome / Chromium（Widevine），不绑定发行版。各发行版的依赖包名与浏览器官网安装方式见 `docs/LINUX.md`。Arch 打包模板在 `tool/arch/PKGBUILD`（AUR `milad-bin`），复用 Release 的 `.deb`：每次发布只更新 `_tag`、`pkgver` 和 `SHA256SUMS.txt` 里的校验和，再用 `makepkg --printsrcinfo > .SRCINFO` 重新生成 AUR 元数据。

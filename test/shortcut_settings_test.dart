@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import 'package:flutify_app/models/app_preferences.dart';
-import 'package:flutify_app/models/shortcut_settings.dart';
-import 'package:flutify_app/ui/widgets/keyboard_shortcuts.dart';
+import 'package:milad_app/models/app_preferences.dart';
+import 'package:milad_app/models/shortcut_settings.dart';
+import 'package:milad_app/ui/widgets/keyboard_shortcuts.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 

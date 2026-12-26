@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:flutify_app/services/audio/audio_engine.dart';
-import 'package:flutify_app/services/audio_player_service.dart';
-import 'package:flutify_app/services/protocol/progressive_download.dart';
+import 'package:milad_app/services/audio/audio_engine.dart';
+import 'package:milad_app/services/audio_player_service.dart';
+import 'package:milad_app/services/protocol/progressive_download.dart';
 import 'package:just_audio/just_audio.dart';
 
 /// Audio service stand-in that needs no platform channel: records calls and

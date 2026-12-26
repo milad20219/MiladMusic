@@ -11,7 +11,7 @@ import '../../../../core/utils/file_log.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../widgets/app_button.dart';
 import '../../../widgets/app_modal.dart';
-import '../../../widgets/flutify_dialog.dart';
+import '../../../widgets/milad_dialog.dart';
 import '../../../widgets/toast/app_toast.dart';
 import '../widgets/settings_section.dart';
 
@@ -99,7 +99,7 @@ class AboutSection extends StatelessWidget {
     if (!context.mounted) return;
     final ext = await showAppDialog<String>(
       context: context,
-      builder: (dialogContext) => FlutifyDialog(
+      builder: (dialogContext) => MiladDialog(
         icon: const Icon(Icons.save_alt_rounded),
         title: l10n.settingsExportLogFormat,
         content: Material(
@@ -128,7 +128,7 @@ class AboutSection extends StatelessWidget {
     String two(int n) => n.toString().padLeft(2, '0');
     final stamp =
         '${now.year}${two(now.month)}${two(now.day)}-${two(now.hour)}${two(now.minute)}${two(now.second)}';
-    final fileName = 'flutify-log-$stamp.$ext';
+    final fileName = 'milad-log-$stamp.$ext';
 
     try {
       String? targetPath;

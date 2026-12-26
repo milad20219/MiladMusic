@@ -2,10 +2,10 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:fake_async/fake_async.dart';
-import 'package:flutify_app/models/playback_context.dart';
-import 'package:flutify_app/providers/playback_provider.dart';
-import 'package:flutify_app/services/protocol/track_audio_loader.dart';
-import 'package:flutify_app/services/storage_service.dart';
+import 'package:milad_app/models/playback_context.dart';
+import 'package:milad_app/providers/playback_provider.dart';
+import 'package:milad_app/services/protocol/track_audio_loader.dart';
+import 'package:milad_app/services/storage_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';

@@ -1,12 +1,12 @@
-import 'package:flutify_app/l10n/app_localizations.dart';
-import 'package:flutify_app/models/album.dart';
-import 'package:flutify_app/models/artist.dart';
-import 'package:flutify_app/models/track.dart';
-import 'package:flutify_app/providers/library_provider.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/theme/flutify_tokens.dart';
-import 'package:flutify_app/ui/widgets/menu/mobile_menu.dart';
-import 'package:flutify_app/ui/widgets/track_menu.dart';
+import 'package:milad_app/l10n/app_localizations.dart';
+import 'package:milad_app/models/album.dart';
+import 'package:milad_app/models/artist.dart';
+import 'package:milad_app/models/track.dart';
+import 'package:milad_app/providers/library_provider.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/theme/milad_tokens.dart';
+import 'package:milad_app/ui/widgets/menu/mobile_menu.dart';
+import 'package:milad_app/ui/widgets/track_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
@@ -39,7 +39,7 @@ Future<LibraryProvider> _pumpMenu(
           useMaterial3: true,
           brightness: Brightness.dark,
           extensions: const [
-            FlutifyTokens(
+            MiladTokens(
               accent: Color(0xff277af7),
               onAccent: Colors.white,
               glassSigma: 20,

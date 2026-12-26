@@ -7,7 +7,7 @@ import 'track_menu.dart';
 /// Track hotkeys (desktop): pressing [TrackAction.activator] while hovering a
 /// track row is the same as choosing that item in the row's menu.
 ///
-/// The official desktop app acts on the "selected row"; in Flutify a single
+/// The official desktop app acts on the "selected row"; in Milad a single
 /// click plays the row and there is no selection, so it acts on the row
 /// under the mouse instead. Not intercepted while a text field has focus
 /// (letter keys belong to the input). Placed on the shell; key events bubble

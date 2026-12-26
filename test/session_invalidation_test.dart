@@ -2,11 +2,11 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io' show HttpDate;
 
-import 'package:flutify_app/providers/auth_provider.dart';
-import 'package:flutify_app/services/auth/session_http_client.dart';
-import 'package:flutify_app/services/auth/spotify_auth_service.dart';
-import 'package:flutify_app/services/auth/web_token_service.dart';
-import 'package:flutify_app/services/storage_service.dart';
+import 'package:milad_app/providers/auth_provider.dart';
+import 'package:milad_app/services/auth/session_http_client.dart';
+import 'package:milad_app/services/auth/spotify_auth_service.dart';
+import 'package:milad_app/services/auth/web_token_service.dart';
+import 'package:milad_app/services/storage_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';

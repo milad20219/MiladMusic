@@ -1,26 +1,26 @@
 import 'dart:async';
 
-import 'package:flutify_app/core/utils/artwork_palette.dart';
-import 'package:flutify_app/l10n/l10n.dart';
-import 'package:flutify_app/main.dart';
-import 'package:flutify_app/models/app_preferences.dart';
-import 'package:flutify_app/models/lyrics.dart';
-import 'package:flutify_app/models/track.dart';
-import 'package:flutify_app/providers/playback_provider.dart';
-import 'package:flutify_app/providers/preferences_provider.dart';
-import 'package:flutify_app/providers/spotify_provider.dart';
-import 'package:flutify_app/services/eme/eme_player.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/ui/screens/main_shell.dart';
-import 'package:flutify_app/ui/screens/player/full_player_sheet.dart';
-import 'package:flutify_app/ui/screens/player/lyrics/breathing_dots.dart';
-import 'package:flutify_app/ui/screens/player/lyrics/lyric_line_view.dart';
-import 'package:flutify_app/ui/screens/player/lyrics/lyrics_translation_controls.dart';
-import 'package:flutify_app/ui/screens/player/lyrics/lyrics_view.dart';
-import 'package:flutify_app/ui/screens/player/lyrics_sheet.dart';
-import 'package:flutify_app/ui/screens/settings/sections/lyrics_section.dart';
-import 'package:flutify_app/ui/screens/settings/widgets/settings_section.dart';
-import 'package:flutify_app/ui/widgets/liquid_glass.dart';
+import 'package:milad_app/core/utils/artwork_palette.dart';
+import 'package:milad_app/l10n/l10n.dart';
+import 'package:milad_app/main.dart';
+import 'package:milad_app/models/app_preferences.dart';
+import 'package:milad_app/models/lyrics.dart';
+import 'package:milad_app/models/track.dart';
+import 'package:milad_app/providers/playback_provider.dart';
+import 'package:milad_app/providers/preferences_provider.dart';
+import 'package:milad_app/providers/spotify_provider.dart';
+import 'package:milad_app/services/eme/eme_player.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/ui/screens/main_shell.dart';
+import 'package:milad_app/ui/screens/player/full_player_sheet.dart';
+import 'package:milad_app/ui/screens/player/lyrics/breathing_dots.dart';
+import 'package:milad_app/ui/screens/player/lyrics/lyric_line_view.dart';
+import 'package:milad_app/ui/screens/player/lyrics/lyrics_translation_controls.dart';
+import 'package:milad_app/ui/screens/player/lyrics/lyrics_view.dart';
+import 'package:milad_app/ui/screens/player/lyrics_sheet.dart';
+import 'package:milad_app/ui/screens/settings/sections/lyrics_section.dart';
+import 'package:milad_app/ui/screens/settings/widgets/settings_section.dart';
+import 'package:milad_app/ui/widgets/liquid_glass.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:just_audio/just_audio.dart';
@@ -308,7 +308,7 @@ void main() {
         final storage = await StorageService.init();
         final audio = FakeAudioPlayerService();
         await tester.pumpWidget(
-          FlutifyApp(
+          MiladApp(
             storageService: storage,
             audioEngine: audio,
             emePlayer: EmePlayer(),

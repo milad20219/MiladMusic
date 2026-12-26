@@ -1,7 +1,7 @@
-import 'package:flutify_app/models/track.dart';
-import 'package:flutify_app/providers/playback_provider.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/ui/widgets/playback_scrubber.dart';
+import 'package:milad_app/models/track.dart';
+import 'package:milad_app/providers/playback_provider.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/ui/widgets/playback_scrubber.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';

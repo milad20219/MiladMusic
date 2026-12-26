@@ -1,5 +1,5 @@
-import 'package:flutify_app/models/connect_cluster.dart';
-import 'package:flutify_app/services/pathfinder/pathfinder_parsers.dart';
+import 'package:milad_app/models/connect_cluster.dart';
+import 'package:milad_app/services/pathfinder/pathfinder_parsers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

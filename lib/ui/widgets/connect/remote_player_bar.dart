@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../../l10n/l10n.dart';
 import '../../../providers/connect_provider.dart';
-import '../../../theme/flutify_tokens.dart';
+import '../../../theme/milad_tokens.dart';
 import '../../screens/player/device_picker_sheet.dart';
 import '../../screens/player/full_player_sheet.dart';
 import '../../shell/shell_layout_controller.dart';

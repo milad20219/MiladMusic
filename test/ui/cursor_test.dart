@@ -1,15 +1,15 @@
-import 'package:flutify_app/core/utils/artwork_palette.dart';
-import 'package:flutify_app/main.dart';
-import 'package:flutify_app/services/eme/eme_player.dart';
-import 'package:flutify_app/services/spotify_api_service.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/ui/screens/home/home_screen.dart';
-import 'package:flutify_app/ui/screens/library/library_screen.dart';
-import 'package:flutify_app/ui/screens/player/lyrics/lyric_line_view.dart';
-import 'package:flutify_app/ui/screens/settings/widgets/gradient_track_slider.dart';
-import 'package:flutify_app/ui/screens/settings/widgets/settings_segmented.dart';
-import 'package:flutify_app/ui/widgets/share/share_action_tile.dart';
-import 'package:flutify_app/ui/widgets/user_avatar.dart';
+import 'package:milad_app/core/utils/artwork_palette.dart';
+import 'package:milad_app/main.dart';
+import 'package:milad_app/services/eme/eme_player.dart';
+import 'package:milad_app/services/spotify_api_service.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/ui/screens/home/home_screen.dart';
+import 'package:milad_app/ui/screens/library/library_screen.dart';
+import 'package:milad_app/ui/screens/player/lyrics/lyric_line_view.dart';
+import 'package:milad_app/ui/screens/settings/widgets/gradient_track_slider.dart';
+import 'package:milad_app/ui/screens/settings/widgets/settings_segmented.dart';
+import 'package:milad_app/ui/widgets/share/share_action_tile.dart';
+import 'package:milad_app/ui/widgets/user_avatar.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -63,7 +63,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final storage = await StorageService.init();
     await tester.pumpWidget(
-      FlutifyApp(
+      MiladApp(
         storageService: storage,
         audioEngine: FakeAudioPlayerService(),
         emePlayer: EmePlayer(),

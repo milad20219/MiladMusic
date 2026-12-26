@@ -35,7 +35,7 @@ class ViewShadow extends SingleChildRenderObjectWidget {
   /// The child is changing size or corner radius every frame (a morph). On Impeller the shadow is rendered into an
   /// image, and a new size would render it again on every frame; while this is true the last image is stretched
   /// nine-slice instead, until the size or radius has drifted too far from it. Set it back to false once the child
-  /// settles: the next paint renders the exact shadow once (Flutify).
+  /// settles: the next paint renders the exact shadow once (Milad).
   final bool resizing;
 
   /// Leaves the area under [child] out of the shadow: a BackdropFilter child would otherwise blur it into itself.
@@ -96,7 +96,7 @@ class _RenderViewShadow extends RenderProxyBox {
         // Impeller's FlutterFragCoord is in device space, so it is rendered at the origin first. The shadow only
         // depends on these, so it is rendered again only when one changes, not each time the surface repaints
         // (a floating bar repaints with whatever is inside it). It is rendered opaque and faded when drawn, so a
-        // fade-in does not render it again either (Flutify).
+        // fade-in does not render it again either (Milad).
         final key = (token.offsetY, token.radius, radius, size);
         var img = _image;
         final paint = Paint()..color = Color.fromRGBO(0, 0, 0, opacity.clamp(0.0, 1.0));

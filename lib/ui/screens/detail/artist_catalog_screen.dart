@@ -12,10 +12,10 @@ import '../../../models/catalog_page.dart';
 import '../../../models/playback_context.dart';
 import '../../../models/track.dart';
 import '../../../services/spotify_api_service.dart';
-import '../../../theme/flutify_tokens.dart';
+import '../../../theme/milad_tokens.dart';
 import '../../widgets/app_button.dart';
 import '../../widgets/content_bottom_spacer.dart';
-import '../../widgets/flutify_progress.dart';
+import '../../widgets/milad_progress.dart';
 import '../../widgets/hyper_surface.dart';
 import '../../widgets/skeleton.dart';
 import '../../widgets/track_tile.dart';
@@ -336,7 +336,7 @@ class _ArtistCatalogScreenState extends State<ArtistCatalogScreen> {
                   child: _loading
                       ? const SizedBox.square(
                           dimension: 24,
-                          child: FlutifySpinner(size: 24),
+                          child: MiladSpinner(size: 24),
                         )
                       : AppButton.icon(
                           style: M3EButtonStyle.outlined,

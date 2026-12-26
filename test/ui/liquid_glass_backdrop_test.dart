@@ -1,4 +1,4 @@
-import 'package:flutify_app/ui/widgets/liquid_glass.dart';
+import 'package:milad_app/ui/widgets/liquid_glass.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

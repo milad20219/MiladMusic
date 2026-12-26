@@ -1,6 +1,6 @@
 import 'dart:ui' as ui;
 
-import 'package:flutify_app/ui/widgets/rounded_corner_icon.dart';
+import 'package:milad_app/ui/widgets/rounded_corner_icon.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';

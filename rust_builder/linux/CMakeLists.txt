@@ -5,18 +5,18 @@ cmake_minimum_required(VERSION 3.10)
 cmake_policy(SET CMP0079 NEW)
 
 # Project-level configuration.
-set(PROJECT_NAME "rust_lib_flutify")
+set(PROJECT_NAME "rust_lib_milad")
 project(${PROJECT_NAME} LANGUAGES CXX)
 
 include("../cargokit/cmake/cargokit.cmake")
-apply_cargokit(${PROJECT_NAME} ../../rust/flutify_core rust_lib_flutify "")
+apply_cargokit(${PROJECT_NAME} ../../rust/milad_core rust_lib_milad "")
 add_dependencies(${BINARY_NAME} "${PROJECT_NAME}_cargokit")
 target_link_libraries(${BINARY_NAME} PRIVATE "${${PROJECT_NAME}_cargokit_lib}")
 
 # List of absolute paths to libraries that should be bundled with the plugin.
 # This list could contain prebuilt libraries, or libraries created by an
 # external build triggered from this build file.
-set(rust_lib_flutify_bundled_libraries
+set(rust_lib_milad_bundled_libraries
   "${${PROJECT_NAME}_cargokit_lib}"
   PARENT_SCOPE
 )

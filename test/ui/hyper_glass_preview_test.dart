@@ -1,7 +1,7 @@
-import 'package:flutify_app/l10n/app_localizations.dart';
-import 'package:flutify_app/models/appearance.dart';
-import 'package:flutify_app/theme/flutify_tokens.dart';
-import 'package:flutify_app/ui/screens/settings/widgets/hyper_glass_preview.dart';
+import 'package:milad_app/l10n/app_localizations.dart';
+import 'package:milad_app/models/appearance.dart';
+import 'package:milad_app/theme/milad_tokens.dart';
+import 'package:milad_app/ui/screens/settings/widgets/hyper_glass_preview.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hyper_glass/hyper_glass.dart';
@@ -10,7 +10,7 @@ import 'package:hyper_glass/hyper_glass.dart';
 /// light blobs stop moving in battery saver mode.
 void main() {
   Future<void> pump(WidgetTester tester, {bool powerSaving = false}) async {
-    final tokens = FlutifyTokens.from(
+    final tokens = MiladTokens.from(
       AppearanceSettings(powerSaving: powerSaving),
       const Color(0xFF1ED760),
     );

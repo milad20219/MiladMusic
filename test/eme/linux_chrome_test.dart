@@ -1,13 +1,13 @@
 import 'dart:io';
 
-import 'package:flutify_app/services/eme/chrome/linux_chrome.dart';
+import 'package:milad_app/services/eme/chrome/linux_chrome.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('LinuxChrome sandbox (issue #111)', () {
     const rootStatus =
-        'Name:\tflutify\nUmask:\t0022\nUid:\t0\t0\t0\t0\nGid:\t0\t0\t0\t0\n';
-    const userStatus = 'Name:\tflutify\nUid:\t1000\t1000\t1000\t1000\n';
+        'Name:\tmilad\nUmask:\t0022\nUid:\t0\t0\t0\t0\nGid:\t0\t0\t0\t0\n';
+    const userStatus = 'Name:\tmilad\nUid:\t1000\t1000\t1000\t1000\n';
 
     test('reads the effective uid from /proc/self/status', () {
       expect(LinuxChrome.effectiveUidFromProcStatus(rootStatus), 0);
@@ -38,7 +38,7 @@ void main() {
       );
       expect(
         LinuxChrome.needsNoSandbox(
-          environment: const {'FLUTIFY_CHROME_NO_SANDBOX': '1'},
+          environment: const {'MILAD_CHROME_NO_SANDBOX': '1'},
           procStatus: userStatus,
         ),
         isTrue,
@@ -70,7 +70,7 @@ void main() {
       'launch reports the stderr reason when the browser exits at once',
       () async {
         final dir = await Directory.systemTemp.createTemp(
-          'flutify_chrome_test',
+          'milad_chrome_test',
         );
         addTearDown(() => dir.delete(recursive: true));
         final script = File('${dir.path}/fake-chrome');

@@ -1,16 +1,16 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutify_app/core/utils/artwork_palette.dart';
-import 'package:flutify_app/main.dart';
-import 'package:flutify_app/models/appearance.dart';
-import 'package:flutify_app/providers/spotify_provider.dart';
-import 'package:flutify_app/services/eme/eme_player.dart';
-import 'package:flutify_app/services/storage_service.dart';
-import 'package:flutify_app/ui/screens/detail/podcast_detail_screen.dart';
-import 'package:flutify_app/ui/screens/home/home_screen.dart';
-import 'package:flutify_app/ui/screens/home/home_section_screen.dart';
-import 'package:flutify_app/ui/screens/main_shell.dart';
+import 'package:milad_app/core/utils/artwork_palette.dart';
+import 'package:milad_app/main.dart';
+import 'package:milad_app/models/appearance.dart';
+import 'package:milad_app/providers/spotify_provider.dart';
+import 'package:milad_app/services/eme/eme_player.dart';
+import 'package:milad_app/services/storage_service.dart';
+import 'package:milad_app/ui/screens/detail/podcast_detail_screen.dart';
+import 'package:milad_app/ui/screens/home/home_screen.dart';
+import 'package:milad_app/ui/screens/home/home_section_screen.dart';
+import 'package:milad_app/ui/screens/main_shell.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
@@ -66,7 +66,7 @@ void main() {
   }) async {
     tester.view.physicalSize = size;
     await tester.pumpWidget(
-      FlutifyApp(
+      MiladApp(
         key: key,
         storageService: storage,
         audioEngine: FakeAudioPlayerService(),

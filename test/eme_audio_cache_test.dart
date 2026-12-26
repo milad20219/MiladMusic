@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutify_app/services/auth/proto_codec.dart';
-import 'package:flutify_app/services/eme/fairplay.dart';
-import 'package:flutify_app/services/eme/streaming_download.dart';
-import 'package:flutify_app/services/protocol/eme_track_audio_source.dart';
+import 'package:milad_app/services/auth/proto_codec.dart';
+import 'package:milad_app/services/eme/fairplay.dart';
+import 'package:milad_app/services/eme/streaming_download.dart';
+import 'package:milad_app/services/protocol/eme_track_audio_source.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -19,7 +19,7 @@ void main() {
   const fileId = '1111111111111111111111111111111111111111';
   setUp(() async {
     debugUseFairPlayOverride = false;
-    root = await Directory.systemTemp.createTemp('flutify-audio-trim-');
+    root = await Directory.systemTemp.createTemp('milad-audio-trim-');
     playing = null;
     source = EmeTrackAudioSource(
       cacheDirectory: root.path,

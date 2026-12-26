@@ -1,4 +1,4 @@
-import 'package:flutify_app/core/utils/pinyin_sort.dart';
+import 'package:milad_app/core/utils/pinyin_sort.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Chinese ordering for the library's "Alphabetical" sort: Han characters

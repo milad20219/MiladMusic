@@ -5,7 +5,7 @@ import 'package:flutter/scheduler.dart';
 
 import '../../../../l10n/l10n.dart';
 import '../../../../models/lyrics_particles.dart';
-import '../../../../theme/flutify_tokens.dart';
+import '../../../../theme/milad_tokens.dart';
 import '../../../widgets/super_screen/super_line_text.dart';
 
 /// Live preview of taskbar lyrics: a section of a Windows 11 taskbar (weather

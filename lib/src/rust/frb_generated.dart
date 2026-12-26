@@ -78,8 +78,8 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
-        stem: 'rust_lib_flutify',
-        ioDirectory: 'rust/flutify_core/target/release/',
+        stem: 'rust_lib_milad',
+        ioDirectory: 'rust/milad_core/target/release/',
         webPrefix: 'pkg/',
         wasmBindgenName: 'wasm_bindgen',
       );

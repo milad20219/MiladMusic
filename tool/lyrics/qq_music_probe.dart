@@ -3,10 +3,10 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutify_app/models/lyrics_query.dart';
-import 'package:flutify_app/services/lyrics/lrc_parser.dart';
-import 'package:flutify_app/services/lyrics/qq_music_client.dart';
-import 'package:flutify_app/services/lyrics/qq_translation_source.dart';
+import 'package:milad_app/models/lyrics_query.dart';
+import 'package:milad_app/services/lyrics/lrc_parser.dart';
+import 'package:milad_app/services/lyrics/qq_music_client.dart';
+import 'package:milad_app/services/lyrics/qq_translation_source.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 

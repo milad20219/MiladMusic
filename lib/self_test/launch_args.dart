@@ -38,7 +38,7 @@ class LaunchArgs {
       if (raw.startsWith('-psn_') || raw == '-NSDocumentRevisionsDebugMode') {
         continue;
       }
-      if (raw == '--mock' || raw == '--mock=true' || raw == '--flutify-mock') {
+      if (raw == '--mock' || raw == '--mock=true' || raw == '--milad-mock') {
         mock = true;
       } else if (raw.startsWith('--self-test-e2e=')) {
         final value = raw.substring('--self-test-e2e='.length).trim();

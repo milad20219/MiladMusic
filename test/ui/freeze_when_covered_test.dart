@@ -1,7 +1,7 @@
 import 'dart:async';
-import 'package:flutify_app/ui/widgets/freeze_when_covered.dart';
-import 'package:flutify_app/ui/widgets/menu/apple_more_menu_route.dart';
-import 'package:flutify_app/ui/widgets/menu/mobile_menu.dart';
+import 'package:milad_app/ui/widgets/freeze_when_covered.dart';
+import 'package:milad_app/ui/widgets/menu/apple_more_menu_route.dart';
+import 'package:milad_app/ui/widgets/menu/mobile_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

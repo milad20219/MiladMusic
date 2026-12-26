@@ -1,9 +1,9 @@
 import 'dart:math';
 
 import 'package:fake_async/fake_async.dart';
-import 'package:flutify_app/providers/playback_provider.dart';
-import 'package:flutify_app/providers/sleep_timer_provider.dart';
-import 'package:flutify_app/services/storage_service.dart';
+import 'package:milad_app/providers/playback_provider.dart';
+import 'package:milad_app/providers/sleep_timer_provider.dart';
+import 'package:milad_app/services/storage_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:shared_preferences/shared_preferences.dart';

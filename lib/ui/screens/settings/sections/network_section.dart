@@ -10,7 +10,7 @@ import '../../../../providers/preferences_provider.dart';
 import '../../../../services/network/network_proxy.dart';
 import '../../../../services/network/proxy_probe.dart';
 import '../../../../services/storage/preferences_store.dart';
-import '../../../widgets/flutify_progress.dart';
+import '../../../widgets/milad_progress.dart';
 import '../widgets/gateway_settings.dart';
 import '../widgets/proxy_auth_fields.dart';
 import '../widgets/proxy_server_fields.dart';
@@ -262,7 +262,7 @@ class _NetworkSectionState extends State<NetworkSection> {
             trailing: switch (_probe) {
               _ProbeState.running => const SizedBox.square(
                 dimension: 20,
-                child: FlutifySpinner(size: 20),
+                child: MiladSpinner(size: 20),
               ),
               _ProbeState.ok => Icon(
                 Icons.check_circle_rounded,

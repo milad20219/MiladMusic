@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutify_app/models/home_feed.dart';
-import 'package:flutify_app/models/user_profile.dart';
+import 'package:milad_app/models/home_feed.dart';
+import 'package:milad_app/models/user_profile.dart';
 
 import 'fake_spotify_api_service.dart';
 

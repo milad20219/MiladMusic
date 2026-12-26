@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:flutify_app/services/pathfinder/pathfinder_client.dart';
-import 'package:flutify_app/services/pathfinder/pathfinder_operations.dart';
+import 'package:milad_app/services/pathfinder/pathfinder_client.dart';
+import 'package:milad_app/services/pathfinder/pathfinder_operations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';

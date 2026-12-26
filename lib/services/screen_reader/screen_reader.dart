@@ -13,7 +13,7 @@ import 'package:flutter/widgets.dart';
 class ScreenReader {
   ScreenReader._();
 
-  static const MethodChannel _channel = MethodChannel('flutify/screen_reader');
+  static const MethodChannel _channel = MethodChannel('milad/screen_reader');
 
   static final ValueNotifier<bool> _touchExploration = ValueNotifier(false);
   static bool _started = false;

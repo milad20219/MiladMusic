@@ -1,6 +1,6 @@
 # Derived from media_kit_libs_windows_audio 1.0.9 (MIT).
 # Copyright © 2021 & onwards, Hitesh Kumar Saini <saini123hitesh@gmail.com>.
-# Flutify modification: select and verify native libmpv for x64 / ARM64.
+# Milad modification: select and verify native libmpv for x64 / ARM64.
 cmake_minimum_required(VERSION 3.14)
 
 option(MEDIA_KIT_LIBS_AVAILABLE "package:media_kit libraries are available." ON)
@@ -12,7 +12,7 @@ if(FLUTTER_TARGET_PLATFORM STREQUAL "windows-arm64")
   set(LIBMPV_URL "https://github.com/media-kit/libmpv-win32-video-cmake/releases/download/20241021/${LIBMPV}")
   set(LIBMPV_SHA256 "d445d02ab2ee60b1b5988f08ce4d2394cdcc594e98321b746a313313e96133ae")
 elseif(FLUTTER_TARGET_PLATFORM STREQUAL "windows-x64")
-  # Flutify: uses the video-enabled libmpv build (matching ARM64) for native
+  # Milad: uses the video-enabled libmpv build (matching ARM64) for native
   # texture video playback (artist motion video, watch feed, canvas artwork).
   set(LIBMPV "mpv-dev-x86_64-20241021-git-0f78584.7z")
   set(LIBMPV_URL "https://github.com/media-kit/libmpv-win32-video-cmake/releases/download/20241021/${LIBMPV}")

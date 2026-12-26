@@ -12,7 +12,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 POWERSHELL = Path(os.environ.get('SystemRoot', 'C:/Windows')) / 'System32/WindowsPowerShell/v1.0/powershell.exe'
-DART = os.environ.get('FLUTIFY_TEST_DART') or shutil.which('dart')
+DART = os.environ.get('MILAD_TEST_DART') or shutil.which('dart')
 if DART and Path(DART).suffix.lower() == '.bat':
     DART = str(Path(DART).parent / 'cache/dart-sdk/bin/dart.exe')
 
@@ -21,13 +21,13 @@ if DART and Path(DART).suffix.lower() == '.bat':
 class WindowsUpdateTest(unittest.TestCase):
     def setUp(self):
         (ROOT / 'build').mkdir(exist_ok=True)
-        self.root = Path(tempfile.mkdtemp(prefix='flutify-update-', dir=ROOT / 'build'))
+        self.root = Path(tempfile.mkdtemp(prefix='milad-update-', dir=ROOT / 'build'))
         # Exercise spaces, Unicode and shell metacharacters in every path.
         self.operation = self.root / "更新 & user's [files]" / 'operation'
         self.operation.mkdir(parents=True)
         self.target = self.operation.parent / 'program files'
         self.target.mkdir()
-        (self.target / 'Flutify.exe').write_bytes(b'original application')
+        (self.target / 'Milad.exe').write_bytes(b'original application')
         self.script = self.operation / 'update.ps1'
         shutil.copyfile(ROOT / 'assets/updates/windows_update.ps1', self.script)
         self.package = self.operation / 'setup.exe'
@@ -115,7 +115,7 @@ class Installer {
     def test_portable_update_backs_up_replaces_and_restarts_after_exit(self):
         archive = self.operation / 'portable.zip'
         with zipfile.ZipFile(archive, 'w') as bundle:
-            bundle.write(self.package, 'Flutify.exe')
+            bundle.write(self.package, 'Milad.exe')
             bundle.writestr('flutter_windows.dll', b'new runtime')
             bundle.writestr('data/icudtl.dat', b'new data')
         self.data.update(package=str(archive), installer=False,
@@ -123,7 +123,7 @@ class Installer {
         self.write_plan()
         self.start_parent()
         self.wait_for('commit')
-        self.assertEqual((self.target / 'Flutify.exe').read_bytes(), b'original application')
+        self.assertEqual((self.target / 'Milad.exe').read_bytes(), b'original application')
         _, stderr = self.parent.communicate(b'exit\n', timeout=15)
         self.assertEqual(self.parent.returncode, 0, stderr.decode(errors='replace'))
         self.wait_for('success')
@@ -133,18 +133,18 @@ class Installer {
         error = self.operation / 'error.txt'
         self.assertTrue((self.target / 'installed.txt').exists(),
                         error.read_text(encoding='utf-8') if error.exists() else 'Updated application did not restart')
-        self.assertEqual((self.target / 'Flutify.exe').read_bytes(), self.package.read_bytes())
-        self.assertEqual((self.operation / 'backup/Flutify.exe').read_bytes(), b'original application')
+        self.assertEqual((self.target / 'Milad.exe').read_bytes(), self.package.read_bytes())
+        self.assertEqual((self.operation / 'backup/Milad.exe').read_bytes(), b'original application')
         self.assertEqual((self.target / 'data/icudtl.dat').read_bytes(), b'new data')
         self.assertFalse((self.operation / 'error.txt').exists())
 
     def test_portable_restart_failure_restores_original_without_success(self):
         # The old app can run, but the replacement cannot. A failed restart
         # must restore the old executable and remove files added by the update.
-        shutil.copyfile(self.package, self.target / 'Flutify.exe')
+        shutil.copyfile(self.package, self.target / 'Milad.exe')
         archive = self.operation / 'portable.zip'
         with zipfile.ZipFile(archive, 'w') as bundle:
-            bundle.writestr('Flutify.exe', b'not an executable')
+            bundle.writestr('Milad.exe', b'not an executable')
             bundle.writestr('flutter_windows.dll', b'new runtime')
             bundle.writestr('data/icudtl.dat', b'new data')
         self.data.update(package=str(archive), installer=False,
@@ -159,7 +159,7 @@ class Installer {
         while not (self.target / 'installed.txt').exists() and time.monotonic() < deadline:
             time.sleep(.1)
         self.assertTrue((self.target / 'installed.txt').exists(), 'Original app did not restart')
-        self.assertEqual((self.target / 'Flutify.exe').read_bytes(), self.package.read_bytes())
+        self.assertEqual((self.target / 'Milad.exe').read_bytes(), self.package.read_bytes())
         self.assertFalse((self.target / 'flutter_windows.dll').exists())
         self.assertFalse((self.target / 'data/icudtl.dat').exists())
         self.assertFalse((self.operation / 'success').exists())

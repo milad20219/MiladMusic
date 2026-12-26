@@ -271,7 +271,7 @@ class EmePlayer {
       LinuxChromeManager.instance.dispose();
 
   /// WebView2 user data folder: next to the exe by default
-  /// (`Flutify.exe.WebView2`), unchanged to keep existing data; when the app
+  /// (`Milad.exe.WebView2`), unchanged to keep existing data; when the app
   /// is installed in a read-only folder (e.g. Program Files) it goes to
   /// %LOCALAPPDATA% instead, otherwise the WebView can't be created and the
   /// login page can't read cookies.
@@ -279,7 +279,7 @@ class EmePlayer {
     final dir = File(Platform.resolvedExecutable).parent;
     try {
       final probe = File(
-        '${dir.path}${Platform.pathSeparator}.flutify_write_probe',
+        '${dir.path}${Platform.pathSeparator}.milad_write_probe',
       );
       probe.writeAsStringSync('');
       probe.deleteSync();
@@ -287,7 +287,7 @@ class EmePlayer {
     } on FileSystemException {
       final local = Platform.environment['LOCALAPPDATA'];
       if (local == null || local.isEmpty) return null;
-      return '$local${Platform.pathSeparator}Flutify${Platform.pathSeparator}WebView2';
+      return '$local${Platform.pathSeparator}Milad${Platform.pathSeparator}WebView2';
     }
   }
 
@@ -724,7 +724,7 @@ class EmePlayer {
       final ok =
           await MethodChannel(
             'com.pichillilorenzo/flutter_inappwebview_$id',
-          ).invokeMethod<bool>('flutifyAllowAudioOutputSelection', {
+          ).invokeMethod<bool>('miladAllowAudioOutputSelection', {
             'origin': _origin,
           });
       if (ok != true) debugPrint('[eme] 输出设备选择权限设置失败');

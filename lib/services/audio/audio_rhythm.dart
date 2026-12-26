@@ -34,7 +34,7 @@ class RhythmSample {
 ///
 /// DRM tracks play in WebView2, where protected media routed through WebAudio
 /// comes out silent, so the page can't measure the music. The runner instead
-/// records what Flutify itself plays (process loopback, Windows 10 2004 or
+/// records what Milad itself plays (process loopback, Windows 10 2004 or
 /// later; windows/runner/audio_rhythm.cpp) and runs the beat analysis there;
 /// this class reads the result about 60 times a second, once for everyone:
 /// each background reads through its own [AudioRhythmReader], so two visible
@@ -53,7 +53,7 @@ class AudioRhythm {
   AudioRhythm._();
 
   static const MethodChannel _channel = MethodChannel(
-    'com.flutify/audio_rhythm',
+    'com.milad/audio_rhythm',
   );
 
   /// Whether this platform has a capture source.

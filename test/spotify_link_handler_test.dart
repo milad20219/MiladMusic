@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutify_app/services/deep_link/spotify_link_handler.dart';
+import 'package:milad_app/services/deep_link/spotify_link_handler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -8,7 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// buffering while the UI is not ready.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('flutify/protocol');
+  const channel = MethodChannel('milad/protocol');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 
