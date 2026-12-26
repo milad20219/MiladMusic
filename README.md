@@ -19,9 +19,9 @@ A Spotify-style desktop and mobile music client built with Flutter + Rust — **
 
 ## 📖 دربارهٔ برنامه
 
-**میلاد موزیک** یک کلاینت غیررسمی Spotify است که با Flutter ساخته شده و هستهٔ آن (پخش، رمزگشایی، شبکه و اشعار) با Rust نوشته شده است. این برنامه نسخهٔ تغییرنام‌یافته و بومی‌سازی‌شدهٔ پروژهٔ متن‌باز [Flutify](https://github.com/is-hp-is-mad/Flutify) است و فقط برای **اندروید** و **ویندوز** منتشر می‌شود.
+**میلاد موزیک** یک کلاینت غیررسمی Spotify است که با Flutter ساخته شده و هستهٔ آن (پخش، رمزگشایی، شبکه و اشعار) با Rust نوشته شده است. این برنامه فقط برای **اندروید** و **ویندوز** منتشر می‌شود.
 
-Milad Music is an unofficial Spotify client for Android and Windows, forked and rebranded from the open-source [Flutify](https://github.com/is-hp-is-mad/Flutify) project.
+Milad Music is an unofficial Spotify client for Android and Windows, built with Flutter and Rust.
 
 ---
 
@@ -71,17 +71,6 @@ Milad Music is an unofficial Spotify client for Android and Windows, forked and 
 
 ---
 
-## 🧩 تفاوت‌ها با پروژهٔ اصلی (Flutify)
-
-- نام برنامه: **میلاد موزیک** (Android) / **Milad Music** (Windows)
-- لوگوی جدید: نقش فروهر با هدفون و حروف MD
-- فقط اندروید و ویندوز؛ فایل‌های iOS، macOS، Linux و Web حذف شدند
-- شناسهٔ اندروید: `com.miladmusic.app` — نام بستهٔ ویندوز: `MiladMusic`
-- حذف کامل زبان چینی و افزودن فارسی + فونت [Vazirmatn](https://github.com/rastikerdar/vazirmatn)
-- بررسی به‌روزرسانی به مخزن جدید اشاره می‌کند
-
----
-
 ## 🛠️ ساخت از سورس
 
 **پیش‌نیازها:** Flutter 3.44 (Dart 3.12)، Rust و Cargo، Android SDK + NDK 28 (برای اندروید)، Visual Studio Build Tools با بخش «Desktop development with C++» (برای ویندوز).
@@ -124,5 +113,5 @@ docs/           مستندات
 
 ## 📄 مجوز
 
-MIT — بر پایهٔ پروژهٔ [Flutify](https://github.com/is-hp-is-mad/Flutify) نوشتهٔ is-hp-is-mad.
+MIT © 2026 Milad Music.
 فونت Vazirmatn با مجوز SIL OFL 1.1 است.

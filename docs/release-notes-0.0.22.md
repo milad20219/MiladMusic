@@ -30,14 +30,6 @@
 - 🖥️ ویجت صفحهٔ اصلی اندروید و نسخهٔ ویندوز با Tray، میانبر کیبورد و هندلر `spotify:`
 - 🔔 Discord RPC و کنترل‌های رسانه‌ای سیستم
 
-## 🆕 تغییرات نسبت به Flutify
-
-- نام و برند جدید: **میلاد موزیک** / **Milad Music**
-- لوگوی جدید: فروهر با هدفون و حروف MD
-- فقط اندروید و ویندوز (iOS، macOS، Linux و Web حذف شدند)
-- شناسهٔ اندروید: `com.miladmusic.app` — برنامهٔ ویندوز: `MiladMusic.exe`
-- حذف کامل زبان چینی، افزودن فارسی و فونت وزیرمتن
-
 ## 📥 نصب
 
 **اندروید:** فایل APK را نصب کنید (اجازهٔ «نصب از منابع ناشناس» لازم است).
@@ -51,4 +43,4 @@
 
 ---
 
-**سورس کامل:** [github.com/milad20219/MiladMusic](https://github.com/milad20219/MiladMusic) · **مجوز:** MIT (بر پایهٔ [Flutify](https://github.com/is-hp-is-mad/Flutify))
+**سورس کامل:** [github.com/milad20219/MiladMusic](https://github.com/milad20219/MiladMusic) · **مجوز:** MIT

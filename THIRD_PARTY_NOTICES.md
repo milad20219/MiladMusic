@@ -1,6 +1,6 @@
 # 第三方组件声明 / Third-Party Notices
 
-Flutify 自身的源代码以 [MIT License](LICENSE) 发布。下列随仓库或安装包分发的第三方组件**不受该许可约束**，
+Milad Music 自身的源代码以 [MIT License](LICENSE) 发布。下列随仓库或安装包分发的第三方组件**不受该许可约束**，
 各自遵循其原始许可证。
 
 ## 随安装包分发的原生库（Windows）
@@ -26,7 +26,7 @@ Linux 构建**不打包** libmpv，而是在运行期动态加载系统安装的
 以动态链接方式使用，用户可自行替换系统库。
 
 全曲（Widevine）播放会调用系统安装的 **Google Chrome / Chromium**（独立 profile，经 DevTools 协议驱动），
-Flutify 不打包、不修改该浏览器，其许可证归 Google / 各发行方所有。
+Milad Music 不打包、不修改该浏览器，其许可证归 Google / 各发行方所有。
 
 ## 随仓库分发的资源
 
@@ -39,7 +39,7 @@ Flutify 不打包、不修改该浏览器，其许可证归 Google / 各发行�
 
 | 项目 | 用在哪里 | 许可证 |
 |---|---|---|
-| [hyperos-neon-pick-tuner](https://github.com/AndreySkyFoxSidorov/hyperos-neon-pick-tuner) | 超级歌词显示到小米手机背屏：`android/app/src/main/kotlin/com/flutify/music/flutify_app/superscreen/` 下的 `RearDisplays.kt`、`RearScreenActivity.kt`，以及 `SuperScreenPlugin.kt` 里保持背屏显示的部分 | MIT |
+| [hyperos-neon-pick-tuner](https://github.com/AndreySkyFoxSidorov/hyperos-neon-pick-tuner) | 超级歌词显示到小米手机背屏：`android/app/src/main/kotlin/com/miladmusic/app/superscreen/` 下的 `RearDisplays.kt`、`RearScreenActivity.kt`，以及 `SuperScreenPlugin.kt` 里保持背屏显示的部分 | MIT |
 
 ```
 MIT License
@@ -73,4 +73,4 @@ SOFTWARE.
 
 ## 商标
 
-Spotify 是 Spotify AB 的商标。Flutify 与 Spotify AB 无任何关联，未获其认可或授权。
+Spotify 是 Spotify AB 的商标。Milad Music 与 Spotify AB 无任何关联，未获其认可或授权。
