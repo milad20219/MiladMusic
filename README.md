@@ -17,11 +17,13 @@ A Spotify-style music client for Android and Windows.
 
 ---
 
-## 📖 دربارهٔ برنامه
+## 📖 دربارهٔ برنامه · About · 概要
 
-**میلاد موزیک** یک کلاینت غیررسمی Spotify برای **اندروید** و **ویندوز** است. هستهٔ پخش، رمزگشایی، شبکه و اشعار آن با Rust نوشته شده است.
+**فارسی** — میلاد موزیک یک کلاینت غیررسمی Spotify برای اندروید و ویندوز است. هستهٔ پخش، رمزگشایی، شبکه و اشعار آن با Rust نوشته شده است.
 
-Milad Music is an unofficial Spotify client for Android and Windows.
+**English** — Milad Music is an unofficial Spotify client for Android and Windows. Its playback, cryptography, networking and lyrics engine is written in Rust.
+
+**日本語** — Milad Music は Android と Windows 向けの非公式 Spotify クライアントです。再生・復号・通信・歌詞のエンジンは Rust で書かれています。
 
 ---
 
