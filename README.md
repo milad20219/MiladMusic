@@ -4,9 +4,9 @@
 
 # Milad Music · میلاد موزیک
 
-**کلاینت موسیقی اسپاتیفای با Flutter و Rust — برای اندروید و ویندوز**
+**کلاینت موسیقی اسپاتیفای برای اندروید و ویندوز**
 
-A Spotify-style desktop and mobile music client built with Flutter + Rust — **Android and Windows only**.
+A Spotify-style music client for Android and Windows.
 
 [![Platform](https://img.shields.io/badge/platform-Android%20%7C%20Windows-1DB954)](#-دانلود)
 [![Version](https://img.shields.io/badge/version-0.0.22-blue)](https://github.com/milad20219/MiladMusic/releases)
@@ -19,9 +19,9 @@ A Spotify-style desktop and mobile music client built with Flutter + Rust — **
 
 ## 📖 دربارهٔ برنامه
 
-**میلاد موزیک** یک کلاینت غیررسمی Spotify است که با Flutter ساخته شده و هستهٔ آن (پخش، رمزگشایی، شبکه و اشعار) با Rust نوشته شده است. این برنامه فقط برای **اندروید** و **ویندوز** منتشر می‌شود.
+**میلاد موزیک** یک کلاینت غیررسمی Spotify برای **اندروید** و **ویندوز** است. هستهٔ پخش، رمزگشایی، شبکه و اشعار آن با Rust نوشته شده است.
 
-Milad Music is an unofficial Spotify client for Android and Windows, built with Flutter and Rust.
+Milad Music is an unofficial Spotify client for Android and Windows.
 
 ---
 
@@ -71,28 +71,11 @@ Milad Music is an unofficial Spotify client for Android and Windows, built with 
 
 ---
 
-## 🛠️ ساخت از سورس
-
-**پیش‌نیازها:** Flutter 3.44 (Dart 3.12)، Rust و Cargo، Android SDK + NDK 28 (برای اندروید)، Visual Studio Build Tools با بخش «Desktop development with C++» (برای ویندوز).
-
-```bash
-# دریافت وابستگی‌ها
-flutter pub get
-
-# اندروید
-flutter build apk --release
-
-# ویندوز
-flutter build windows --release
-```
-
-ساخت نسخهٔ Release اندروید به کلید امضا نیاز دارد؛ راهنمای آن در [`docs/build-and-signing.md`](docs/build-and-signing.md) است. برای ویندوز، نصب‌کننده با اسکریپت Inno Setup در `windows/installer/milad_music.iss` ساخته می‌شود.
-
-### ساختار پروژه
+## 🧱 ساختار پروژه
 
 ```
-lib/            کد Flutter (رابط کاربری، سرویس‌ها، مدل‌ها، l10n)
-rust/           هستهٔ Rust (پخش، شبکه، اشعار) با flutter_rust_bridge
+lib/            کد برنامه (رابط کاربری، سرویس‌ها، مدل‌ها، l10n)
+rust/           هستهٔ Rust (پخش، شبکه، اشعار)
 android/        پروژهٔ اندروید (Kotlin، مانیفست، منابع)
 windows/        پروژهٔ ویندوز (Runner، نصب‌کنندهٔ Inno Setup)
 packages/       پکیج‌های محلی وصله‌خورده (WebView، تری، تم)
