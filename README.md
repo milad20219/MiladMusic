@@ -8,6 +8,7 @@
 
 A Spotify-style music client for Android and Windows.
 
+[![Website](https://img.shields.io/badge/website-milad20219.github.io%2FMiladMusic-1DB954)](https://milad20219.github.io/MiladMusic/)
 [![Platform](https://img.shields.io/badge/platform-Android%20%7C%20Windows-1DB954)](#-دانلود)
 [![Version](https://img.shields.io/badge/version-0.0.22-blue)](https://github.com/milad20219/MiladMusic/releases)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
